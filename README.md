@@ -63,7 +63,7 @@ The swarm refuses to ship anything that doesn’t meet the standards.
 - Go 1.25+
 - tmux
 - watch
-- [claude](https://github.com/anthropics/claude-code) CLI, signed in
+- grok CLI (Grok Build), signed in
 
 ### Build
 

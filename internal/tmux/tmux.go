@@ -53,8 +53,13 @@ func (realSleeper) Sleep(d time.Duration) { time.Sleep(d) }
 const defaultSendKeysPause = 200 * time.Millisecond
 
 // CreateSession creates a new tmux session with the given name and window.
+// Pane numbers are pinned to 0. User configs often set pane-base-index 1,
+// and the grid, titles, and agent launches all address panes 0–3.
 func CreateSession(cmd Commander, session, window string) error {
-	return cmd.Run("new-session", "-d", "-s", session, "-n", window)
+	if err := cmd.Run("new-session", "-d", "-s", session, "-n", window); err != nil {
+		return err
+	}
+	return cmd.Run("set-option", "-t", session, "pane-base-index", "0")
 }
 
 // SplitGrid splits a window into a 2x2 grid of panes.
@@ -107,12 +112,15 @@ func KillSession(cmd Commander, session string) error {
 	return cmd.Run("kill-session", "-t", session)
 }
 
-// LaunchAgent sends a claude command to the given pane.
-func LaunchAgent(cmd Commander, session string, pane int, name, promptFile, projectRoot string) error {
+// LaunchAgent starts an interactive grok session in the pane.
+// The prompt file is appended with --rules, which takes text, so the shell
+// reads the file. grok rejects Claude Code's --append-system-prompt-file
+// and its -n session name; the tmux pane title names the agent instead.
+func LaunchAgent(cmd Commander, session string, pane int, promptFile, projectRoot string) error {
 	target := fmt.Sprintf("%s:swarm.%d", session, pane)
 	command := fmt.Sprintf(
-		"cd '%s' && claude --append-system-prompt-file '%s' --permission-mode acceptEdits -n 'SwarmForge %s'",
-		projectRoot, promptFile, name,
+		"cd '%s' && grok --permission-mode acceptEdits --rules \"$(cat '%s')\"",
+		projectRoot, promptFile,
 	)
 	return cmd.Run("send-keys", "-t", target, command, "Enter")
 }
@@ -120,8 +128,8 @@ func LaunchAgent(cmd Commander, session string, pane int, name, promptFile, proj
 // SendKeys delivers keystrokes to a tmux pane in two calls: first the payload
 // with tmux's '-l' literal flag so key-name tokens like "Enter" are typed as
 // characters, then a configurable pause, then a standalone Enter to submit.
-// The split is required because Claude Code's input box drops the Enter when
-// it arrives in the same send-keys invocation as the pasted text.
+// The split is required because a TUI input box drops the Enter when it
+// arrives in the same send-keys invocation as the pasted text.
 func SendKeys(cmd Commander, session, window string, pane int, keys string, opts ...SendKeysOption) error {
 	cfg := applySendKeysOpts(opts)
 	target := fmt.Sprintf("%s:%s.%d", session, window, pane)

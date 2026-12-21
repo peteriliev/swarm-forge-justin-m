@@ -91,6 +91,9 @@ func TestCreateSession(t *testing.T) {
 	if !hasCall(cmd.calls, "new-session") {
 		t.Fatal("missing new-session call")
 	}
+	if !hasCall(cmd.calls, "pane-base-index") {
+		t.Fatal("missing pane-base-index 0; pane 0 is not addressable when the user config starts at 1")
+	}
 }
 
 func TestSplitGrid(t *testing.T) {
@@ -128,18 +131,27 @@ func TestKillSession(t *testing.T) {
 
 func TestLaunchAgent(t *testing.T) {
 	cmd := newRecCmd()
-	err := tmux.LaunchAgent(cmd, "sf", 0, "Architect", "/tmp/prompt.md", "/project")
+	err := tmux.LaunchAgent(cmd, "sf", 0, "/tmp/prompt.md", "/project")
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
 	if !hasCall(cmd.calls, "send-keys") {
 		t.Fatal("missing send-keys call")
 	}
-	if !hasCall(cmd.calls, "SwarmForge Architect") {
-		t.Fatal("missing agent name in command")
+	if !hasCall(cmd.calls, "grok") {
+		t.Fatal("missing grok in command")
+	}
+	if !hasCall(cmd.calls, "/tmp/prompt.md") {
+		t.Fatal("missing prompt file in command")
+	}
+	if !hasCall(cmd.calls, "--rules") {
+		t.Fatal("missing --rules")
 	}
 	if !hasCall(cmd.calls, "--permission-mode acceptEdits") {
 		t.Fatal("missing permission mode")
+	}
+	if hasCall(cmd.calls, "--append-system-prompt-file") || hasCall(cmd.calls, " -n ") {
+		t.Fatal("command still uses Claude Code-only flags")
 	}
 }
 
@@ -183,8 +195,8 @@ func TestSendKeysFinalArgIsLiteralEnter(t *testing.T) {
 }
 
 // C5 — SendKeys splits delivery into a text call then a standalone Enter call.
-// Claude Code's input box needs this gap to register the pasted text before
-// the submit key arrives.
+// A TUI input box needs this gap to register the pasted text before the
+// submit key arrives.
 func TestSendKeysSplitsTextAndEnter(t *testing.T) {
 	cmd := newRecCmd()
 	sleeper := &recSleeper{}

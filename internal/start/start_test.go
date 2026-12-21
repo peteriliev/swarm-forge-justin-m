@@ -215,13 +215,16 @@ func TestRunLaunchesAgents(t *testing.T) {
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if !hasCall(cmd.calls, "SwarmForge Architect") {
+	if !hasCall(cmd.calls, "grok") {
+		t.Fatal("missing grok launch")
+	}
+	if !hasCall(cmd.calls, "/project/.swarmforge/prompts/Architect.md") {
 		t.Fatal("missing Architect launch")
 	}
-	if !hasCall(cmd.calls, "SwarmForge Coder") {
+	if !hasCall(cmd.calls, "/project/.swarmforge/prompts/Coder.md") {
 		t.Fatal("missing Coder launch")
 	}
-	if !hasCall(cmd.calls, "SwarmForge E2E-Interpreter") {
+	if !hasCall(cmd.calls, "/project/.swarmforge/prompts/E2E-Interpreter.md") {
 		t.Fatal("missing E2E-Interpreter launch")
 	}
 }

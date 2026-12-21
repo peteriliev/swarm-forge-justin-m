@@ -43,7 +43,7 @@ func TestIntegration_StartRunPerformsCompleteStartup(t *testing.T) {
 		t.Fatalf("start.Run error: %v", err)
 	}
 
-	// Then preflight checks are performed for "tmux", "claude", and "watch"
+	// Then preflight checks are performed for "tmux", "grok", and "watch"
 	// (no error means they passed — tested via lookPath being called)
 
 	// And directory setup creates "features", "logs", and "agent_context"
@@ -107,17 +107,20 @@ func TestIntegration_StartRunPerformsCompleteStartup(t *testing.T) {
 		}
 	}
 
-	// And claude is launched in panes 0, 1, 2 with correct names
-	assertSendKeysContainsInteg(t, cmd.Calls, "SwarmForge Architect")
-	assertSendKeysContainsInteg(t, cmd.Calls, "SwarmForge E2E-Interpreter")
-	assertSendKeysContainsInteg(t, cmd.Calls, "SwarmForge Coder")
+	// And grok is launched in panes 0, 1, 2 with each agent's prompt file
+	assertSendKeysContainsInteg(t, cmd.Calls, "/project/.swarmforge/prompts/Architect.md")
+	assertSendKeysContainsInteg(t, cmd.Calls, "/project/.swarmforge/prompts/E2E-Interpreter.md")
+	assertSendKeysContainsInteg(t, cmd.Calls, "/project/.swarmforge/prompts/Coder.md")
 
-	// And each launch includes --permission-mode acceptEdits
+	// And each launch includes --permission-mode acceptEdits and --rules
 	for _, call := range cmd.Calls {
 		joined := strings.Join(call, " ")
-		if strings.Contains(joined, "claude") && strings.Contains(joined, "send-keys") {
+		if strings.Contains(joined, "grok") && strings.Contains(joined, "send-keys") {
 			if !strings.Contains(joined, "--permission-mode acceptEdits") {
-				t.Errorf("claude launch missing --permission-mode acceptEdits: %v", call)
+				t.Errorf("grok launch missing --permission-mode acceptEdits: %v", call)
+			}
+			if !strings.Contains(joined, "--rules") {
+				t.Errorf("grok launch missing --rules: %v", call)
 			}
 		}
 	}
@@ -208,9 +211,9 @@ func TestIntegration_StartFailsFastOnMissingDep(t *testing.T) {
 	fs.Files["/project/Constitution.md"] = []byte("constitution")
 	var stdout bytes.Buffer
 
-	// Given a lookpath function that rejects "claude"
+	// Given a lookpath function that rejects "grok"
 	lookPath := func(name string) (string, error) {
-		if name == "claude" {
+		if name == "grok" {
 			return "", &exec.Error{Name: name, Err: exec.ErrNotFound}
 		}
 		return "/usr/bin/" + name, nil
@@ -228,12 +231,12 @@ func TestIntegration_StartFailsFastOnMissingDep(t *testing.T) {
 	}
 	err := start.Run(cfg)
 
-	// Then an error is returned containing "claude"
+	// Then an error is returned containing "grok"
 	if err == nil {
-		t.Fatal("expected error for missing claude, got nil")
+		t.Fatal("expected error for missing grok, got nil")
 	}
-	if !strings.Contains(strings.ToLower(err.Error()), "claude") {
-		t.Fatalf("error should mention claude, got: %s", err.Error())
+	if !strings.Contains(strings.ToLower(err.Error()), "grok") {
+		t.Fatalf("error should mention grok, got: %s", err.Error())
 	}
 
 	// And no tmux commands are executed

@@ -1,8 +1,10 @@
 package tmux
 
 import (
+	"fmt"
 	"os"
 	"os/exec"
+	"strings"
 )
 
 // ExecCommander runs tmux commands via os/exec.
@@ -13,9 +15,18 @@ func NewExecCommander() *ExecCommander {
 	return &ExecCommander{}
 }
 
-// Run executes tmux with the given arguments.
+// Run executes tmux with the given arguments. A non-zero exit includes
+// tmux's own message; os/exec otherwise reports only "exit status 1".
 func (e *ExecCommander) Run(args ...string) error {
-	return exec.Command("tmux", args...).Run()
+	out, err := exec.Command("tmux", args...).CombinedOutput()
+	if err == nil {
+		return nil
+	}
+	msg := strings.TrimSpace(string(out))
+	if msg == "" {
+		return err
+	}
+	return fmt.Errorf("%s: %w", msg, err)
 }
 
 // HasSession returns true if tmux reports the named session exists.

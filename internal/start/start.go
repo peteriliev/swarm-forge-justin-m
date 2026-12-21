@@ -60,7 +60,7 @@ func Run(cfg Config) error {
 }
 
 func runPreflight(cfg Config) error {
-	return preflight.Check(cfg.LookPath, "tmux", "claude", "watch")
+	return preflight.Check(cfg.LookPath, "tmux", "grok", "watch")
 }
 
 func runSetup(cfg Config) error {
@@ -135,7 +135,7 @@ func writeAndLaunchAgent(cfg Config, constitution, promptsDir string, a agentEnt
 	if err := cfg.FS.WriteFile(promptFile, []byte(content), 0o644); err != nil {
 		return err
 	}
-	return tmux.LaunchAgent(cfg.Commander, cfg.Session, a.pane, a.name,
+	return tmux.LaunchAgent(cfg.Commander, cfg.Session, a.pane,
 		promptFile, cfg.ProjectRoot)
 }
 

@@ -12,7 +12,7 @@ func TestCheckAllFound(t *testing.T) {
 	lookPath := func(name string) (string, error) {
 		return "/usr/bin/" + name, nil
 	}
-	err := preflight.Check(lookPath, "tmux", "claude")
+	err := preflight.Check(lookPath, "tmux", "grok")
 	if err != nil {
 		t.Fatalf("expected nil, got %v", err)
 	}
@@ -22,7 +22,7 @@ func TestCheckFirstMissing(t *testing.T) {
 	lookPath := func(name string) (string, error) {
 		return "", errors.New(name + ": not found")
 	}
-	err := preflight.Check(lookPath, "tmux", "claude")
+	err := preflight.Check(lookPath, "tmux", "grok")
 	if err == nil {
 		t.Fatal("expected error")
 	}
@@ -33,17 +33,17 @@ func TestCheckFirstMissing(t *testing.T) {
 
 func TestCheckSecondMissing(t *testing.T) {
 	lookPath := func(name string) (string, error) {
-		if name == "claude" {
-			return "", errors.New("claude: not found")
+		if name == "grok" {
+			return "", errors.New("grok: not found")
 		}
 		return "/usr/bin/" + name, nil
 	}
-	err := preflight.Check(lookPath, "tmux", "claude")
+	err := preflight.Check(lookPath, "tmux", "grok")
 	if err == nil {
 		t.Fatal("expected error")
 	}
-	if !strings.Contains(err.Error(), "claude") {
-		t.Fatalf("error should mention claude: %v", err)
+	if !strings.Contains(err.Error(), "grok") {
+		t.Fatalf("error should mention grok: %v", err)
 	}
 }
 

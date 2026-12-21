@@ -12,7 +12,7 @@ Feature: SwarmForge CLI
     Then an error is returned containing "tmux"
 
   Scenario: Preflight passes with all dependencies
-    Given the system has "tmux", "claude", and "watch" installed
+    Given the system has "tmux", "grok", and "watch" installed
     When the user runs preflight checks
     Then no error is returned
 
@@ -67,14 +67,15 @@ Feature: SwarmForge CLI
     And the window is split into 4 panes
     And pane borders display agent titles
 
-  Scenario: Agents are launched with correct claude commands
+  Scenario: Agents are launched with correct grok commands
     Given a tmux session "swarmforge" with 4 panes exists
     And agent prompt files have been written
     When agents are launched in their panes
-    Then pane 0 receives a claude command containing "SwarmForge Architect"
-    And pane 1 receives a claude command containing "SwarmForge E2E-Interpreter"
-    And pane 2 receives a claude command containing "SwarmForge Coder"
-    And each claude command includes "--permission-mode acceptEdits"
+    Then pane 0 receives a grok command containing "/tmp/swarmforge-Architect.md"
+    And pane 1 receives a grok command containing "/tmp/swarmforge-E2E-Interpreter.md"
+    And pane 2 receives a grok command containing "/tmp/swarmforge-Coder.md"
+    And each grok command includes "--permission-mode acceptEdits"
+    And each grok command includes "--rules"
 
   Scenario: Metrics pane tails the agent log file
     Given a tmux session "swarmforge" with 4 panes exists

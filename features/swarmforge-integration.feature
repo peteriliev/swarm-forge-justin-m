@@ -10,7 +10,7 @@ Feature: SwarmForge CLI Integration
     Given a recording commander and a fake filesystem
     And the fake filesystem contains a constitution file at "Constitution.md"
     When start.Run is called with the full configuration
-    Then preflight checks are performed for "tmux", "claude", and "watch"
+    Then preflight checks are performed for "tmux", "grok", and "watch"
     And directory setup creates "features", "logs", and "agent_context"
     And the startup banner is printed to stdout
     And a tmux session "swarmforge" with window "swarm" is created
@@ -19,9 +19,9 @@ Feature: SwarmForge CLI Integration
     And agent prompt files are written for "Architect", "Coder", and "E2E-Interpreter"
     And each prompt file contains the constitution content
     And each prompt file contains coordination instructions
-    And claude is launched in pane 0 with name "SwarmForge Architect"
-    And claude is launched in pane 1 with name "SwarmForge E2E-Interpreter"
-    And claude is launched in pane 2 with name "SwarmForge Coder"
+    And grok is launched in pane 0 with prompt ".swarmforge/prompts/Architect.md"
+    And grok is launched in pane 1 with prompt ".swarmforge/prompts/E2E-Interpreter.md"
+    And grok is launched in pane 2 with prompt ".swarmforge/prompts/Coder.md"
     And pane 3 receives "tail -f logs/agent_messages.log"
     And after all panes are initialized the commander attaches to session "swarmforge"
 
@@ -32,9 +32,9 @@ Feature: SwarmForge CLI Integration
     Then "kill-session" is called for "swarmforge" before "new-session"
 
   Scenario: Start sequence fails fast on missing dependency
-    Given a lookpath function that rejects "claude"
+    Given a lookpath function that rejects "grok"
     When start.Run is called with the full configuration
-    Then an error is returned containing "claude"
+    Then an error is returned containing "grok"
     And no tmux commands are executed
 
   Scenario: Start sequence fails if constitution file is missing

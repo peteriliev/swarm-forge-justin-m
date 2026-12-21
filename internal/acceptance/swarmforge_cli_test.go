@@ -97,7 +97,7 @@ func TestCLI_PreflightRejectsMissingDependency(t *testing.T) {
 	}
 
 	// When the user runs preflight checks
-	err := preflight.Check(lookPath, "tmux", "claude", "watch")
+	err := preflight.Check(lookPath, "tmux", "grok", "watch")
 
 	// Then an error is returned containing "tmux"
 	if err == nil {
@@ -111,13 +111,13 @@ func TestCLI_PreflightRejectsMissingDependency(t *testing.T) {
 // ── Scenario 2: Preflight passes with all dependencies ──────────────
 
 func TestCLI_PreflightPassesAllDeps(t *testing.T) {
-	// Given the system has "tmux", "claude", and "watch" installed
+	// Given the system has "tmux", "grok", and "watch" installed
 	lookPath := func(name string) (string, error) {
 		return "/usr/bin/" + name, nil
 	}
 
 	// When the user runs preflight checks
-	err := preflight.Check(lookPath, "tmux", "claude", "watch")
+	err := preflight.Check(lookPath, "tmux", "grok", "watch")
 
 	// Then no error is returned
 	if err != nil {
@@ -266,9 +266,9 @@ func TestCLI_StartCreates2x2Grid(t *testing.T) {
 	assertCallContains(t, cmd.Calls, "select-pane")
 }
 
-// ── Scenario 9: Agents launched with correct claude commands ────────
+// ── Scenario 9: Agents launched with correct grok commands ──────────
 
-func TestCLI_AgentsLaunchedWithClaudeCommands(t *testing.T) {
+func TestCLI_AgentsLaunchedWithGrokCommands(t *testing.T) {
 	// Given a tmux session "swarmforge" with 4 panes exists
 	cmd := NewRecordingCommander()
 	cmd.Sessions["swarmforge"] = true
@@ -285,22 +285,23 @@ func TestCLI_AgentsLaunchedWithClaudeCommands(t *testing.T) {
 	}
 	for _, a := range agents {
 		promptFile := fmt.Sprintf("/tmp/swarmforge-%s.md", a.name)
-		err := tmux.LaunchAgent(cmd, "swarmforge", a.pane, a.name, promptFile, "/project")
+		err := tmux.LaunchAgent(cmd, "swarmforge", a.pane, promptFile, "/project")
 		if err != nil {
 			t.Fatalf("LaunchAgent(%s) error: %v", a.name, err)
 		}
 	}
 
-	// Then each pane receives a claude command containing the agent name
-	assertSendKeysContains(t, cmd.Calls, "SwarmForge Architect")
-	assertSendKeysContains(t, cmd.Calls, "SwarmForge E2E-Interpreter")
-	assertSendKeysContains(t, cmd.Calls, "SwarmForge Coder")
+	// Then each pane receives a grok command that reads that agent's prompt file
+	assertSendKeysContains(t, cmd.Calls, "/tmp/swarmforge-Architect.md")
+	assertSendKeysContains(t, cmd.Calls, "/tmp/swarmforge-E2E-Interpreter.md")
+	assertSendKeysContains(t, cmd.Calls, "/tmp/swarmforge-Coder.md")
 
-	// And each claude command includes "--permission-mode acceptEdits"
+	// And each grok command includes "--permission-mode acceptEdits" and "--rules"
 	for _, call := range cmd.Calls {
 		joined := strings.Join(call, " ")
-		if strings.Contains(joined, "claude") {
+		if strings.Contains(joined, "grok") {
 			assertContains(t, joined, "--permission-mode acceptEdits")
+			assertContains(t, joined, "--rules")
 		}
 	}
 }
@@ -755,4 +756,3 @@ func lastIndexOfCallContaining(calls [][]string, keyword string) int {
 type noopAcceptanceSleeper struct{}
 
 func (noopAcceptanceSleeper) Sleep(_ time.Duration) {}
-
