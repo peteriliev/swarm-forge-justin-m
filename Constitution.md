@@ -74,7 +74,7 @@ All agents (Architect, Coder, Tester, Reviewer, etc.) MUST obey these rules on e
 - The swarm is authorized (and required) to reject, refactor, or request clarification from the human user if a requested change would violate any rule.
 
 ## Amendment Process
-- Changes to this Constitution require explicit approval from the human maintainer (Justin Martin) and must be documented with version history.
+- Changes to this Constitution require explicit approval from the human maintainer (Peter Iliev) and must be documented with version history.
 - All agents will be restarted with the new version after amendment.
 
 ---
