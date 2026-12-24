@@ -7,6 +7,12 @@ import {
   ESTIMATE_HELPER,
   LATER_DELIVERIES,
   MARKETING_CHECKBOX,
+  BIWEEKLY_HINT,
+  BIWEEKLY_LABEL,
+  BIWEEKLY_LATER,
+  FOLLOWING_CUTOFF,
+  FOLLOWING_WINDOW,
+  MONTHLY_HINT,
   MONTHLY_LABEL,
   NO_SUBSCRIPTION,
   ORDER_CONFIRMED,
@@ -16,22 +22,26 @@ import {
   TERMS_CHECKBOX,
 } from "../copy";
 import { FLAVOURS, flavourBySku, flavoursOfTypes } from "../domain/flavours";
-import { cartonsText, mixEstimate, mixLines, PRODUCT_TYPES, totalCartons, type Quantities } from "../domain/mix";
+import { followingWindow } from "../domain/offer";
+import { cartonsText, countText, mixEstimate, mixLines, PRODUCT_TYPES, totalCartons, type Quantities } from "../domain/mix";
 import type { StockPort } from "../domain/ports";
 import {
   ERROR_ALREADY_SUBSCRIBED,
-  MAX_CARTONS,
+  FREQUENCY_BIWEEKLY,
+  FREQUENCY_MONTHLY,
   MARKETING_NO,
   MARKETING_YES,
   STATUS_NONE,
   STICKS_SKU,
   TERMS_VERSION,
 } from "../domain/market";
-import type { DeliveryOrder, DeliveryWindow, Estimate, OrderLine, PaymentToken, Subscription } from "../domain/types";
+import type { DeliveryOrder, DeliveryWindow, Estimate, Frequency, OrderLine, PaymentToken, Subscription } from "../domain/types";
 import type {
   ConfirmationView,
   DashboardView,
   DateView,
+  FollowingView,
+  FrequencyView,
   ItemRow,
   ItemsView,
   LineView,
@@ -67,10 +77,11 @@ export function presentItems(
   types: readonly string[],
   quantities: Quantities,
   stock: StockPort,
+  frequency: Frequency,
 ): ItemsView {
   return {
     rows: flavoursOfTypes(types).map((flavour) => itemRow(flavour, quantities, stock)),
-    countLabel: `${totalCartons(quantities)} / ${MAX_CARTONS} cartons max`,
+    countLabel: countText(totalCartons(quantities), frequency),
     lines: lineViews(mixLines(quantities)),
     prices: priceView(mixEstimate(quantities)),
   };
@@ -91,13 +102,53 @@ function itemRow(
 }
 
 /** Formats the single offered start for the date step. */
-export function presentDate(window: DeliveryWindow): DateView {
+export function presentDate(window: DeliveryWindow, frequency: Frequency): DateView {
   return {
     startLabel: formatCivilDate(window.start),
     windowLabel: formatWindow(window),
-    laterLabel: LATER_DELIVERIES,
+    laterLabel: CADENCE_COPY[frequency].later,
+    following: presentFollowing(window, frequency),
   };
 }
+
+/** Formats the frequency radios with their carton-range hints. */
+export function presentFrequencies(selected: Frequency): FrequencyView {
+  return {
+    options: [
+      frequencyOption(FREQUENCY_MONTHLY, MONTHLY_LABEL, MONTHLY_HINT, selected),
+      frequencyOption(FREQUENCY_BIWEEKLY, BIWEEKLY_LABEL, BIWEEKLY_HINT, selected),
+    ],
+  };
+}
+
+/** Formats the next window and its cut-off. Monthly has none. */
+export function presentFollowing(
+  window: DeliveryWindow,
+  frequency: Frequency,
+): FollowingView | undefined {
+  if (frequency !== FREQUENCY_BIWEEKLY) {
+    return undefined;
+  }
+  const next = followingWindow(window);
+  return {
+    windowLabel: `${FOLLOWING_WINDOW}${formatWindow(next)}`,
+    cutoffLabel: `${FOLLOWING_CUTOFF}${formatCutoff(next.cutoff)}`,
+  };
+}
+
+function frequencyOption(
+  value: Frequency,
+  label: string,
+  hint: string,
+  selected: Frequency,
+) {
+  return { value, label, hint, checked: value === selected };
+}
+
+const CADENCE_COPY: Record<Frequency, { label: string; later: string }> = {
+  monthly: { label: MONTHLY_LABEL, later: LATER_DELIVERIES },
+  biweekly: { label: BIWEEKLY_LABEL, later: BIWEEKLY_LATER },
+};
 
 type ReviewInput = {
   fullName: string;
@@ -105,6 +156,7 @@ type ReviewInput = {
   window: DeliveryWindow;
   lines: OrderLine[];
   estimate: Estimate;
+  frequency: Frequency;
 };
 
 /** Formats the review page from the draft and today's catalogue estimate. */
@@ -113,7 +165,7 @@ export function presentReview(input: ReviewInput): ReviewView {
     fullName: input.fullName,
     brand: input.token.brand,
     last4: input.token.last4,
-    frequencyLabel: MONTHLY_LABEL,
+    frequencyLabel: CADENCE_COPY[input.frequency].label,
     windowLabel: formatWindow(input.window),
     lines: lineViews(input.lines),
     prices: priceView(input.estimate),
@@ -153,9 +205,10 @@ export function presentDashboard(subscription: Subscription, delivery: DeliveryO
     heading: DASHBOARD_HEADING,
     status: subscription.status,
     reference: subscription.id,
-    frequencyLabel: MONTHLY_LABEL,
+    frequencyLabel: CADENCE_COPY[subscription.standardOrder.frequency].label,
     windowLabel: formatWindow(delivery.window),
     cutoffLabel: formatCutoff(delivery.window.cutoff),
+    following: presentFollowing(delivery.window, subscription.standardOrder.frequency),
     lines: lineViews(delivery.lines),
     prices: priceView(delivery.estimate),
   };

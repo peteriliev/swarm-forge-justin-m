@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cutoffInstant, deliveryWindow, offeredStart } from "../../app/domain/offer";
+import { cutoffInstant, deliveryWindow, followingWindow, offeredStart } from "../../app/domain/offer";
 
 const FIRST_DECEMBER = new Date("2020-12-01T00:00:00.000Z");
 const TWENTY_FIFTH_DECEMBER = new Date("2020-12-25T00:00:00.000Z");
@@ -38,5 +38,20 @@ describe("cut-off instant", () => {
   it("is 25 Jul 2021 at 00:00 Europe/London for a 1 Aug 2021 window", () => {
     const instant = cutoffInstant({ year: 2021, month: 8, day: 1 });
     expect(instant.toISOString()).toBe("2021-07-24T23:00:00.000Z");
+  });
+});
+
+describe("following window", () => {
+  it("starts fourteen days after the first window with the same length and lead", () => {
+    expect(followingWindow(deliveryWindow(FIRST_DECEMBER))).toEqual({
+      start: { year: 2021, month: 1, day: 15 },
+      end: { year: 2021, month: 1, day: 18 },
+      cutoff: { year: 2021, month: 1, day: 8 },
+    });
+  });
+
+  it("adds fourteen calendar days to a February start", () => {
+    const window = deliveryWindow(new Date("2021-01-20T00:00:00.000Z"));
+    expect(followingWindow(window).start).toEqual({ year: 2021, month: 2, day: 15 });
   });
 });

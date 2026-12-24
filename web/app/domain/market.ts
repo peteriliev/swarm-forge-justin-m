@@ -24,6 +24,9 @@ export const PRODUCT_VEEV = "VEEV";
 export const MIN_CARTONS = 2;
 export const MAX_CARTONS = 5;
 export const FREQUENCY_MONTHLY = "monthly" as const;
+export const FREQUENCY_BIWEEKLY = "biweekly" as const;
+export const BIWEEKLY_CARTONS = 2;
+export const FOLLOWING_DAYS = 14;
 export const STATUS_ACTIVE = "Active" as const;
 export const STATUS_PAUSED = "Paused" as const;
 export const STATUS_ON_HOLD = "OnHold" as const;
@@ -69,6 +72,7 @@ export const ERROR_EMPTY_TYPE =
   "Choose at least one carton for each product type you select.";
 export const ERROR_LIMITS =
   "A minimum of 2 cartons and a maximum of 5 cartons apply to the whole order.";
+export const ERROR_BIWEEKLY = "Every 2 weeks orders must be exactly 2 cartons.";
 export const ERROR_ALREADY_SUBSCRIBED =
   "It looks like you already have a subscription set up. However, if you'd like a change, you can change your order.";
 

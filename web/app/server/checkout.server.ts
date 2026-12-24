@@ -1,5 +1,5 @@
 import { placeOrder } from "../domain/place-order";
-import type { Address, DeliveryWindow, PaymentToken } from "../domain/types";
+import type { Address, DeliveryWindow, Frequency, PaymentToken } from "../domain/types";
 import { validateDetails } from "../domain/details";
 import { mixEstimate, mixLines, type Quantities } from "../domain/mix";
 import { tokeniseCard } from "../domain/card";
@@ -12,7 +12,7 @@ import { formText, redirectSeeOther, requireCustomer } from "./http.server";
 import { logConfirmed } from "./log.server";
 import { presentReview } from "./present.server";
 import type { Draft } from "./state.server";
-import { draftQuantities, ensureDraft } from "./state.server";
+import { draftFrequency, draftQuantities, ensureDraft } from "./state.server";
 
 const DATE_PATH = "/configure/date";
 const DETAILS_PATH = "/checkout/details";
@@ -81,6 +81,7 @@ export function reviewPage(request: Request): ReviewView {
     window: draft.window,
     lines: mixLines(draft.quantities),
     estimate: mixEstimate(draft.quantities),
+    frequency: draft.frequency,
   });
 }
 
@@ -140,6 +141,7 @@ type CompleteDraft = {
   token: PaymentToken;
   window: DeliveryWindow;
   quantities: Quantities;
+  frequency: Frequency;
 };
 
 function requireComplete(draft: Draft | undefined): CompleteDraft {
@@ -172,6 +174,7 @@ function completeDraft(draft: Draft): CompleteDraft | undefined {
     token: draft.token,
     window: draft.window,
     quantities: draftQuantities(draft),
+    frequency: draftFrequency(draft),
   };
 }
 
@@ -184,6 +187,7 @@ function commandFrom(draft: CompleteDraft, form: FormData) {
     token: draft.token,
     window: draft.window,
     quantities: draft.quantities,
+    frequency: draft.frequency,
     termsVersion: formText(form, TERMS_FIELD),
     marketingOptIn: formText(form, MARKETING_FIELD) === MARKETING_YES,
   };

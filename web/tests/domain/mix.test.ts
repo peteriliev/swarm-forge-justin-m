@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { flavourBySku, flavoursOfTypes } from "../../app/domain/flavours";
 import {
   cartonsText,
+  countText,
   defaultQuantities,
   mixEstimate,
   mixLines,
@@ -10,12 +11,14 @@ import {
   pruneQuantities,
   totalCartons,
   validateMix,
+  validateTotal,
   validateTypes,
 } from "../../app/domain/mix";
 
 const NO_TYPE = "Select at least one product type.";
 const EMPTY_TYPE = "Choose at least one carton for each product type you select.";
 const LIMITS = "A minimum of 2 cartons and a maximum of 5 cartons apply to the whole order.";
+const BIWEEKLY = "Every 2 weeks orders must be exactly 2 cartons.";
 const WIREFRAME = { "heets-amber": 2, "heets-yellow": 1, "veev-classic-auburn": 2 };
 
 describe("flavours", () => {
@@ -58,24 +61,48 @@ describe("posted types", () => {
 
 describe("mix validation", () => {
   it("asks for a carton in every selected type", () => {
-    expect(validateMix(["HEETS", "VEEV"], { "heets-amber": 2 })).toBe(EMPTY_TYPE);
-    expect(validateMix(["HEETS"], { "heets-amber": 0 })).toBe(EMPTY_TYPE);
+    expect(validateMix(["HEETS", "VEEV"], { "heets-amber": 2 }, "monthly")).toBe(EMPTY_TYPE);
+    expect(validateMix(["HEETS"], { "heets-amber": 0 }, "monthly")).toBe(EMPTY_TYPE);
   });
 
   it("checks the order total after the per-type rule", () => {
-    expect(validateMix(["HEETS"], { "heets-amber": 1 })).toBe(LIMITS);
-    expect(validateMix(["HEETS"], { "heets-amber": 6 })).toBe(LIMITS);
-    expect(validateMix(["HEETS", "VEEV"], { "heets-amber": 6 })).toBe(EMPTY_TYPE);
+    expect(validateMix(["HEETS"], { "heets-amber": 1 }, "monthly")).toBe(LIMITS);
+    expect(validateMix(["HEETS"], { "heets-amber": 6 }, "monthly")).toBe(LIMITS);
+    expect(validateMix(["HEETS", "VEEV"], { "heets-amber": 6 }, "monthly")).toBe(EMPTY_TYPE);
   });
 
   it("accepts 2 and 5 cartons", () => {
-    expect(validateMix(["HEETS"], { "heets-amber": 2 })).toBeUndefined();
-    expect(validateMix(["HEETS"], { "heets-amber": 5 })).toBeUndefined();
-    expect(validateMix(["HEETS", "VEEV"], WIREFRAME)).toBeUndefined();
+    expect(validateMix(["HEETS"], { "heets-amber": 2 }, "monthly")).toBeUndefined();
+    expect(validateMix(["HEETS"], { "heets-amber": 5 }, "monthly")).toBeUndefined();
+    expect(validateMix(["HEETS", "VEEV"], WIREFRAME, "monthly")).toBeUndefined();
   });
 
   it("counts a mix of flavours of one type", () => {
-    expect(validateMix(["HEETS"], { "heets-amber": 1, "heets-yellow": 1 })).toBeUndefined();
+    expect(validateMix(["HEETS"], { "heets-amber": 1, "heets-yellow": 1 }, "monthly")).toBeUndefined();
+  });
+});
+
+describe("every 2 weeks", () => {
+  it("requires exactly 2 cartons", () => {
+    expect(validateMix(["HEETS"], { "heets-amber": 1 }, "biweekly")).toBe(BIWEEKLY);
+    expect(validateMix(["HEETS"], { "heets-amber": 3 }, "biweekly")).toBe(BIWEEKLY);
+    expect(validateMix(["HEETS"], { "heets-amber": 2 }, "biweekly")).toBeUndefined();
+  });
+
+  it("still asks for a carton in every selected type first", () => {
+    expect(validateMix(["HEETS", "VEEV"], { "heets-amber": 2 }, "biweekly")).toBe(EMPTY_TYPE);
+  });
+
+  it("checks only the total", () => {
+    expect(validateTotal("biweekly", { "heets-amber": 1 })).toBe(BIWEEKLY);
+    expect(validateTotal("biweekly", { "heets-amber": 2 })).toBeUndefined();
+    expect(validateTotal("monthly", { "heets-amber": 1 })).toBe(LIMITS);
+    expect(validateTotal("monthly", { "heets-amber": 5 })).toBeUndefined();
+  });
+
+  it("words the running count for each cadence", () => {
+    expect(countText(2, "biweekly")).toBe("2 / 2 cartons");
+    expect(countText(3, "monthly")).toBe("3 / 5 cartons max");
   });
 });
 

@@ -86,3 +86,5 @@ export const FLAVOUR_SKUS: Readonly<Record<string, string>> = {
   Turquoise: "heets-turquoise",
   "Classic Auburn": "veev-classic-auburn",
 };
+
+export const FREQUENCY_PATH = "/configure/frequency";

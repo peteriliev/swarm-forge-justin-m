@@ -13,6 +13,7 @@ const testDir = defineBddConfig({
     "../features/cpd-01-subscribe.feature",
     "../features/cpd-02-one-subscription.feature",
     "../features/cpd-03-mix-and-limits.feature",
+    "../features/cpd-04-every-two-weeks.feature",
   ],
   steps: "tests/steps/**/*.ts",
 });

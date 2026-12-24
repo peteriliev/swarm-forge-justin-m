@@ -52,6 +52,29 @@ describe("place order", () => {
     expect(result.delivery.estimate.totalPence).toBe(18_250);
   });
 
+  it("stores the chosen frequency", () => {
+    const harness = createHarness();
+    const result = placeOrder(validCommand({ frequency: "biweekly" }), harness.deps);
+    expect(result.ok).toBe(true);
+    expect(harness.subscriptions[0]?.standardOrder.frequency).toBe("biweekly");
+  });
+
+  it("refuses every 2 weeks unless the cartons total 2", () => {
+    const harness = createHarness();
+    const quantities = { "heets-amber": 3 };
+    const result = placeOrder(validCommand({ frequency: "biweekly", quantities }), harness.deps);
+    expect(result).toEqual({ ok: false, error: "Every 2 weeks orders must be exactly 2 cartons." });
+    expect(harness.subscriptions).toHaveLength(0);
+    expect(harness.outbox).toHaveLength(0);
+  });
+
+  it("refuses a monthly order outside 2 to 5 cartons", () => {
+    const harness = createHarness();
+    const result = placeOrder(validCommand({ quantities: { "heets-amber": 6 } }), harness.deps);
+    expect(result.ok).toBe(false);
+    expect(harness.subscriptions).toHaveLength(0);
+  });
+
   it("fails a missing name before a subscription exists", () => {
     const harness = createHarness();
     const result = placeOrder(validCommand({ fullName: "" }), harness.deps);
@@ -116,6 +139,7 @@ function validCommand(overrides: Partial<PlaceOrderCommand> = {}): PlaceOrderCom
       cutoff: { year: 2020, month: 12, day: 25 },
     },
     quantities: { "heets-amber": 2 },
+    frequency: "monthly",
     termsVersion: "cpd-gtc-2020-08",
     marketingOptIn: true,
     ...overrides,

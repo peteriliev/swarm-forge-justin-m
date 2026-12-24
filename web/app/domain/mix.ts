@@ -2,18 +2,21 @@ import { estimateFromUnitPrices } from "./estimate";
 import { FLAVOURS, flavourBySku, flavoursOfTypes, type Flavour } from "./flavours";
 import {
   AMBER_SKU,
+  BIWEEKLY_CARTONS,
+  ERROR_BIWEEKLY,
   ERROR_EMPTY_TYPE,
   ERROR_LIMITS,
   ERROR_NO_TYPE,
   MAX_CARTONS,
   MIN_CARTONS,
+  FREQUENCY_BIWEEKLY,
   PRODUCT_HEETS,
   PRODUCT_VEEV,
   STICKS_PENCE,
   STICKS_QUANTITY,
   STICKS_SKU,
 } from "./market";
-import type { Estimate, OrderLine, UnitPrice } from "./types";
+import type { Estimate, Frequency, OrderLine, UnitPrice } from "./types";
 
 /** Paid cartons per flavour sku. */
 export type Quantities = Record<string, number>;
@@ -46,16 +49,36 @@ export function validateTypes(types: readonly string[]): string | undefined {
   return ERROR_NO_TYPE;
 }
 
-/** Checks a carton for every selected type, then the order limits. */
-export function validateMix(types: readonly string[], quantities: Quantities): string | undefined {
+/** Checks a carton for every selected type, then the order total for the cadence. */
+export function validateMix(
+  types: readonly string[],
+  quantities: Quantities,
+  frequency: Frequency,
+): string | undefined {
   if (types.some((type) => !hasCartons(type, quantities))) {
     return ERROR_EMPTY_TYPE;
   }
+  return validateTotal(frequency, quantities);
+}
+
+/** Checks the paid-carton total: 2 to 5 monthly, exactly 2 every 2 weeks. */
+export function validateTotal(frequency: Frequency, quantities: Quantities): string | undefined {
   const total = totalCartons(quantities);
+  if (frequency === FREQUENCY_BIWEEKLY) {
+    return biweeklyError(total);
+  }
   if (total < MIN_CARTONS || total > MAX_CARTONS) {
     return ERROR_LIMITS;
   }
   return undefined;
+}
+
+/** The running count shown on the items step. */
+export function countText(total: number, frequency: Frequency): string {
+  if (frequency === FREQUENCY_BIWEEKLY) {
+    return `${total} / ${BIWEEKLY_CARTONS} cartons`;
+  }
+  return `${total} / ${MAX_CARTONS} cartons max`;
 }
 
 /** Keeps only the flavours of the selected types. */
@@ -123,4 +146,11 @@ function pushLine(
   if (quantity) {
     lines.push({ sku, quantity, unitPence });
   }
+}
+
+function biweeklyError(total: number): string | undefined {
+  if (total === BIWEEKLY_CARTONS) {
+    return undefined;
+  }
+  return ERROR_BIWEEKLY;
 }

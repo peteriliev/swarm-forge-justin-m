@@ -1,8 +1,9 @@
 import { flavourBySku } from "../domain/flavours";
-import { INITIAL_SEQUENCE, PRODUCT_HEETS, RESET_INSTANT } from "../domain/market";
+import { FREQUENCY_MONTHLY, INITIAL_SEQUENCE, PRODUCT_HEETS, RESET_INSTANT } from "../domain/market";
 import { defaultQuantities, pruneQuantities, type Quantities } from "../domain/mix";
 import type {
   Address,
+  Frequency,
   CustomerProfile,
   DeliveryOrder,
   DeliveryWindow,
@@ -13,7 +14,7 @@ import type {
 export type Draft = {
   customerId: string;
   types?: string[];
-  frequency?: "monthly";
+  frequency?: Frequency;
   quantities?: Quantities;
   window?: DeliveryWindow;
   fullName?: string;
@@ -131,4 +132,9 @@ export function setStock(state: ShopState, sku: string, onHand: number): boolean
   }
   state.stock.set(sku, onHand);
   return true;
+}
+
+/** The draft cadence. Once a month is the entry default. */
+export function draftFrequency(draft: Draft | undefined): Frequency {
+  return draft?.frequency ?? FREQUENCY_MONTHLY;
 }

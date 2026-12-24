@@ -2,7 +2,7 @@
 # Behavior source: features/subscriptions-vertical-slices.md (CPD-01).
 # After the simulator reset, the clock is 2020-12-01T00:00:00.000Z
 # (00:00 Europe/London). The only offered start is 1 Jan 2021.
-# CPD-03 supersedes the CPD-01 lines that hid VEEV, Yellow, and Turquoise. Defaults stay HEETS and Amber x2.
+# CPD-03 and CPD-04 supersede the CPD-01 lines that hid VEEV, Yellow, Turquoise, and Every 2 weeks. Defaults stay HEETS, monthly, and Amber x2.
 # This file is the shop's Playwright source. It is not a SwarmForge Go feature.
 
 Feature: Subscribe and see the next delivery
@@ -25,7 +25,6 @@ Feature: Subscribe and see the next delivery
     Then I see "HEETS"
     When I continue
     Then I see "Once a month"
-    And I do not see "Every 2 weeks"
     When I continue
     Then I see "Amber"
     And I see "2 cartons"

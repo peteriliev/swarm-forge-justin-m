@@ -1,6 +1,6 @@
 import { Link, useLoaderData } from "react-router";
 import { dashboardPage } from "../server/read.server";
-import { OrderLines, PriceBreakdown } from "../ui/summary";
+import { Following, OrderLines, PriceBreakdown } from "../ui/summary";
 import type { DashboardView } from "../view-models";
 
 export function loader({ request }: { request: Request }): DashboardView {
@@ -37,6 +37,7 @@ function FilledDashboard({ page }: { page: DashboardView & { empty: false } }) {
       <p>{page.frequencyLabel}</p>
       <p>{page.windowLabel}</p>
       <p>{page.cutoffLabel}</p>
+      <Following following={page.following} />
       <OrderLines lines={page.lines} />
       <PriceBreakdown prices={page.prices} />
     </main>

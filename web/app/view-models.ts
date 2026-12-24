@@ -33,10 +33,27 @@ export type ItemsView = {
   prices: PriceView;
 };
 
+export type FollowingView = {
+  windowLabel: string;
+  cutoffLabel: string;
+};
+
 export type DateView = {
   startLabel: string;
   windowLabel: string;
   laterLabel: string;
+  following?: FollowingView;
+};
+
+export type FrequencyOption = {
+  value: string;
+  label: string;
+  hint: string;
+  checked: boolean;
+};
+
+export type FrequencyView = {
+  options: FrequencyOption[];
 };
 
 export type ReviewView = {
@@ -79,6 +96,7 @@ export type DashboardView =
       frequencyLabel: string;
       windowLabel: string;
       cutoffLabel: string;
+      following?: FollowingView;
       lines: LineView[];
       prices: PriceView;
     };

@@ -1,10 +1,9 @@
 import { firstDetailsError } from "./details";
-import { mixEstimate, mixLines, type Quantities } from "./mix";
+import { mixEstimate, mixLines, validateTotal, type Quantities } from "./mix";
 import {
   ERROR_ALREADY_SUBSCRIBED,
   ERROR_TERMS,
   EVENT_CONFIRMED,
-  FREQUENCY_MONTHLY,
   STATUS_ACTIVE,
   STATUS_SCHEDULED,
   TERMS_VERSION,
@@ -25,6 +24,7 @@ import type {
   CustomerProfile,
   DeliveryOrder,
   DeliveryWindow,
+  Frequency,
   Estimate,
   OrderLine,
   PaymentToken,
@@ -39,6 +39,7 @@ export type PlaceOrderCommand = {
   token: PaymentToken;
   window: DeliveryWindow;
   quantities: Quantities;
+  frequency: Frequency;
   termsVersion: string;
   marketingOptIn: boolean;
 };
@@ -91,7 +92,7 @@ function rejectCommand(command: PlaceOrderCommand): string | undefined {
   if (command.termsVersion !== TERMS_VERSION) {
     return ERROR_TERMS;
   }
-  return undefined;
+  return validateTotal(command.frequency, command.quantities);
 }
 
 function toDetails(command: PlaceOrderCommand) {
@@ -130,7 +131,7 @@ function buildSubscription(
     termsVersion: TERMS_VERSION,
     marketingOptIn: command.marketingOptIn,
     standardOrder: {
-      frequency: FREQUENCY_MONTHLY,
+      frequency: command.frequency,
       lines: copyLines(lines),
       window: copyWindow(command.window),
     },

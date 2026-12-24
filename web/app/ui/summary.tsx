@@ -6,7 +6,7 @@ import {
   TAX_LABEL,
   TOTAL_LABEL,
 } from "../copy";
-import type { LineView, PriceView } from "../view-models";
+import type { FollowingView, LineView, PriceView } from "../view-models";
 
 /** Renders the standing order lines. */
 export function OrderLines({ lines }: { lines: LineView[] }) {
@@ -54,6 +54,19 @@ function PriceRow({ label, value }: { label: string; value: string }) {
     <>
       <dt>{label}</dt>
       <dd>{value}</dd>
+    </>
+  );
+}
+
+/** Renders the following window and cut-off, or nothing for a monthly order. */
+export function Following({ following }: { following?: FollowingView }) {
+  if (!following) {
+    return null;
+  }
+  return (
+    <>
+      <p>{following.windowLabel}</p>
+      <p>{following.cutoffLabel}</p>
     </>
   );
 }

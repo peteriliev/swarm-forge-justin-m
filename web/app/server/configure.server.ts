@@ -1,16 +1,25 @@
 import { deliveryWindow } from "../domain/offer";
 import { flavoursOfTypes } from "../domain/flavours";
-import { FREQUENCY_MONTHLY } from "../domain/market";
-import { normalizeTypes, parseQuantity, pruneQuantities, validateMix, validateTypes, type Quantities } from "../domain/mix";
+import { parseFrequency } from "../domain/frequency";
+import { FREQUENCY_BIWEEKLY } from "../domain/market";
+import { defaultQuantities, normalizeTypes, parseQuantity, pruneQuantities, validateMix, validateTypes, type Quantities } from "../domain/mix";
+import type { Frequency } from "../domain/types";
 import type { StockPort } from "../domain/ports";
-import type { DateView, ItemsView, TypeView } from "../view-models";
+import type { DateView, FrequencyView, ItemsView, TypeView } from "../view-models";
 import { getShop, projectNow } from "./composition.server";
 import { refuseSecond } from "./guard.server";
 import { formText, readCustomerId, redirectSeeOther, requireCustomer } from "./http.server";
-import { presentBlockedConfigurator, presentDate, presentItems, presentTypes } from "./present.server";
-import { draftQuantities, draftTypes, ensureDraft, findSubscription } from "./state.server";
+import {
+  presentBlockedConfigurator,
+  presentDate,
+  presentFrequencies,
+  presentItems,
+  presentTypes,
+} from "./present.server";
+import { draftFrequency, draftQuantities, draftTypes, ensureDraft, findSubscription } from "./state.server";
 
 const TYPE_FIELD = "type";
+const FREQUENCY_FIELD = "frequency";
 const INTENT_FIELD = "intent";
 const INTENT_UPDATE = "update";
 const FREQUENCY_PATH = "/configure/frequency";
@@ -52,8 +61,14 @@ export async function saveTypes(request: Request): Promise<Response | { error: s
   return writeTypes(request);
 }
 
-/** Stores the monthly cadence and moves to items. */
-export function saveFrequency(request: Request): Response {
+/** Shows the frequency step with the draft cadence selected. */
+export function frequencyPage(request: Request): FrequencyView {
+  projectNow(getShop());
+  return presentFrequencies(draftFrequency(draftOf(request)));
+}
+
+/** Stores the chosen cadence and moves to items. */
+export async function saveFrequency(request: Request): Promise<Response> {
   const refused = refuseSecond(request);
   if (refused) {
     return refused;
@@ -66,7 +81,7 @@ export function itemsPage(request: Request): ItemsView {
   const shop = getShop();
   projectNow(shop);
   const draft = draftOf(request);
-  return presentItems(draftTypes(draft), draftQuantities(draft), shop.stock);
+  return presentItems(draftTypes(draft), draftQuantities(draft), shop.stock, draftFrequency(draft));
 }
 
 /** Stores the cartons, then updates the estimate or continues when the mix is valid. */
@@ -84,7 +99,7 @@ export function openDate(request: Request): DateView | Response {
   if (refused) {
     return refused;
   }
-  return datePage();
+  return datePage(draftFrequency(draftOf(request)));
 }
 
 /** Stores the offered window and moves to delivery details. */
@@ -110,9 +125,13 @@ async function writeTypes(request: Request): Promise<Response | { error: string 
   return redirectSeeOther(FREQUENCY_PATH);
 }
 
-function writeFrequency(request: Request): Response {
+async function writeFrequency(request: Request): Promise<Response> {
+  const form = await request.formData();
   const draft = draftFor(request);
-  draft.frequency = FREQUENCY_MONTHLY;
+  draft.frequency = parseFrequency(formText(form, FREQUENCY_FIELD)) ?? draftFrequency(draft);
+  if (draft.frequency === FREQUENCY_BIWEEKLY) {
+    draft.quantities = defaultQuantities();
+  }
   return redirectSeeOther(ITEMS_PATH);
 }
 
@@ -127,7 +146,7 @@ async function writeItems(request: Request): Promise<Response | { error: string 
   if (formText(form, INTENT_FIELD) === INTENT_UPDATE) {
     return redirectSeeOther(ITEMS_PATH);
   }
-  const error = validateMix(types, draft.quantities);
+  const error = validateMix(types, draft.quantities, draftFrequency(draft));
   if (error) {
     return { error };
   }
@@ -161,10 +180,10 @@ function draftOf(request: Request) {
   return getShop().state.drafts.get(customerId);
 }
 
-function datePage(): DateView {
+function datePage(frequency: Frequency): DateView {
   const shop = getShop();
   projectNow(shop);
-  return presentDate(deliveryWindow(shop.clock.now()));
+  return presentDate(deliveryWindow(shop.clock.now()), frequency);
 }
 
 function storeDate(request: Request): Response {

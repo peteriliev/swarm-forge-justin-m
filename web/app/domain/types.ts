@@ -1,3 +1,5 @@
+export type Frequency = "monthly" | "biweekly";
+
 export type CivilDate = {
   year: number;
   month: number;
@@ -47,7 +49,7 @@ export type OrderLine = {
 };
 
 export type StandardOrder = {
-  frequency: "monthly";
+  frequency: Frequency;
   lines: OrderLine[];
   window: DeliveryWindow;
 };
