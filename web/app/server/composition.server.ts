@@ -1,3 +1,4 @@
+import { lockIfDue } from "../domain/lock";
 import { projectSubscription } from "../domain/project";
 import type { PlaceOrderDeps } from "../domain/place-order";
 import {
@@ -62,6 +63,9 @@ export function projectNow(shop: Shop): void {
   shop.state.projectedAt = now.toISOString();
   for (const [id, subscription] of shop.state.subscriptions) {
     shop.state.subscriptions.set(id, projectSubscription(subscription, now));
+  }
+  for (const [id, order] of shop.state.deliveries) {
+    shop.state.deliveries.set(id, lockIfDue(order, now));
   }
 }
 

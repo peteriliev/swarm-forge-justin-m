@@ -32,6 +32,7 @@ export const STATUS_PAUSED = "Paused" as const;
 export const STATUS_ON_HOLD = "OnHold" as const;
 export const STATUS_INACTIVE = "Inactive" as const;
 export const STATUS_SCHEDULED = "Scheduled" as const;
+export const STATUS_PROCESSING = "Processing" as const;
 export const STATUS_NONE = "none";
 export const EVENT_CONFIRMED = "subscription_confirmed";
 export const TERMS_VERSION = "cpd-gtc-2020-08";
@@ -73,6 +74,7 @@ export const ERROR_EMPTY_TYPE =
 export const ERROR_LIMITS =
   "A minimum of 2 cartons and a maximum of 5 cartons apply to the whole order.";
 export const ERROR_BIWEEKLY = "Every 2 weeks orders must be exactly 2 cartons.";
+export const ERROR_LOCKED = "This order is being processed and cannot be changed.";
 export const ERROR_ALREADY_SUBSCRIBED =
   "It looks like you already have a subscription set up. However, if you'd like a change, you can change your order.";
 

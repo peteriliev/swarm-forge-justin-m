@@ -33,6 +33,10 @@ function FilledDashboard({ page }: { page: DashboardView & { empty: false } }) {
     <main>
       <h1>{page.heading}</h1>
       <p>{page.status}</p>
+      <p>{page.orderStatusLabel}</p>
+      {page.notices.map((notice) => (
+        <p key={notice}>{notice}</p>
+      ))}
       <p>{page.reference}</p>
       <p>{page.frequencyLabel}</p>
       <p>{page.windowLabel}</p>

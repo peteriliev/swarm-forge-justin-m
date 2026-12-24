@@ -74,7 +74,7 @@ export async function placeAmberSubscription(page: Page, entered: EnteredDetails
   await expect(page.locator("body")).toContainText(ORDER_CONFIRMED);
 }
 
-async function fillDelivery(page: Page, entered: EnteredDetails): Promise<void> {
+export async function fillDelivery(page: Page, entered: EnteredDetails): Promise<void> {
   await enterTracked(page, entered, "fullName", LABEL_FULL_NAME, EXAMPLE_FULL_NAME);
   await enterTracked(page, entered, "phone", LABEL_PHONE, EXAMPLE_PHONE);
   await enterLabeled(page, LABEL_ADDRESS_LINE_1, EXAMPLE_ADDRESS_LINE_1);
@@ -82,7 +82,7 @@ async function fillDelivery(page: Page, entered: EnteredDetails): Promise<void> 
   await enterTracked(page, entered, "postcode", LABEL_POSTCODE, EXAMPLE_POSTCODE);
 }
 
-async function fillCard(page: Page, entered: EnteredDetails): Promise<void> {
+export async function fillCard(page: Page, entered: EnteredDetails): Promise<void> {
   await enterTracked(page, entered, "cardNumber", LABEL_CARD_NUMBER, EXAMPLE_CARD_NUMBER);
   await enterLabeled(page, LABEL_EXPIRY_MONTH, EXAMPLE_EXPIRY_MONTH);
   await enterLabeled(page, LABEL_EXPIRY_YEAR, EXAMPLE_EXPIRY_YEAR);

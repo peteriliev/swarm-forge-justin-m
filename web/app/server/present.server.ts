@@ -4,6 +4,10 @@ import {
   CONFIRMED_SENTENCE,
   DASHBOARD_HEADING,
   DASHBOARD_LINK,
+  EDIT_UNTIL_PREFIX,
+  FOLLOWING_DELIVERY_NOTICE,
+  ORDER_STATUS_PREFIX,
+  PROCESSING_NOTICE,
   ESTIMATE_HELPER,
   LATER_DELIVERIES,
   MARKETING_CHECKBOX,
@@ -22,6 +26,7 @@ import {
   TERMS_CHECKBOX,
 } from "../copy";
 import { FLAVOURS, flavourBySku, flavoursOfTypes } from "../domain/flavours";
+import { sameAddress } from "../domain/address";
 import { followingWindow } from "../domain/offer";
 import { cartonsText, countText, mixEstimate, mixLines, PRODUCT_TYPES, totalCartons, type Quantities } from "../domain/mix";
 import type { StockPort } from "../domain/ports";
@@ -32,6 +37,7 @@ import {
   MARKETING_NO,
   MARKETING_YES,
   STATUS_NONE,
+  STATUS_SCHEDULED,
   STICKS_SKU,
   TERMS_VERSION,
 } from "../domain/market";
@@ -51,9 +57,12 @@ import type {
   TypeView,
 } from "../view-models";
 import { formatCivilDate, formatCutoff, formatFreeAmount, formatWindow, priceView } from "./format.server";
-import { findSubscription, type ShopState } from "./state.server";
+import { findDelivery, findSubscription, type ShopState } from "./state.server";
 
 const OBSERVE_DRAFT_QUANTITY = "Draft quantity ";
+const OBSERVE_OPEN_ORDER = "Open order status";
+const OBSERVE_STANDARD_QUANTITY = "Standard order quantity ";
+const OBSERVE_ADDRESS_COPIED = "Locked order address copies delivery details";
 const OBSERVE_CAPTURE = "Capture calls";
 const OBSERVE_OUTBOX = "Outbox";
 const OBSERVE_STATUS = "Status";
@@ -208,10 +217,19 @@ export function presentDashboard(subscription: Subscription, delivery: DeliveryO
     frequencyLabel: CADENCE_COPY[subscription.standardOrder.frequency].label,
     windowLabel: formatWindow(delivery.window),
     cutoffLabel: formatCutoff(delivery.window.cutoff),
+    orderStatusLabel: `${ORDER_STATUS_PREFIX}${delivery.status}`,
+    notices: orderNotices(delivery),
     following: presentFollowing(delivery.window, subscription.standardOrder.frequency),
     lines: lineViews(delivery.lines),
     prices: priceView(delivery.estimate),
   };
+}
+
+function orderNotices(delivery: DeliveryOrder): string[] {
+  if (delivery.status === STATUS_SCHEDULED) {
+    return [`${EDIT_UNTIL_PREFIX}${formatCutoff(delivery.window.cutoff)}.`];
+  }
+  return [PROCESSING_NOTICE, FOLLOWING_DELIVERY_NOTICE];
 }
 
 /** Formats the confirmation page. */
@@ -235,10 +253,36 @@ export function presentObserve(state: ShopState, customerId: string | undefined)
   const rows = baseRows(state, subscription);
   rows.push(countRow(state, customerId));
   rows.push(...draftRows(state, customerId));
+  rows.push(...orderRows(state, subscription));
   if (subscription) {
     rows.push({ label: OBSERVE_REFERENCE, value: subscription.id });
   }
   return { rows };
+}
+
+function orderRows(state: ShopState, subscription: Subscription | undefined): ObserveRow[] {
+  const delivery = subscription ? findDelivery(state, subscription.id) : undefined;
+  return [
+    { label: OBSERVE_OPEN_ORDER, value: delivery?.status ?? STATUS_NONE },
+    ...standardRows(subscription),
+    { label: OBSERVE_ADDRESS_COPIED, value: String(addressCopied(state, delivery)) },
+  ];
+}
+
+function standardRows(subscription: Subscription | undefined): ObserveRow[] {
+  const lines = subscription?.standardOrder.lines ?? [];
+  return FLAVOURS.map((flavour) => ({
+    label: `${OBSERVE_STANDARD_QUANTITY}${flavour.label}`,
+    value: String(lines.find((line) => line.sku === flavour.sku)?.quantity ?? 0),
+  }));
+}
+
+function addressCopied(state: ShopState, delivery: DeliveryOrder | undefined): boolean {
+  const profile = delivery ? state.profiles.get(delivery.customerId) : undefined;
+  if (!delivery || !profile) {
+    return false;
+  }
+  return sameAddress(delivery.shipTo, profile.shipTo) && sameAddress(delivery.billingAddress, profile.billingAddress);
 }
 
 function draftRows(state: ShopState, customerId: string | undefined): ObserveRow[] {

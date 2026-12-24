@@ -96,6 +96,8 @@ export type DashboardView =
       frequencyLabel: string;
       windowLabel: string;
       cutoffLabel: string;
+      orderStatusLabel: string;
+      notices: string[];
       following?: FollowingView;
       lines: LineView[];
       prices: PriceView;

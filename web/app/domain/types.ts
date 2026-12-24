@@ -69,7 +69,7 @@ export type DeliveryOrder = {
   id: string;
   subscriptionId: string;
   customerId: string;
-  status: "Scheduled";
+  status: "Scheduled" | "Processing";
   lines: OrderLine[];
   window: DeliveryWindow;
   estimate: Estimate;

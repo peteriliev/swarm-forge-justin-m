@@ -1,17 +1,21 @@
 {
   "from": "e2e-interpreter",
   "to": "coder",
-  "id": "CPD-04",
+  "id": "CPD-05",
   "status": "pending",
-  "feature": "features/cpd-04-every-two-weeks.feature",
-  "summary": "Red confirmed: 24 pass (CPD-01..03), 8 CPD-04 fail for missing behavior. The frequency step shows 'Once a month' as plain text with no hints and no radios ('2–5 cartons' not found; radio 'Every 2 weeks' times out). No step is unbound.",
-  "bindings": "web/tests/steps/frequency.ts and frequency.steps.ts (new), constants.ts (FREQUENCY_PATH), web/playwright.config.ts lists the CPD-04 feature.",
-  "contract_choices": [
-    "Radios are found with getByRole('radio', {name: 'Once a month' | 'Every 2 weeks'}) (substring match, so a hint inside the label is allowed). Hints '2–5 cartons' and '2 cartons only' use an en dash in '2–5'.",
-    "'I see Every 2 weeks' and 'I do not see Once a month' check the whole page body (case-sensitive). On review, confirmation and dashboard show only the chosen cadence label. The lowercase sentence 'Later deliveries repeat every 2 weeks from this window.' does not clash.",
-    "'I do not see Following window' on monthly date step: the text must be absent from the page.",
-    "Counter text '2 / 2 cartons' must be in one element's text (the carton-count matcher rejects a digit before it).",
-    "Flow used by bindings: landing -> 'Set up your subscription' -> Continue (type) -> choose frequency radio -> Continue (frequency) -> items. Draft must persist between visits to /configure/frequency."
+  "feature": "features/cpd-05-cutoff-locks.feature",
+  "summary": "Red confirmed: 32 pass (CPD-01..04), 7 CPD-05 fail for missing behavior: dashboard has no 'Order status: ...' text, and /__test/observe lacks the new labels. No step is unbound.",
+  "bindings": "web/tests/steps/lock.ts and lock.steps.ts (new), constants.ts, journey.ts (fillDelivery and fillCard now exported), web/playwright.config.ts lists the CPD-05 feature.",
+  "observe_contract": [
+    "<dt>Open order status</dt><dd>Scheduled|Processing</dd>",
+    "<dt>Standard order quantity <Flavour></dt><dd>N</dd> e.g. 'Standard order quantity Amber' -> '2' (0 when absent)",
+    "<dt>Locked order address copies delivery details</dt><dd>true</dd> (the string 'true' when the open order's stored address equals the entered delivery details; never print name, phone, postcode or card data)",
+    "The observe page reads must apply the lock from the injected clock (projectNow), same as dashboard reads. The existing 'Status' label stays the subscription status ('Active')."
+  ],
+  "page_contract": [
+    "Dashboard text 'Order status: Scheduled' or 'Order status: Processing' as one text node.",
+    "Scheduled: 'You can edit this order until 25 Dec 2020 at 00:00.' and nowhere the words 'will not change'.",
+    "Processing: 'This order is being processed and will not change.' and 'Changes you make now apply to your following delivery.', and never 'You can edit this order until'."
   ],
   "rules": "Unit tests first, CC<=4, typecheck, lint, vitest green. Do not edit features or tests/steps. Do not commit."
 }

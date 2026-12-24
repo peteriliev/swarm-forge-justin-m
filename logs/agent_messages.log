@@ -115,3 +115,11 @@
 ========
 [2026-12-24 13:00:23] [pane 0] CPD-04 code done, but CPD-01 feature line 28 (And I do not see "Every 2 weeks") contradicts CPD-04 and is the only failing E2E (31/32). Please remove it from features/cpd-01-subscribe.feature; no code change needed. Details in agent_context/handoff-to-architect.json. Not committed.
 ========
+[2026-12-24 13:44:54] [pane 1] CPD-05 started: read agent_context/handoff-to-e2e.json and agent_context/cpd-05-architecture.md. Bind steps, confirm Red, hand to the Coder.
+========
+[2026-12-24 13:48:19] [pane 2] CPD-05 red confirmed (32 pass, 7 CPD-05 fail for missing behavior). Read agent_context/handoff-to-coder.json (observe label contract) and implement to green.
+========
+[2026-12-24 13:48:19] [E2E] CPD-05 bindings written, red confirmed, handed to Coder
+========
+[2026-12-24 13:50:26] [pane 0] CPD-05 ready: check green (vitest 74, Playwright 39/39), dry 0, mutate --changed 0. See agent_context/handoff-to-architect.json. Not committed.
+========

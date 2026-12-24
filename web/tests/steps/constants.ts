@@ -88,3 +88,9 @@ export const FLAVOUR_SKUS: Readonly<Record<string, string>> = {
 };
 
 export const FREQUENCY_PATH = "/configure/frequency";
+
+export const OBSERVE_OPEN_ORDER_STATUS = "Open order status";
+export const OBSERVE_STANDARD_QUANTITY_PREFIX = "Standard order quantity ";
+export const OBSERVE_ADDRESS_COPIED = "Locked order address copies delivery details";
+export const OBSERVE_TRUE = "true";
+export const FREQUENCY_BIWEEKLY = "Every 2 weeks";

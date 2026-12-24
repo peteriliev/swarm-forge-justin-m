@@ -14,6 +14,7 @@ const testDir = defineBddConfig({
     "../features/cpd-02-one-subscription.feature",
     "../features/cpd-03-mix-and-limits.feature",
     "../features/cpd-04-every-two-weeks.feature",
+    "../features/cpd-05-cutoff-locks.feature",
   ],
   steps: "tests/steps/**/*.ts",
 });
