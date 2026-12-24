@@ -30,11 +30,17 @@ export type Draft = {
   token?: PaymentToken;
 };
 
+export type EditDraft = {
+  types: string[];
+  quantities: Quantities;
+};
+
 export type ShopState = {
   clock: Date;
   projectedAt: string;
   profiles: Map<string, CustomerProfile>;
   drafts: Map<string, Draft>;
+  editDrafts: Map<string, EditDraft>;
   subscriptions: Map<string, Subscription>;
   deliveries: Map<string, DeliveryOrder>;
   stock: Map<string, number>;
@@ -55,6 +61,7 @@ export function createState(): ShopState {
     projectedAt: "",
     profiles: new Map(),
     drafts: new Map(),
+    editDrafts: new Map(),
     subscriptions: new Map(),
     deliveries: new Map(),
     stock: new Map(),
@@ -76,6 +83,7 @@ export function resetState(state: ShopState): void {
   state.projectedAt = fresh.projectedAt;
   state.profiles = fresh.profiles;
   state.drafts = fresh.drafts;
+  state.editDrafts = fresh.editDrafts;
   state.subscriptions = fresh.subscriptions;
   state.deliveries = fresh.deliveries;
   state.stock = fresh.stock;

@@ -18,6 +18,7 @@ import {
   PAYMENT_FAILED_NOTICE,
   PAYMENT_PAID,
   EDIT_UNTIL_PREFIX,
+  EDITED_SENTENCE,
   FOLLOWING_DELIVERY_NOTICE,
   ORDER_STATUS_PREFIX,
   PROCESSING_NOTICE,
@@ -42,9 +43,10 @@ import { FLAVOURS, flavourBySku, flavoursOfTypes } from "../domain/flavours";
 import { lockedError } from "../domain/lock";
 import { rescheduleRange } from "../domain/reschedule";
 import type { SkipOptions } from "../domain/skip";
+import { standardQuantities } from "../domain/change-items";
 import { sameAddress } from "../domain/address";
 import { followingWindow } from "../domain/offer";
-import { cartonsText, countText, mixEstimate, mixLines, PRODUCT_TYPES, totalCartons, type Quantities } from "../domain/mix";
+import { cartonsText, countText, mixEstimate, mixLines, PRODUCT_TYPES, type PriceLookup, totalCartons, type Quantities } from "../domain/mix";
 import type { CataloguePort, StockPort } from "../domain/ports";
 import {
   ERROR_ALREADY_SUBSCRIBED,
@@ -53,6 +55,7 @@ import {
   FREQUENCY_MONTHLY,
   MARKETING_NO,
   MARKETING_YES,
+  STATUS_ACTIVE,
   STATUS_NONE,
   STATUS_DELIVERED,
   STATUS_DISPATCHED,
@@ -65,6 +68,7 @@ import type {
   ConfirmationView,
   DashboardView,
   DateView,
+  EditedView,
   FollowingView,
   FrequencyView,
   ItemRow,
@@ -103,6 +107,7 @@ const OBSERVE_SUBSCRIPTIONS = "Subscriptions";
 const DASHBOARD_HREF = "/dashboard";
 const RESCHEDULE_HREF = "/reschedule";
 const SKIP_HREF = "/skip";
+const EDIT_HREF = "/edit/type";
 const LANDING_HREF = "/";
 
 /** Formats the product type checkboxes. */
@@ -249,7 +254,8 @@ export function presentDashboard(subscription: Subscription, delivery: DeliveryO
     frequencyLabel: CADENCE_COPY[subscription.standardOrder.frequency].label,
     windowLabel: formatWindow(delivery.window),
     cutoffLabel: formatCutoff(delivery.window.cutoff),
-    rescheduleHref: rescheduleHref(delivery),
+    rescheduleHref: hrefWhen(delivery.status === STATUS_SCHEDULED, RESCHEDULE_HREF),
+    editHref: hrefWhen(subscription.status === STATUS_ACTIVE, EDIT_HREF),
     orderStatusLabel: `${ORDER_STATUS_PREFIX}${delivery.status}`,
     paymentLines: paymentLines(delivery),
     showTotal: !delivery.snapshot || delivery.payment !== PAID,
@@ -260,9 +266,21 @@ export function presentDashboard(subscription: Subscription, delivery: DeliveryO
   };
 }
 
-function rescheduleHref(delivery: DeliveryOrder): string | undefined {
-  if (delivery.status === STATUS_SCHEDULED) {
-    return RESCHEDULE_HREF;
+/** Formats the standard order after an edit: its lines and today's estimate. */
+export function presentEdited(subscription: Subscription, price: PriceLookup): EditedView {
+  const lines = subscription.standardOrder.lines;
+  return {
+    sentence: EDITED_SENTENCE,
+    lines: lineViews(lines),
+    prices: priceView(mixEstimate(standardQuantities(lines), price)),
+    dashboardLabel: DASHBOARD_LINK,
+    dashboardHref: DASHBOARD_HREF,
+  };
+}
+
+function hrefWhen(condition: boolean, href: string): string | undefined {
+  if (condition) {
+    return href;
   }
   return undefined;
 }

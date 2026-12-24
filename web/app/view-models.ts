@@ -97,6 +97,7 @@ export type DashboardView =
       windowLabel: string;
       cutoffLabel: string;
       rescheduleHref?: string;
+      editHref?: string;
       orderStatusLabel: string;
       paymentLines: string[];
       showTotal: boolean;
@@ -119,6 +120,14 @@ export type SkipView =
   | { kind: "locked"; message: string }
   | { kind: "exhausted"; notes: string[] }
   | { kind: "choices"; warning?: string; options: SkipOption[]; buttonLabel: string };
+
+export type EditedView = {
+  sentence: string;
+  lines: LineView[];
+  prices: PriceView;
+  dashboardLabel: string;
+  dashboardHref: string;
+};
 
 export type RescheduledView = {
   sentence: string;

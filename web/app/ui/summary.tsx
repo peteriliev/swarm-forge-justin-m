@@ -7,7 +7,7 @@ import {
   TOTAL_LABEL,
 } from "../copy";
 import { Link } from "react-router";
-import type { FollowingView, LineView, PriceView, RescheduledView } from "../view-models";
+import type { EditedView, FollowingView, LineView, PriceView, RescheduledView } from "../view-models";
 
 /** Renders the standing order lines. */
 export function OrderLines({ lines }: { lines: LineView[] }) {
@@ -85,6 +85,18 @@ export function RevisedDates({ page }: { page: RescheduledView }) {
       <p>{page.sentence}</p>
       <p>{page.windowLabel}</p>
       <p>{page.cutoffLabel}</p>
+      <Link to={page.dashboardHref}>{page.dashboardLabel}</Link>
+    </main>
+  );
+}
+
+/** Renders the changed standard order: its lines, the estimate, and the dashboard link. */
+export function EditedSummary({ page }: { page: EditedView }) {
+  return (
+    <main>
+      <p>{page.sentence}</p>
+      <OrderLines lines={page.lines} />
+      <PriceBreakdown prices={page.prices} />
       <Link to={page.dashboardHref}>{page.dashboardLabel}</Link>
     </main>
   );

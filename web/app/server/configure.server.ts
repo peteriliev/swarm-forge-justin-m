@@ -1,13 +1,12 @@
 import { deliveryWindow } from "../domain/offer";
-import { flavoursOfTypes } from "../domain/flavours";
 import { parseFrequency } from "../domain/frequency";
 import { FREQUENCY_BIWEEKLY } from "../domain/market";
-import { defaultQuantities, normalizeTypes, parseQuantity, pruneQuantities, validateMix, validateTypes, type Quantities } from "../domain/mix";
+import { defaultQuantities, normalizeTypes, pruneQuantities, validateMix, validateTypes } from "../domain/mix";
 import type { Frequency } from "../domain/types";
-import type { StockPort } from "../domain/ports";
 import type { DateView, FrequencyView, ItemsView, TypeView } from "../view-models";
 import { getShop, projectNow } from "./composition.server";
 import { refuseSecond } from "./guard.server";
+import { quantitiesFrom, typesFrom } from "./form.server";
 import { formText, readCustomerId, redirectSeeOther, requireCustomer } from "./http.server";
 import {
   presentBlockedConfigurator,
@@ -18,7 +17,6 @@ import {
 } from "./present.server";
 import { draftFrequency, draftQuantities, draftTypes, ensureDraft, findSubscription } from "./state.server";
 
-const TYPE_FIELD = "type";
 const FREQUENCY_FIELD = "frequency";
 const INTENT_FIELD = "intent";
 const INTENT_UPDATE = "update";
@@ -151,25 +149,6 @@ async function writeItems(request: Request): Promise<Response | { error: string 
     return { error };
   }
   return redirectSeeOther(DATE_PATH);
-}
-
-function typesFrom(form: FormData): string[] {
-  return form.getAll(TYPE_FIELD).filter((value): value is string => typeof value === "string");
-}
-
-function quantitiesFrom(form: FormData, types: string[], stock: StockPort): Quantities {
-  const quantities: Quantities = {};
-  for (const flavour of flavoursOfTypes(types)) {
-    quantities[flavour.sku] = postedQuantity(form, flavour.sku, stock);
-  }
-  return quantities;
-}
-
-function postedQuantity(form: FormData, sku: string, stock: StockPort): number {
-  if (stock.available(sku) <= 0) {
-    return 0;
-  }
-  return parseQuantity(formText(form, sku));
 }
 
 function draftOf(request: Request) {

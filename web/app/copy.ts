@@ -61,6 +61,10 @@ export const SKIP_WARNING =
 export const SKIP_LIMIT_NOTE =
   "You have already skipped the maximum number of deliveries. However you may still reschedule your next delivery within the 90-day period.";
 export const RESUME_WORD = "resume";
+export const EDIT_LINK = "Edit order";
+export const SAVE_CHANGES = "Save changes";
+export const EDITED_SENTENCE =
+  "You have successfully changed your next and all future orders. Please see below for details.";
 export const LABEL_FULL_NAME = "Full name";
 export const LABEL_PHONE = "Phone";
 export const LABEL_ADDRESS_LINE_1 = "Address line 1";

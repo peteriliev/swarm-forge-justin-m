@@ -96,6 +96,8 @@ export const MONTHLY_SKIP_LENGTHS = ["1 month", "2 months"] as const;
 export const BIWEEKLY_SKIP_WEEKS = [2, 4, 6, 8] as const;
 export const ERROR_MAX_SKIP =
   "You've delayed delivery for the maximum of 90 days. Your service needs to resume for a minimum of one delivery before you can skip or reschedule again.";
+export const ERROR_NOT_EDITABLE = "This subscription cannot be changed right now.";
+export const EVENT_ORDER_CHANGED = "order_changed";
 export const ERROR_ALREADY_SUBSCRIBED =
   "It looks like you already have a subscription set up. However, if you'd like a change, you can change your order.";
 

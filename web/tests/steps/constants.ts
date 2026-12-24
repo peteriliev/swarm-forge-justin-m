@@ -114,3 +114,6 @@ export const OBSERVE_STANDARD_WINDOW_START = "Standard window start";
 export const SKIP_PATH = "/skip";
 export const CONFIRM_SKIP_BUTTON = "Skip delivery";
 export const OBSERVE_CANCELLED_REASON = "Cancelled order reason";
+
+export const EDIT_PATH = "/edit/type";
+export const SAVE_CHANGES_BUTTON = "Save changes";
