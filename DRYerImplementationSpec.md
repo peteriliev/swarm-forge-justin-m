@@ -34,7 +34,7 @@ dryer --help
 
 The first `./dryer` creates `~/Projects/dryer/.venv` and installs the package. Agents call `dryer` from `PATH`, then `./swarmforge dry`. They do not call `~/Projects/dryer/dryer`.
 
-Confirm `command -v dryer` inside a new `swarmforge` tmux session. `./swarmforge start` also preflights `dryer` next to `tmux`, `grok`, and `watch`.
+Confirm `command -v dryer` inside a new `swarmforge` tmux session. `./swarmforge start` also preflights `dryer` next to `tmux`, `kiro-cli`, and `watch`.
 
 ## Fixture proof (before any swarm-forge code)
 
@@ -164,7 +164,7 @@ There is no Go intercept on `notify`. The Coder prompt stops an early success me
 - Comparator: the same files, node counts, and rounded score with different line numbers stays clean.
 - One integration test copies the fixture trees to a temp directory whose path is not skipped by dryer, runs the real `dryer`, and expects exit 1 on `dirty` with an empty baseline and exit 0 on `clean`. Skip that test when `dryer` is not on `PATH`.
 - Prompt tests assert the Coder text contains `./swarmforge dry` in the Refactor step before `notify 0`, and the Architect text requires both `npm run check` and `./swarmforge dry` before a commit.
-- Preflight tests expect `dryer` beside `tmux`, `grok`, and `watch`.
+- Preflight tests expect `dryer` beside `tmux`, `kiro-cli`, and `watch`.
 
 ## Out of scope
 

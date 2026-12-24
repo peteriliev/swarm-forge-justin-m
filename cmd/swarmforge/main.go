@@ -9,6 +9,7 @@ import (
 	"github.com/swarm-forge/swarm-forge/internal/cli"
 	"github.com/swarm-forge/swarm-forge/internal/crap"
 	"github.com/swarm-forge/swarm-forge/internal/dry"
+	"github.com/swarm-forge/swarm-forge/internal/mutate"
 	"github.com/swarm-forge/swarm-forge/internal/notify"
 	"github.com/swarm-forge/swarm-forge/internal/setup"
 	"github.com/swarm-forge/swarm-forge/internal/start"
@@ -33,6 +34,7 @@ func main() {
 		Log:    logHandler(logger),
 		Crap:   crapHandler(),
 		Dry:    dryHandler(),
+		Mutate: mutateHandler(),
 	}
 
 	if err := cli.Dispatch(os.Args[1:], cfg); err != nil {
@@ -100,6 +102,19 @@ func dryHandler() cli.Handler {
 		cfg.Stdout = os.Stdout
 		cfg.Stderr = os.Stderr
 		os.Exit(dry.Run(cfg))
+		return nil
+	}
+}
+
+func mutateHandler() cli.Handler {
+	return func(args []string) error {
+		cfg, err := mutate.ParseArgs(args, os.Stderr)
+		if err != nil {
+			os.Exit(2)
+		}
+		cfg.Stdout = os.Stdout
+		cfg.Stderr = os.Stderr
+		os.Exit(mutate.Run(cfg))
 		return nil
 	}
 }

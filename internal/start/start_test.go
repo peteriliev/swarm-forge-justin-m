@@ -8,6 +8,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/swarm-forge/swarm-forge/internal/kiroauth"
 	"github.com/swarm-forge/swarm-forge/internal/start"
 )
 
@@ -87,6 +88,7 @@ func fullCfg(cmd *recCmd, fs *fakeFS, stdout *bytes.Buffer) start.Config {
 		ConstitutionPath: "Constitution.md",
 		Stdout:           stdout,
 		Sleeper:          noopSleeper{},
+		Auth:             kiroauth.SignedIn,
 	}
 }
 
@@ -194,6 +196,31 @@ func TestRunFailsWhenOnlyDryerMissing(t *testing.T) {
 	}
 }
 
+func TestRunFailsWhenOnlyMutatorMissing(t *testing.T) {
+	cmd := newRecCmd()
+	fs := newFakeFS()
+	fs.files["/project/Constitution.md"] = []byte("constitution")
+	var stdout bytes.Buffer
+
+	cfg := fullCfg(cmd, fs, &stdout)
+	cfg.LookPath = func(name string) (string, error) {
+		if name == "mutator" {
+			return "", errors.New("mutator: not found")
+		}
+		return "/usr/bin/" + name, nil
+	}
+	err := start.Run(cfg)
+	if err == nil {
+		t.Fatal("expected preflight error")
+	}
+	if !strings.Contains(err.Error(), "mutator") {
+		t.Fatalf("error should mention mutator, got: %v", err)
+	}
+	if len(cmd.calls) > 0 {
+		t.Fatal("no tmux calls after preflight failure")
+	}
+}
+
 func TestRunFailsOnMissingConstitution(t *testing.T) {
 	cmd := newRecCmd()
 	fs := newFakeFS() // no constitution
@@ -227,6 +254,17 @@ func TestRunWritesPromptFiles(t *testing.T) {
 		if !strings.Contains(string(data), "Rule 1: TDD") {
 			t.Fatalf("prompt for %s missing constitution", name)
 		}
+		agentPath := "/project/.kiro/agents/" + name + ".md"
+		agent, ok := fs.files[agentPath]
+		if !ok {
+			t.Fatalf("agent file not written for %s", name)
+		}
+		if !strings.HasSuffix(string(agent), string(data)) {
+			t.Fatalf("agent body for %s is not the prompt", name)
+		}
+		if !strings.Contains(string(agent), "effect: allow") {
+			t.Fatalf("agent %s does not allow tools", name)
+		}
 	}
 }
 
@@ -240,17 +278,14 @@ func TestRunLaunchesAgents(t *testing.T) {
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if !hasCall(cmd.calls, "grok") {
-		t.Fatal("missing grok launch")
+	for _, name := range []string{"Architect", "Coder", "E2E-Interpreter"} {
+		want := "kiro-cli chat --v3 --agent '" + name + "' --trust-all-tools --trust-workspace"
+		if !hasCall(cmd.calls, want) {
+			t.Fatalf("missing launch %s", want)
+		}
 	}
-	if !hasCall(cmd.calls, "/project/.swarmforge/prompts/Architect.md") {
-		t.Fatal("missing Architect launch")
-	}
-	if !hasCall(cmd.calls, "/project/.swarmforge/prompts/Coder.md") {
-		t.Fatal("missing Coder launch")
-	}
-	if !hasCall(cmd.calls, "/project/.swarmforge/prompts/E2E-Interpreter.md") {
-		t.Fatal("missing E2E-Interpreter launch")
+	if hasCall(cmd.calls, "--resume") {
+		t.Fatal("launch must not resume a shared session")
 	}
 }
 
@@ -405,5 +440,91 @@ func TestRunDoesNotAttachOnPreflightFailure(t *testing.T) {
 	}
 	if hasCall(cmd.calls, "attach-session") {
 		t.Fatalf("attach must not be called when preflight fails; calls=%v", cmd.calls)
+	}
+}
+
+func TestRunAuthBeforeTmuxWhenSignedIn(t *testing.T) {
+	cmd := newRecCmd()
+	fs := newFakeFS()
+	fs.files["/project/Constitution.md"] = []byte("constitution")
+	var stdout bytes.Buffer
+	var authCalls []string
+
+	cfg := fullCfg(cmd, fs, &stdout)
+	cfg.Auth = func(args ...string) error {
+		if len(cmd.calls) != 0 {
+			t.Fatalf("auth ran after tmux: %v", cmd.calls)
+		}
+		authCalls = append(authCalls, strings.Join(args, " "))
+		return kiroauth.SignedIn(args...)
+	}
+	if err := start.Run(cfg); err != nil {
+		t.Fatal(err)
+	}
+	if len(authCalls) != 1 || authCalls[0] != "whoami" {
+		t.Fatalf("auth calls = %v", authCalls)
+	}
+}
+
+func TestRunLogsInOnceWhenSignedOut(t *testing.T) {
+	cmd := newRecCmd()
+	fs := newFakeFS()
+	fs.files["/project/Constitution.md"] = []byte("constitution")
+	var stdout bytes.Buffer
+	whoami := 0
+	var authCalls []string
+
+	cfg := fullCfg(cmd, fs, &stdout)
+	cfg.Auth = func(args ...string) error {
+		if len(cmd.calls) != 0 {
+			t.Fatalf("auth ran after tmux: %v", cmd.calls)
+		}
+		authCalls = append(authCalls, strings.Join(args, " "))
+		if args[0] == "whoami" {
+			whoami++
+			if whoami == 1 {
+				return errors.New("signed out")
+			}
+			return nil
+		}
+		joined := strings.Join(args, " ")
+		if !strings.Contains(joined, "https://d-9367052e24.awsapps.com/start") {
+			t.Fatalf("login missing start URL: %s", joined)
+		}
+		if !strings.Contains(joined, "eu-west-1") || !strings.Contains(joined, "--use-device-flow") {
+			t.Fatalf("login args: %s", joined)
+		}
+		return nil
+	}
+	if err := start.Run(cfg); err != nil {
+		t.Fatal(err)
+	}
+	if len(authCalls) != 3 {
+		t.Fatalf("auth calls = %v", authCalls)
+	}
+	if !hasCall(cmd.calls, "new-session") {
+		t.Fatal("expected tmux session after login")
+	}
+}
+
+func TestRunDoesNotAttachWhenStillSignedOut(t *testing.T) {
+	cmd := newRecCmd()
+	fs := newFakeFS()
+	fs.files["/project/Constitution.md"] = []byte("constitution")
+	var stdout bytes.Buffer
+
+	cfg := fullCfg(cmd, fs, &stdout)
+	cfg.Auth = func(args ...string) error {
+		if args[0] == "whoami" {
+			return errors.New("signed out")
+		}
+		return nil
+	}
+	err := start.Run(cfg)
+	if err == nil || !strings.Contains(err.Error(), "kiro-cli whoami") {
+		t.Fatalf("err = %v", err)
+	}
+	if hasCall(cmd.calls, "attach-session") || hasCall(cmd.calls, "new-session") {
+		t.Fatalf("tmux ran after failed auth: %v", cmd.calls)
 	}
 }

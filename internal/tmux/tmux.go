@@ -112,15 +112,16 @@ func KillSession(cmd Commander, session string) error {
 	return cmd.Run("kill-session", "-t", session)
 }
 
-// LaunchAgent starts an interactive grok session in the pane.
-// The prompt file is appended with --rules, which takes text, so the shell
-// reads the file. grok rejects Claude Code's --append-system-prompt-file
-// and its -n session name; the tmux pane title names the agent instead.
-func LaunchAgent(cmd Commander, session string, pane int, promptFile, projectRoot string) error {
+// LaunchAgent starts an interactive kiro-cli chat in the pane.
+// agentName selects the agent file written at start. The role prompt is
+// that file's body. --trust-all-tools approves every tool call for this
+// session, and --trust-workspace loads the workspace agent without a
+// trust prompt. --resume is omitted so each pane opens its own session.
+func LaunchAgent(cmd Commander, session string, pane int, agentName, projectRoot string) error {
 	target := fmt.Sprintf("%s:swarm.%d", session, pane)
 	command := fmt.Sprintf(
-		"cd '%s' && grok --permission-mode acceptEdits --rules \"$(cat '%s')\"",
-		projectRoot, promptFile,
+		"cd '%s' && kiro-cli chat --v3 --agent '%s' --trust-all-tools --trust-workspace",
+		projectRoot, agentName,
 	)
 	return cmd.Run("send-keys", "-t", target, command, "Enter")
 }

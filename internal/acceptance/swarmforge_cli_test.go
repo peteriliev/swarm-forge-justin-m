@@ -10,6 +10,7 @@ import (
 
 	"github.com/swarm-forge/swarm-forge/internal/banner"
 	"github.com/swarm-forge/swarm-forge/internal/cli"
+	"github.com/swarm-forge/swarm-forge/internal/kiroauth"
 	"github.com/swarm-forge/swarm-forge/internal/notify"
 	"github.com/swarm-forge/swarm-forge/internal/preflight"
 	"github.com/swarm-forge/swarm-forge/internal/prompt"
@@ -97,7 +98,7 @@ func TestCLI_PreflightRejectsMissingDependency(t *testing.T) {
 	}
 
 	// When the user runs preflight checks
-	err := preflight.Check(lookPath, "tmux", "grok", "watch", "dryer")
+	err := preflight.Check(lookPath, "tmux", "kiro-cli", "watch", "dryer", "mutator")
 
 	// Then an error is returned containing "tmux"
 	if err == nil {
@@ -111,13 +112,13 @@ func TestCLI_PreflightRejectsMissingDependency(t *testing.T) {
 // ── Scenario 2: Preflight passes with all dependencies ──────────────
 
 func TestCLI_PreflightPassesAllDeps(t *testing.T) {
-	// Given the system has "tmux", "grok", "watch", and "dryer" installed
+	// Given the system has "tmux", "kiro-cli", "watch", "dryer", and "mutator" installed
 	lookPath := func(name string) (string, error) {
 		return "/usr/bin/" + name, nil
 	}
 
 	// When the user runs preflight checks
-	err := preflight.Check(lookPath, "tmux", "grok", "watch", "dryer")
+	err := preflight.Check(lookPath, "tmux", "kiro-cli", "watch", "dryer", "mutator")
 
 	// Then no error is returned
 	if err != nil {
@@ -220,6 +221,7 @@ func TestCLI_StartKillsExistingSession(t *testing.T) {
 		LookPath:         func(name string) (string, error) { return "/usr/bin/" + name, nil },
 		ConstitutionPath: "Constitution.md",
 		Stdout:           &stdout,
+		Auth:             kiroauth.SignedIn,
 	}
 	err := start.Run(cfg)
 	if err != nil {
@@ -266,14 +268,13 @@ func TestCLI_StartCreates2x2Grid(t *testing.T) {
 	assertCallContains(t, cmd.Calls, "select-pane")
 }
 
-// ── Scenario 9: Agents launched with correct grok commands ──────────
+// ── Scenario 9: Agents launched with correct kiro-cli commands ──────
 
-func TestCLI_AgentsLaunchedWithGrokCommands(t *testing.T) {
+func TestCLI_AgentsLaunchedWithKiroCommands(t *testing.T) {
 	// Given a tmux session "swarmforge" with 4 panes exists
 	cmd := NewRecordingCommander()
 	cmd.Sessions["swarmforge"] = true
 
-	// And agent prompt files have been written
 	// When agents are launched in their panes
 	agents := []struct {
 		pane int
@@ -284,24 +285,21 @@ func TestCLI_AgentsLaunchedWithGrokCommands(t *testing.T) {
 		{2, "Coder"},
 	}
 	for _, a := range agents {
-		promptFile := fmt.Sprintf("/tmp/swarmforge-%s.md", a.name)
-		err := tmux.LaunchAgent(cmd, "swarmforge", a.pane, promptFile, "/project")
+		err := tmux.LaunchAgent(cmd, "swarmforge", a.pane, a.name, "/project")
 		if err != nil {
 			t.Fatalf("LaunchAgent(%s) error: %v", a.name, err)
 		}
 	}
 
-	// Then each pane receives a grok command that reads that agent's prompt file
-	assertSendKeysContains(t, cmd.Calls, "/tmp/swarmforge-Architect.md")
-	assertSendKeysContains(t, cmd.Calls, "/tmp/swarmforge-E2E-Interpreter.md")
-	assertSendKeysContains(t, cmd.Calls, "/tmp/swarmforge-Coder.md")
-
-	// And each grok command includes "--permission-mode acceptEdits" and "--rules"
+	// Then each pane receives a fresh kiro-cli chat for that agent
+	for _, a := range agents {
+		want := "kiro-cli chat --v3 --agent '" + a.name + "' --trust-all-tools --trust-workspace"
+		assertSendKeysContains(t, cmd.Calls, want)
+	}
 	for _, call := range cmd.Calls {
 		joined := strings.Join(call, " ")
-		if strings.Contains(joined, "grok") {
-			assertContains(t, joined, "--permission-mode acceptEdits")
-			assertContains(t, joined, "--rules")
+		if strings.Contains(joined, "--resume") {
+			t.Errorf("launch must not resume a shared session: %s", joined)
 		}
 	}
 }
@@ -642,6 +640,7 @@ func TestCLI_StartAttachesToSessionAsFinalStep(t *testing.T) {
 		LookPath:         func(name string) (string, error) { return "/usr/bin/" + name, nil },
 		ConstitutionPath: "Constitution.md",
 		Stdout:           &stdout,
+		Auth:             kiroauth.SignedIn,
 	}
 	if err := start.Run(cfgStart); err != nil {
 		t.Fatalf("start.Run error: %v", err)

@@ -1,0 +1,121 @@
+{
+  "tool": "mutator",
+  "commit": "264dc965fa79b60942018143e7e323b517635a69",
+  "crapperCommit": "fdd0c01387e4211c74b23c2cdd11c06d90883838",
+  "source": "web/app",
+  "testCommand": "npm test",
+  "identities": [
+    {
+      "file": "app/domain/card.ts",
+      "namespace": "app.domain.card",
+      "form": "defn/doubled",
+      "original": ">",
+      "replacement": ">=",
+      "count": 1
+    },
+    {
+      "file": "app/domain/card.ts",
+      "namespace": "app.domain.card",
+      "form": "defn/luhnDigit",
+      "original": "-",
+      "replacement": "+",
+      "count": 2
+    },
+    {
+      "file": "app/domain/card.ts",
+      "namespace": "app.domain.card",
+      "form": "defn/monthNumber",
+      "original": "<",
+      "replacement": "<=",
+      "count": 1
+    },
+    {
+      "file": "app/domain/card.ts",
+      "namespace": "app.domain.card",
+      "form": "defn/monthNumber",
+      "original": "||",
+      "replacement": "&&",
+      "count": 1
+    },
+    {
+      "file": "app/domain/card.ts",
+      "namespace": "app.domain.card",
+      "form": "defn/panDigits",
+      "original": "||",
+      "replacement": "&&",
+      "count": 1
+    },
+    {
+      "file": "app/domain/card.ts",
+      "namespace": "app.domain.card",
+      "form": "defn/readExpiry",
+      "original": "||",
+      "replacement": "&&",
+      "count": 1
+    },
+    {
+      "file": "app/domain/card.ts",
+      "namespace": "app.domain.card",
+      "form": "defn/yearNumber",
+      "original": "||",
+      "replacement": "&&",
+      "count": 1
+    },
+    {
+      "file": "app/domain/civil-date.ts",
+      "namespace": "app.domain.civil-date",
+      "form": "defn/partNumber",
+      "original": "?.",
+      "replacement": ".",
+      "count": 1
+    },
+    {
+      "file": "app/domain/civil-date.ts",
+      "namespace": "app.domain.civil-date",
+      "form": "defn/partNumber",
+      "original": "??",
+      "replacement": "||",
+      "count": 1
+    },
+    {
+      "file": "app/domain/details.ts",
+      "namespace": "app.domain.details",
+      "form": "defn/firstDetailsError",
+      "original": "||",
+      "replacement": "&&",
+      "count": 3
+    },
+    {
+      "file": "app/domain/details.ts",
+      "namespace": "app.domain.details",
+      "form": "defn/hasError",
+      "original": "!==",
+      "replacement": "===",
+      "count": 1
+    },
+    {
+      "file": "app/domain/estimate.ts",
+      "namespace": "app.domain.estimate",
+      "form": "defn/estimateFromUnitPrices",
+      "original": "+",
+      "replacement": "-",
+      "count": 1
+    },
+    {
+      "file": "app/server/format.server.ts",
+      "namespace": "app.server.format.server",
+      "form": "defn/formatGbp",
+      "original": "0",
+      "replacement": "1",
+      "count": 1
+    },
+    {
+      "file": "app/server/format.server.ts",
+      "namespace": "app.server.format.server",
+      "form": "defn/formatGbp",
+      "original": "<",
+      "replacement": "<=",
+      "count": 1
+    }
+  ]
+}

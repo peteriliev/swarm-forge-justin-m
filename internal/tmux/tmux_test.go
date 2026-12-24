@@ -131,27 +131,19 @@ func TestKillSession(t *testing.T) {
 
 func TestLaunchAgent(t *testing.T) {
 	cmd := newRecCmd()
-	err := tmux.LaunchAgent(cmd, "sf", 0, "/tmp/prompt.md", "/project")
+	err := tmux.LaunchAgent(cmd, "sf", 0, "Architect", "/project")
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
 	if !hasCall(cmd.calls, "send-keys") {
 		t.Fatal("missing send-keys call")
 	}
-	if !hasCall(cmd.calls, "grok") {
-		t.Fatal("missing grok in command")
+	const want = "cd '/project' && kiro-cli chat --v3 --agent 'Architect' --trust-all-tools --trust-workspace"
+	if !hasCall(cmd.calls, want) {
+		t.Fatalf("missing launch %q in %v", want, cmd.calls)
 	}
-	if !hasCall(cmd.calls, "/tmp/prompt.md") {
-		t.Fatal("missing prompt file in command")
-	}
-	if !hasCall(cmd.calls, "--rules") {
-		t.Fatal("missing --rules")
-	}
-	if !hasCall(cmd.calls, "--permission-mode acceptEdits") {
-		t.Fatal("missing permission mode")
-	}
-	if hasCall(cmd.calls, "--append-system-prompt-file") || hasCall(cmd.calls, " -n ") {
-		t.Fatal("command still uses Claude Code-only flags")
+	if hasCall(cmd.calls, "--resume") {
+		t.Fatal("launch must not resume a shared session")
 	}
 }
 

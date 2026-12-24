@@ -144,3 +144,65 @@ func TestArchitectReadySliceRequiresCheckAndDry(t *testing.T) {
 		t.Fatal("ArchitectInstructions missing ./swarmforge dry")
 	}
 }
+
+func TestCoderRefactorRunsDryThenMutateBeforeNotify(t *testing.T) {
+	text := prompt.CoderInstructions
+	dry := strings.Index(text, "./swarmforge dry")
+	mutate := strings.Index(text, "./swarmforge mutate --changed")
+	notify := strings.Index(text, "notify 0")
+	if dry < 0 || mutate < 0 || notify < 0 {
+		t.Fatalf("CoderInstructions missing a step: dry=%d mutate=%d notify=%d", dry, mutate, notify)
+	}
+	if !(dry < mutate && mutate < notify) {
+		t.Fatalf("order must be dry (%d) < mutate --changed (%d) < notify 0 (%d)", dry, mutate, notify)
+	}
+}
+
+func TestCoderKillsSurvivorsWithTestsAndEscalatesEquivalentMutants(t *testing.T) {
+	text := prompt.CoderInstructions
+	for _, s := range []string{
+		"web/tests/domain",
+		"There is no attempt limit",
+		"equivalent mutant",
+		"maintainer decision",
+		"web/mutator-baseline.json",
+	} {
+		if !strings.Contains(text, s) {
+			t.Errorf("CoderInstructions missing %q", s)
+		}
+	}
+	mutateBlock := text[strings.Index(text, "./swarmforge mutate --changed"):]
+	if strings.Contains(mutateBlock, "Three consecutive") {
+		t.Error("the mutate steps must not carry an attempt limit")
+	}
+}
+
+func TestArchitectRequiresAllGatesBeforeCommit(t *testing.T) {
+	text := prompt.ArchitectInstructions
+	for _, s := range []string{
+		"npm run check",
+		"./swarmforge dry",
+		"./swarmforge mutate",
+		"./swarmforge mutate --all",
+		"web/tests",
+		"ABSENT",
+		"web/mutator-baseline.json",
+		"maintainer",
+	} {
+		if !strings.Contains(text, s) {
+			t.Errorf("ArchitectInstructions missing %q", s)
+		}
+	}
+	check := strings.Index(text, "npm run check")
+	mutate := strings.Index(text, "./swarmforge mutate")
+	commit := strings.Index(text, "Commit the vertical slice only when")
+	if !(check < mutate && mutate < commit) {
+		t.Fatalf("order must be check (%d) < mutate (%d) < commit (%d)", check, mutate, commit)
+	}
+}
+
+func TestE2EInterpreterDoesNotRunMutator(t *testing.T) {
+	if strings.Contains(prompt.E2EInterpreterInstructions, "mutate") {
+		t.Fatal("E2E Interpreter must not run the mutation gate")
+	}
+}

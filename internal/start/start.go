@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/swarm-forge/swarm-forge/internal/banner"
+	"github.com/swarm-forge/swarm-forge/internal/kiroauth"
 	"github.com/swarm-forge/swarm-forge/internal/preflight"
 	"github.com/swarm-forge/swarm-forge/internal/prompt"
 	"github.com/swarm-forge/swarm-forge/internal/setup"
@@ -30,6 +31,9 @@ type Config struct {
 	// Pause, when non-zero, overrides the default 200ms inter-call pause
 	// in tmux.SendKeys. Zero means "use the tmux default".
 	Pause time.Duration
+	// Auth runs kiro-cli arguments without the binary name. Nil uses
+	// kiroauth.Exec, which can prompt for a device-code login.
+	Auth kiroauth.Runner
 }
 
 // Run performs the full startup sequence as an ordered pipeline of steps.
@@ -39,6 +43,7 @@ func Run(cfg Config) error {
 	var constitution string
 	steps := []func() error{
 		func() error { return runPreflight(cfg) },
+		func() error { return kiroauth.Ensure(cfg.Auth) },
 		func() error { return runSetup(cfg) },
 		func() error {
 			c, err := readConstitution(cfg)
@@ -60,7 +65,7 @@ func Run(cfg Config) error {
 }
 
 func runPreflight(cfg Config) error {
-	return preflight.Check(cfg.LookPath, "tmux", "grok", "watch", "dryer")
+	return preflight.Check(cfg.LookPath, "tmux", "kiro-cli", "watch", "dryer", "mutator")
 }
 
 func runSetup(cfg Config) error {
@@ -135,8 +140,17 @@ func writeAndLaunchAgent(cfg Config, constitution, promptsDir string, a agentEnt
 	if err := cfg.FS.WriteFile(promptFile, []byte(content), 0o644); err != nil {
 		return err
 	}
+	agentsDir := cfg.ProjectRoot + "/.kiro/agents"
+	if err := cfg.FS.MkdirAll(agentsDir, 0o755); err != nil {
+		return err
+	}
+	agentFile := agentsDir + "/" + a.name + ".md"
+	agentText := kiroauth.FormatAgent(a.name, content)
+	if err := cfg.FS.WriteFile(agentFile, []byte(agentText), 0o644); err != nil {
+		return err
+	}
 	return tmux.LaunchAgent(cfg.Commander, cfg.Session, a.pane,
-		promptFile, cfg.ProjectRoot)
+		a.name, cfg.ProjectRoot)
 }
 
 func initMetricsPane(cfg Config) error {

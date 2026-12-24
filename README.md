@@ -63,7 +63,9 @@ The swarm refuses to ship anything that doesn’t meet the standards.
 - Go 1.25+
 - tmux
 - watch
-- grok CLI (Grok Build), signed in
+- kiro-cli
+
+The first `./swarmforge start` runs `kiro-cli whoami`. When that fails, it starts one device-code login for `https://d-9367052e24.awsapps.com/start` in `eu-west-1`. Approve that in the browser. Later starts reuse the saved token until it expires. Each agent pane runs `kiro-cli chat --trust-all-tools`, so tool calls in that session are not approved one by one.
 
 ### Build
 

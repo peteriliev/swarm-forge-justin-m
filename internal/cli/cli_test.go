@@ -103,9 +103,30 @@ func TestDispatchDry(t *testing.T) {
 
 func TestDispatchUsageIncludesDry(t *testing.T) {
 	err := cli.Dispatch(nil, cli.Config{})
-	want := "usage: swarmforge <start|notify|log|crap|dry> [args...]"
+	want := "usage: swarmforge <start|notify|log|crap|dry|mutate> [args...]"
 	if err == nil || err.Error() != want {
 		t.Fatalf("usage = %v, want %q", err, want)
+	}
+}
+
+func TestDispatchMutate(t *testing.T) {
+	var gotArgs []string
+	called := false
+	cfg := cli.Config{
+		Mutate: func(args []string) error {
+			called = true
+			gotArgs = args
+			return nil
+		},
+	}
+	if err := cli.Dispatch([]string{"mutate", "--changed"}, cfg); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if !called {
+		t.Fatal("mutate handler not called")
+	}
+	if len(gotArgs) != 1 || gotArgs[0] != "--changed" {
+		t.Fatalf("mutate handler received unexpected args: %v", gotArgs)
 	}
 }
 

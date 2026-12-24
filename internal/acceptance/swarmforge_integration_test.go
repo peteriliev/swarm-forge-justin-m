@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/swarm-forge/swarm-forge/internal/kiroauth"
 	"github.com/swarm-forge/swarm-forge/internal/notify"
 	"github.com/swarm-forge/swarm-forge/internal/start"
 	"github.com/swarm-forge/swarm-forge/internal/swarmlog"
@@ -37,13 +38,14 @@ func TestIntegration_StartRunPerformsCompleteStartup(t *testing.T) {
 		LookPath:         lookPath,
 		ConstitutionPath: "Constitution.md",
 		Stdout:           &stdout,
+		Auth:             kiroauth.SignedIn,
 	}
 	err := start.Run(cfg)
 	if err != nil {
 		t.Fatalf("start.Run error: %v", err)
 	}
 
-	// Then preflight checks are performed for "tmux", "grok", "watch", and "dryer"
+	// Then preflight checks are performed for "tmux", "kiro-cli", "watch", "dryer", and "mutator"
 	// (no error means they passed — tested via lookPath being called)
 
 	// And directory setup creates "features", "logs", and "agent_context"
@@ -107,21 +109,24 @@ func TestIntegration_StartRunPerformsCompleteStartup(t *testing.T) {
 		}
 	}
 
-	// And grok is launched in panes 0, 1, 2 with each agent's prompt file
-	assertSendKeysContainsInteg(t, cmd.Calls, "/project/.swarmforge/prompts/Architect.md")
-	assertSendKeysContainsInteg(t, cmd.Calls, "/project/.swarmforge/prompts/E2E-Interpreter.md")
-	assertSendKeysContainsInteg(t, cmd.Calls, "/project/.swarmforge/prompts/Coder.md")
-
-	// And each launch includes --permission-mode acceptEdits and --rules
+	// And kiro-cli is launched in panes 0, 1, 2 with that agent's name
+	for _, name := range promptNames {
+		want := "kiro-cli chat --v3 --agent '" + name + "' --trust-all-tools --trust-workspace"
+		assertSendKeysContainsInteg(t, cmd.Calls, want)
+		agentPath := "/project/.kiro/agents/" + name + ".md"
+		agent, ok := fs.Files[agentPath]
+		if !ok {
+			t.Errorf("agent file not written for %s", name)
+			continue
+		}
+		promptPath := "/project/.swarmforge/prompts/" + name + ".md"
+		if !strings.HasSuffix(string(agent), string(fs.Files[promptPath])) {
+			t.Errorf("agent body for %s is not the prompt", name)
+		}
+	}
 	for _, call := range cmd.Calls {
-		joined := strings.Join(call, " ")
-		if strings.Contains(joined, "grok") && strings.Contains(joined, "send-keys") {
-			if !strings.Contains(joined, "--permission-mode acceptEdits") {
-				t.Errorf("grok launch missing --permission-mode acceptEdits: %v", call)
-			}
-			if !strings.Contains(joined, "--rules") {
-				t.Errorf("grok launch missing --rules: %v", call)
-			}
+		if strings.Contains(strings.Join(call, " "), "--resume") {
+			t.Errorf("launch must not resume a shared session: %v", call)
 		}
 	}
 
@@ -183,6 +188,7 @@ func TestIntegration_StartKillsExistingBeforeNew(t *testing.T) {
 		LookPath:         lookPath,
 		ConstitutionPath: "Constitution.md",
 		Stdout:           &stdout,
+		Auth:             kiroauth.SignedIn,
 	}
 	err := start.Run(cfg)
 	if err != nil {
@@ -211,9 +217,9 @@ func TestIntegration_StartFailsFastOnMissingDep(t *testing.T) {
 	fs.Files["/project/Constitution.md"] = []byte("constitution")
 	var stdout bytes.Buffer
 
-	// Given a lookpath function that rejects "grok"
+	// Given a lookpath function that rejects "kiro-cli"
 	lookPath := func(name string) (string, error) {
-		if name == "grok" {
+		if name == "kiro-cli" {
 			return "", &exec.Error{Name: name, Err: exec.ErrNotFound}
 		}
 		return "/usr/bin/" + name, nil
@@ -228,15 +234,16 @@ func TestIntegration_StartFailsFastOnMissingDep(t *testing.T) {
 		LookPath:         lookPath,
 		ConstitutionPath: "Constitution.md",
 		Stdout:           &stdout,
+		Auth:             kiroauth.SignedIn,
 	}
 	err := start.Run(cfg)
 
-	// Then an error is returned containing "grok"
+	// Then an error is returned containing "kiro-cli"
 	if err == nil {
-		t.Fatal("expected error for missing grok, got nil")
+		t.Fatal("expected error for missing kiro-cli, got nil")
 	}
-	if !strings.Contains(strings.ToLower(err.Error()), "grok") {
-		t.Fatalf("error should mention grok, got: %s", err.Error())
+	if !strings.Contains(strings.ToLower(err.Error()), "kiro-cli") {
+		t.Fatalf("error should mention kiro-cli, got: %s", err.Error())
 	}
 
 	// And no tmux commands are executed
@@ -265,6 +272,7 @@ func TestIntegration_StartFailsOnMissingConstitution(t *testing.T) {
 		LookPath:         lookPath,
 		ConstitutionPath: "Constitution.md",
 		Stdout:           &stdout,
+		Auth:             kiroauth.SignedIn,
 	}
 	err := start.Run(cfg)
 

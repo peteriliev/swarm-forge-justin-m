@@ -1,7 +1,39 @@
+# OS and editors
 .DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Secrets
 .env
+.env.*
+!.env.example
+web/.env
+web/.env.*
+!web/.env.example
+
+# Local agent tooling
 .claude/
+.kiro/agents/
+
+# SwarmForge runtime output (rewritten by ./swarmforge start and the agents)
 agent_context/
+logs/*.log
+.swarmforge/prompts/
+
+# Go build output (README: go build -o swarmforge ./cmd/swarmforge)
+/swarmforge
+/gherkin-runner
+*.test
+*.out
+*.prof
+
+# Quality-gate output (dryer, mutator, crapper; includes web/.metrics/)
+.metrics/
+
+# Shop (web/)
 web/node_modules/
 web/build/
 web/.react-router/
@@ -9,4 +41,8 @@ web/playwright-report/
 web/test-results/
 web/blob-report/
 web/.features-gen/
-.metrics/
+web/coverage/
+web/target/
+web/*.tsbuildinfo
+web/.eslintcache
+npm-debug.log*
