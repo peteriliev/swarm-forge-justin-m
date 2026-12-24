@@ -60,7 +60,7 @@ func Run(cfg Config) error {
 }
 
 func runPreflight(cfg Config) error {
-	return preflight.Check(cfg.LookPath, "tmux", "grok", "watch")
+	return preflight.Check(cfg.LookPath, "tmux", "grok", "watch", "dryer")
 }
 
 func runSetup(cfg Config) error {

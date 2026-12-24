@@ -1,0 +1,50 @@
+import { defineConfig, devices } from "@playwright/test";
+import { defineBddConfig } from "playwright-bdd";
+
+const shopPort = "4173";
+const baseURL = `http://127.0.0.1:${shopPort}`;
+const testTimeoutMs = 90_000;
+const actionTimeoutMs = 5_000;
+const serverStartTimeoutMs = 120_000;
+
+const testDir = defineBddConfig({
+  featuresRoot: "..",
+  features: ["../features/cpd-01-subscribe.feature", "../features/cpd-02-one-subscription.feature"],
+  steps: "tests/steps/**/*.ts",
+});
+
+export default defineConfig({
+  testDir,
+  fullyParallel: false,
+  // One in-memory simulator serves every scenario. Parallel workers would race.
+  workers: 1,
+  retries: 0,
+  forbidOnly: true,
+  timeout: testTimeoutMs,
+  reporter: "list",
+  expect: { timeout: actionTimeoutMs },
+  use: {
+    baseURL,
+    // Checkout must work with no client script. A disabled submit cannot be posted.
+    javaScriptEnabled: false,
+    actionTimeout: actionTimeoutMs,
+    trace: "retain-on-failure",
+  },
+  projects: [
+    {
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"] },
+    },
+  ],
+  webServer: {
+    command: "npm run build && npm run start",
+    url: baseURL,
+    reuseExistingServer: false,
+    timeout: serverStartTimeoutMs,
+    env: {
+      NODE_ENV: "production",
+      SUBSCRIPTIONS_TEST_SEAMS: "1",
+      PORT: shopPort,
+    },
+  },
+});

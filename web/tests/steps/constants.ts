@@ -1,0 +1,73 @@
+export const LANDING_PATH = "/";
+export const DATE_PATH = "/configure/date";
+export const DATE_URL = /\/configure\/date\/?(?:\?.*)?$/;
+export const MAX_OFFERED_START_DATES = 1;
+export const CASE_SENSITIVE = { ignoreCase: false } as const;
+export const RESET_PATH = "/__test/reset";
+export const FIXTURE_PATH = "/__test/fixture";
+export const CLOCK_PATH = "/__test/clock";
+export const STATUS_PATH = "/__test/status";
+export const OBSERVE_PATH = "/__test/observe";
+
+export const DETAILS_URL = /\/checkout\/details\/?(?:\?.*)?$/;
+export const PAYMENT_URL = /\/checkout\/payment\/?(?:\?.*)?$/;
+export const REVIEW_URL = /\/checkout\/review\/?(?:\?.*)?$/;
+export const REVIEW_PATH = "/checkout/review";
+export const DASHBOARD_URL = /\/dashboard\/?(?:\?.*)?$/;
+export const DASHBOARD_PATH = "/dashboard";
+export const FIXTURE_CUSTOMER_LABEL = "Customer id";
+export const FIXTURE_USE_BUTTON = "Use this customer";
+
+export const LABEL_FULL_NAME = "Full name";
+export const LABEL_PHONE = "Phone";
+export const LABEL_ADDRESS_LINE_1 = "Address line 1";
+export const LABEL_CITY = "City";
+export const LABEL_POSTCODE = "Postcode";
+export const LABEL_CARD_NUMBER = "Card number";
+export const LABEL_EXPIRY_MONTH = "Expiry month";
+export const LABEL_EXPIRY_YEAR = "Expiry year";
+
+export const CONTINUE_BUTTON = "Continue";
+export const PLACE_ORDER_BUTTON = "Place order";
+export const SETUP_LINK = "Set up your subscription";
+export const MARKETING_LABEL = "Email me about IQOS products and services";
+export const TERMS_LABEL_PREFIX = "I accept the terms ";
+
+export const OBSERVE_CAPTURE = "Capture calls";
+export const OBSERVE_OUTBOX = "Outbox";
+export const OBSERVE_STATUS = "Status";
+export const STATUS_ACTIVE = "Active";
+export const STATUS_PAUSED = "Paused";
+export const STATUS_ON_HOLD = "OnHold";
+export const STATUS_INACTIVE = "Inactive";
+export const OBSERVE_TERMS = "Terms version";
+export const OBSERVE_MARKETING = "Marketing opt-in";
+export const OBSERVE_SUBSCRIPTIONS = "Subscriptions";
+export const TERMS_VERSION = "cpd-gtc-2020-08";
+export const ORDER_CONFIRMED = "Order confirmed";
+
+export const EXAMPLE_FULL_NAME = "Anne-Marie O'Neil";
+export const EXAMPLE_PHONE = "07700900123";
+export const EXAMPLE_ADDRESS_LINE_1 = "1 Example Street";
+export const EXAMPLE_CITY = "London";
+export const EXAMPLE_POSTCODE = "SW1A 1AA";
+export const EXAMPLE_CARD_NUMBER = "4242424242424242";
+export const EXAMPLE_EXPIRY_MONTH = "12";
+export const EXAMPLE_EXPIRY_YEAR = "2028";
+
+export const CUSTOMER_COOKIE = "customer_id";
+export const REDIRECT_STATUS = 303;
+export const HTTP_CLIENT_ERROR = 400;
+export const CONFIGURE_CONTINUES = 4;
+export const SELECT_TAG = "SELECT";
+export const HTML_CONTENT_TYPE = "text/html";
+
+export const PASSWORD_INPUT = 'input[type="password"]';
+export const FIELD_CONTROLS = "input, textarea, select";
+export const START_DATE_CHOICES = 'input[type="radio"], select option';
+export const DIGITS_ONLY = /^\d+$/;
+
+export const EDIT_CONTROL = /^edit$/i;
+export const SKIP_CONTROL = /^skip$/i;
+export const RESCHEDULE_CONTROL = /^reschedule$/i;
+export const LOGIN_HEADING = /log in|sign in|login/i;

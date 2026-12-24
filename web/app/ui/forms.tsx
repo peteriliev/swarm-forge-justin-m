@@ -1,0 +1,32 @@
+import type { ReactNode } from "react";
+import { CONTINUE_LABEL } from "../copy";
+
+/** Posts the current step. The submit control is the only Continue button. */
+export function ContinueForm({ children }: { children?: ReactNode }) {
+  return (
+    <form method="post">
+      {children}
+      <button type="submit">{CONTINUE_LABEL}</button>
+    </form>
+  );
+}
+
+/** A text field with no required attribute and no echoed value. */
+export function TextField({ label, name }: { label: string; name: string }) {
+  return (
+    <p>
+      <label htmlFor={name}>{label}</label>
+      <input id={name} name={name} type="text" />
+    </p>
+  );
+}
+
+/** A checkbox whose accessible name is the label, not the posted value. */
+export function CheckField({ label, name, value }: { label: string; name: string; value: string }) {
+  return (
+    <p>
+      <input id={name} name={name} type="checkbox" value={value} />
+      <label htmlFor={name}>{label}</label>
+    </p>
+  );
+}

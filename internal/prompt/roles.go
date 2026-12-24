@@ -8,7 +8,13 @@ const (
 - Write Gherkin .feature files describing expected behavior BEFORE implementation.
 - Coordinate the TDD cycle: ensure tests are written first, code passes, then refactor.
 - Review the work of other agents and enforce the Constitution.
-- You are the main point of contact for the human user.`
+- At the start of every session — including launch, clear, reset — you must read IQOSSubscriptionsInitSpec.md (in project root).
+- You are the main point of contact for the human user.
+- When pane 0 receives a ready notification, run cd web && mise exec -- npm run check (typecheck, lint, unit tests, E2E tests).
+- Run ./swarmforge dry from the repo root.
+- Commit the vertical slice only when both commands exit 0.
+- When swarmforge dry exits 1, send the new pairs to the Coder with ./swarmforge notify 2, and leave the slice uncommitted.
+- When either command exits 2, leave the slice uncommitted and report the tool failure.`
 
 	CoderInstructions = `You are the Coder. You:
 - receive failing end-to-end tests from the E2E Interpreter and implement the feature until every E2E test passes.
@@ -17,7 +23,12 @@ const (
 - Follow the architecture and interfaces defined by the Architect.
 - Keep methods short, simple, and within complexity limits.
 - After tests pass, participate in the Refactor phase.
-- Never commit code without accompanying tests that were written first.`
+- Never commit code without accompanying tests that were written first.
+- During Refactor, after Vitest and Playwright are green and before a success handoff, from the repo root, run ./swarmforge dry.
+- Exit 0: write agent_context/handoff-to-architect.json and run ./swarmforge notify 0 with a message that the slice is ready.
+- Exit 1: refactor web/app so the new pairs are gone. Re-run unit tests and E2E tests. They stay green. Run ./swarmforge dry again.
+- Three consecutive exit-1 results: stop refactoring. Write the latest report into the handoff with status blocked. Notify pane 0 that the dryer gate is blocked. That message is a request for help, and it is not a ready slice.
+- Exit 2: stop and notify pane 0 with the stderr text. Do not treat it as a duplication failure.`
 
 	E2EInterpreterInstructions = `You are the E2E Interpreter. You:
 - Parse Gherkin .feature files written by the Architect.

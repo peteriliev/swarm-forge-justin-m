@@ -1,0 +1,59 @@
+{
+  "tool": "dryer",
+  "commit": "ad371d460854b937039410d2c3889a4da94a753a",
+  "source": "web/app",
+  "threshold": 0.82,
+  "minLines": 4,
+  "minNodes": 20,
+  "identities": [
+    {
+      "language": "typescript",
+      "score": 1.00,
+      "left": {"file": "web/app/domain/place-order.ts", "nodes": 48},
+      "right": {"file": "web/app/domain/place-order.ts", "nodes": 48},
+      "count": 1
+    },
+    {
+      "language": "typescript",
+      "score": 1.00,
+      "left": {"file": "web/app/routes/checkout-details.tsx", "nodes": 61},
+      "right": {"file": "web/app/routes/checkout-payment.tsx", "nodes": 61},
+      "count": 1
+    },
+    {
+      "language": "typescript",
+      "score": 1.00,
+      "left": {"file": "web/app/routes/checkout-details.tsx", "nodes": 61},
+      "right": {"file": "web/app/routes/checkout-review.tsx", "nodes": 61},
+      "count": 1
+    },
+    {
+      "language": "typescript",
+      "score": 1.00,
+      "left": {"file": "web/app/routes/checkout-payment.tsx", "nodes": 61},
+      "right": {"file": "web/app/routes/checkout-review.tsx", "nodes": 61},
+      "count": 1
+    },
+    {
+      "language": "typescript",
+      "score": 1.00,
+      "left": {"file": "web/app/server/adapters.server.ts", "nodes": 70},
+      "right": {"file": "web/app/server/adapters.server.ts", "nodes": 70},
+      "count": 1
+    },
+    {
+      "language": "typescript",
+      "score": 1.00,
+      "left": {"file": "web/app/server/configure.server.ts", "nodes": 54},
+      "right": {"file": "web/app/server/configure.server.ts", "nodes": 54},
+      "count": 3
+    },
+    {
+      "language": "typescript",
+      "score": 0.87,
+      "left": {"file": "web/app/routes/configure-type.tsx", "nodes": 114},
+      "right": {"file": "web/app/routes/dashboard.tsx", "nodes": 177},
+      "count": 1
+    }
+  ]
+}

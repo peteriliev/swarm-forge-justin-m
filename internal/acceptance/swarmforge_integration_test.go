@@ -43,7 +43,7 @@ func TestIntegration_StartRunPerformsCompleteStartup(t *testing.T) {
 		t.Fatalf("start.Run error: %v", err)
 	}
 
-	// Then preflight checks are performed for "tmux", "grok", and "watch"
+	// Then preflight checks are performed for "tmux", "grok", "watch", and "dryer"
 	// (no error means they passed — tested via lookPath being called)
 
 	// And directory setup creates "features", "logs", and "agent_context"

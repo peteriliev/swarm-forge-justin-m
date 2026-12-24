@@ -1,0 +1,86 @@
+export type PriceView = {
+  standard: string;
+  commitment: string;
+  subtotal: string;
+  tax: string;
+  shipping: string;
+  total: string;
+};
+
+export type LineView = {
+  label: string;
+  quantityLabel: string;
+  priceLabel?: string;
+};
+
+export type DateView = {
+  startLabel: string;
+  windowLabel: string;
+  laterLabel: string;
+};
+
+export type ReviewView = {
+  fullName: string;
+  brand: string;
+  last4: string;
+  frequencyLabel: string;
+  windowLabel: string;
+  lines: LineView[];
+  prices: PriceView;
+  helper: string;
+  termsLabel: string;
+  termsValue: string;
+  marketingLabel: string;
+};
+
+export type TypeView =
+  | { blocked: false }
+  | {
+      blocked: true;
+      message: string;
+      changeLabel: string;
+      changeHref: string;
+    };
+
+export type DashboardView =
+  | {
+      empty: true;
+      heading: string;
+      message: string;
+      promoHeading: string;
+      promoLabel: string;
+      promoHref: string;
+    }
+  | {
+      empty: false;
+      heading: string;
+      status: string;
+      reference: string;
+      frequencyLabel: string;
+      windowLabel: string;
+      cutoffLabel: string;
+      lines: LineView[];
+      prices: PriceView;
+    };
+
+export type HomeView = {
+  showFixture: boolean;
+};
+
+export type ConfirmationView = {
+  heading: string;
+  sentence: string;
+  reference: string;
+  prices: PriceView;
+  dashboardLabel: string;
+  dashboardHref: string;
+};
+
+export type ObserveRow = {
+  label: string;
+  value: string;
+};
+
+export type ObserveView = {
+  rows: ObserveRow[];
+};

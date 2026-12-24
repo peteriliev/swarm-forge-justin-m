@@ -1,0 +1,73 @@
+import { subscriptionStatus } from "../domain/subscription";
+import { getShop, projectNow } from "./composition.server";
+import {
+  badRequest,
+  customerCookie,
+  formText,
+  noContent,
+  parseInstant,
+  readCustomerId,
+  redirectSeeOther,
+  safeNext,
+  seamsClosed,
+} from "./http.server";
+import { findSubscription, resetState } from "./state.server";
+
+const STATUS_FIELD = "status";
+
+/** Clears the simulator and sets the clock back to 1 Dec 2020. */
+export function resetSimulator(): Response {
+  const closed = seamsClosed();
+  if (closed) {
+    return closed;
+  }
+  const shop = getShop();
+  projectNow(shop);
+  resetState(shop.state);
+  return noContent();
+}
+
+/** Sets the customer_id cookie and redirects to next. */
+export async function setFixture(request: Request): Promise<Response> {
+  const closed = seamsClosed();
+  if (closed) {
+    return closed;
+  }
+  projectNow(getShop());
+  const form = await request.formData();
+  const customerId = formText(form, "customerId");
+  return redirectSeeOther(safeNext(formText(form, "next")), customerCookie(customerId));
+}
+
+/** Moves the process clock to an ISO-8601 instant. */
+export async function setClock(request: Request): Promise<Response> {
+  const closed = seamsClosed();
+  if (closed) {
+    return closed;
+  }
+  const shop = getShop();
+  projectNow(shop);
+  const instant = parseInstant(formText(await request.formData(), "instant"));
+  if (!instant) {
+    return badRequest();
+  }
+  shop.clock.set(instant);
+  return noContent();
+}
+
+/** Sets the current customer's stored status. It does not create a row. */
+export async function setStatus(request: Request): Promise<Response> {
+  const closed = seamsClosed();
+  if (closed) {
+    return closed;
+  }
+  const shop = getShop();
+  projectNow(shop);
+  const status = subscriptionStatus(formText(await request.formData(), STATUS_FIELD));
+  const subscription = findSubscription(shop.state, readCustomerId(request));
+  if (!status || !subscription) {
+    return badRequest();
+  }
+  subscription.status = status;
+  return noContent();
+}

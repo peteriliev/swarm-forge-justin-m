@@ -119,3 +119,28 @@ func TestCoderPromptStatesResponsibilityForPassingE2ETests(t *testing.T) {
 		}
 	}
 }
+
+func TestCoderRefactorRunsDryBeforeNotify(t *testing.T) {
+	text := prompt.CoderInstructions
+	dry := strings.Index(text, "./swarmforge dry")
+	notify := strings.Index(text, "notify 0")
+	if dry < 0 {
+		t.Fatal("CoderInstructions missing ./swarmforge dry")
+	}
+	if notify < 0 {
+		t.Fatal("CoderInstructions missing notify 0")
+	}
+	if dry >= notify {
+		t.Fatalf("./swarmforge dry at %d must come before notify 0 at %d", dry, notify)
+	}
+}
+
+func TestArchitectReadySliceRequiresCheckAndDry(t *testing.T) {
+	text := prompt.ArchitectInstructions
+	if !strings.Contains(text, "npm run check") {
+		t.Fatal("ArchitectInstructions missing npm run check")
+	}
+	if !strings.Contains(text, "./swarmforge dry") {
+		t.Fatal("ArchitectInstructions missing ./swarmforge dry")
+	}
+}

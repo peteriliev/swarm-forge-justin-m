@@ -85,7 +85,7 @@ All agents (Architect, Coder, Tester, Reviewer, etc.) MUST obey these rules on e
 - The swarm is authorized (and required) to reject, refactor, or request clarification from the human user if a requested change would violate any rule.
 
 ## Amendment Process
-- Changes to this Constitution require explicit approval from the human maintainer (Justin Martin) and must be documented with version history.
+- Changes to this Constitution require explicit approval from the human maintainer (Peter Iliev) and must be documented with version history.
 - All agents will be restarted with the new version after amendment.
 
 ---
@@ -95,6 +95,7 @@ Disciplined agents build better software — faster and more reliably.
 
 Version: 1.0  
 Last Updated: March 2026
+
 
 ## Working Directory
 /home/omarchy/Projects/swarm-forge

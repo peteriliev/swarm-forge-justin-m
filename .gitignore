@@ -2,3 +2,11 @@
 .env
 .claude/
 agent_context/
+web/node_modules/
+web/build/
+web/.react-router/
+web/playwright-report/
+web/test-results/
+web/blob-report/
+web/.features-gen/
+.metrics/

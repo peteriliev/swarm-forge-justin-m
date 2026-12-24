@@ -2,172 +2,128 @@
   "from": "e2e-interpreter",
   "to": "coder",
   "status": "pending",
-  "id": "C6-crap-subcommand",
-  "summary": "Red tests for the new `swarmforge crap` subcommand are in place. The tool computes cyclomatic complexity (CC) and CRAP = CC^2*(1-cov)^3 + CC over a Go source tree, intersecting a caller-supplied coverprofile. Your job is to drive these tests Red -> Green -> Refactor. Stdlib only; no new go.mod dependencies. The Architect's upstream handoff (agent_context/handoff-to-e2e.json) remains the authoritative spec — read it alongside this one.",
-  "gherkin_source_of_truth": "features/swarmforge-crap.feature",
+  "id": "CPD-01",
+  "feature": "features/cpd-01-subscribe.feature",
+  "summary": "CPD-01 walking skeleton. Failing Playwright tests execute features/cpd-01-subscribe.feature. The shop is not built. Drive these tests Red -> Green -> Refactor. Do not rewrite the tests.",
+  "artifacts": [
+    "features/cpd-01-subscribe.feature",
+    "agent_context/cpd-01-architecture.md",
+    "agent_context/handoff-to-e2e.json",
+    "web/package.json",
+    "web/package-lock.json",
+    "web/tsconfig.json",
+    "web/playwright.config.ts",
+    "web/tests/steps/constants.ts",
+    "web/tests/steps/fixtures.ts",
+    "web/tests/steps/fields.ts",
+    "web/tests/steps/seams.ts",
+    "web/tests/steps/observe.ts",
+    "web/tests/steps/expectations.ts",
+    "web/tests/steps/journey.ts",
+    "web/tests/steps/shop.steps.ts"
+  ],
+  "instructions": "Read agent_context/cpd-01-architecture.md and implement the shop under web/ until the five Playwright scenarios pass. From web/, run mise exec -- npm (system Node is 26 and has no npm; mise.toml pins Node 24). The red command is: cd web && mise exec -- npm run test:e2e. bddgen succeeds and generates web/.features-gen (gitignored). playwright then fails because webServer runs npm run build && npm run start and react-router is not installed (exit 127). Do not edit features/cpd-01-subscribe.feature. Do not weaken or rewrite web/tests/steps to make a wrong page pass. Ask the Architect if a step cannot be satisfied by the architecture contract. Add the runtime dependencies the architecture names (Vite >=8.4.0 <9, React 19, pinned React Router 8 packages, Vitest, ESLint). package.json already lists the architecture scripts; test:e2e is bddgen && playwright test because playwright-bdd must generate the spec from the feature file on each run. Keep that. Build and start with NODE_ENV=production and SUBSCRIPTIONS_TEST_SEAMS=1. The Playwright config sets both, plus PORT=4173, on the webServer process. One server, workers: 1, JavaScript disabled in the browser. Place order must be a real submit button with no disabled attribute. Do not charge a card. Do not add a login screen. Do not implement CPD-02 or later. When the suite is green, write agent_context/handoff-to-architect.json and run ./swarmforge notify 0.",
+  "timestamp": "2026-12-22T11:36:45Z",
   "upstream_handoff": "agent_context/handoff-to-e2e.json",
-  "package_layout": {
-    "new_package": "github.com/swarm-forge/swarm-forge/internal/crap",
-    "files_to_create": {
-      "internal/crap/doc.go": "Already exists as a stub — replace or augment with real code.",
-      "internal/crap/cc.go": "AST walker that computes ComplexityOfFunc per the CC rules (see below).",
-      "internal/crap/cover.go": "Coverprofile parsing and per-range coverage fraction helpers.",
-      "internal/crap/analyzer.go": "Analyze entry point: walks --root, parses files, computes CC + coverage + CRAP, emits []Row.",
-      "internal/crap/report.go": "RenderText and RenderJSON.",
-      "internal/crap/cli.go": "ParseArgs for flag parsing and Run for top-level execution (or fold into analyzer.go)."
-    },
-    "files_to_update": {
-      "internal/cli/cli.go": "Add a `Crap Handler` field to Config, plus a new case \"crap\": in Dispatch.",
-      "cmd/swarmforge/main.go": "Wire a crap handler into cli.Config — parse args via crap.ParseArgs, pass the resulting Config to crap.Run, and os.Exit with the returned code.",
-      "internal/crap/doc.go": "Stub placed by the E2E-Interpreter; convert into the real doc comment for the package (keep the package declaration)."
-    },
-    "files_out_of_scope": [
-      "features/swarmforge-crap.feature — do NOT edit. Raise ambiguities via the Architect.",
-      "go.mod — stdlib only. No new deps."
-    ]
+  "architecture": "agent_context/cpd-01-architecture.md",
+  "gherkin_source_of_truth": "features/cpd-01-subscribe.feature",
+  "red_run": {
+    "command": "cd web && mise exec -- npm run test:e2e",
+    "bddgen": "passes, 5 scenarios, no missing steps",
+    "playwright": "fails before scenarios. webServer exit 127: react-router: command not found",
+    "probe": "Against a stub that implements only the test seams, the date scenario's Background, clock post, and GET /configure/date ran. It then failed on visible text '1 Feb 2021', which the stub does not render."
   },
-  "expected_api": {
-    "types": {
-      "Row": "struct { File string; Line int; Function string; CC int; Coverage float64; CRAP float64; Band string; Violations []string }",
-      "Thresholds": "struct { CC int; CRAP float64 }",
-      "Config": "struct { Root string; Coverprofile string; JSON bool; Thresholds Thresholds; Stdout, Stderr io.Writer }",
-      "Block": "struct { File string; StartLine, EndLine, NumStmts, Count int }"
+  "how_to_run": [
+    "cd web && mise exec -- npm install",
+    "cd web && mise exec -- npx playwright install chromium",
+    "cd web && mise exec -- npm run test:e2e"
+  ],
+  "playwright": {
+    "baseURL": "http://127.0.0.1:4173",
+    "webServer": "npm run build && npm run start",
+    "env": {
+      "NODE_ENV": "production",
+      "SUBSCRIPTIONS_TEST_SEAMS": "1",
+      "PORT": "4173"
     },
-    "functions": {
-      "Analyze(cfg Config) ([]Row, error)": "Walks cfg.Root, parses Go files (excluding _test.go, vendor/, hidden dirs, non-.go), intersects with ParseCoverprofile(cfg.Coverprofile). Returns rows sorted by CRAP desc then CC desc with Violations pre-computed against cfg.Thresholds.",
-      "Run(cfg Config) int": "Orchestrates Analyze + RenderText/RenderJSON. Returns 0 clean, 1 on any CC or CRAP violation, 2 on missing/unreadable coverprofile or I/O error. Writes diagnostics to cfg.Stderr.",
-      "ParseArgs(args []string, stderr io.Writer) (Config, error)": "Parses `--coverprofile`, `--root`, `--json`, `--threshold-cc`, `--threshold-crap`. Defaults: Root=\".\", Thresholds={CC:4, CRAP:30}. Error (and usage hint on stderr) when --coverprofile missing or an unknown flag is seen.",
-      "ComplexityOfFunc(fn *ast.FuncDecl) int": "Implements the CC rules below. Includes closures folded into the enclosing top-level function.",
-      "ParseCoverprofile(r io.Reader) ([]Block, error)": "Tolerates an optional `mode: <kind>` first line; rejects malformed block lines.",
-      "CoverageForRange(blocks []Block, file string, startLine, endLine int) float64": "Sum(NumStmts where Count>0) / Sum(NumStmts) across blocks that match file and overlap [startLine, endLine]. Zero when there are no matching blocks.",
-      "CrapScore(cc int, cov float64) float64": "CC*CC*(1-cov)^3 + CC. Pure function.",
-      "Band(crap float64) string": "`low` if crap<5, `moderate` if crap<30, `high` otherwise.",
-      "RenderText(rows []Row, th Thresholds, w io.Writer) error": "Table output. Sorts rows internally (CRAP desc, CC desc). Columns: file:line, function, cc, coverage %, crap, band, violations. Coverage as `40.0%` (one decimal). CRAP as `12.48` (two decimals). Violations as space/comma-separated subset of {cc, crap}; empty for rows that meet both thresholds.",
-      "RenderJSON(rows []Row, w io.Writer) error": "Emits a JSON array of objects. Field names: file, line, function, cc, coverage (float in [0,1]), crap, band, violations ([]string). Sort order matches text."
+    "workers": 1,
+    "javaScriptEnabled": false,
+    "browser": "chromium",
+    "generated_dir": "web/.features-gen (do not commit; do not hand-copy scenarios into a spec)"
+  },
+  "step_contract": {
+    "seams": {
+      "POST /__test/reset": "Status below 400. Clears simulator state and sets the clock to 2020-12-01T00:00:00.000Z. Runs in Background before every scenario.",
+      "POST /__test/fixture": "Form fields customerId and next. Status exactly 303. Set-Cookie customer_id=<id>; HttpOnly; SameSite=Lax; Path=/. next is /. The cookie must stick for later browser navigations.",
+      "POST /__test/clock": "Form field instant (ISO-8601). Status below 400.",
+      "GET /__test/observe": "HTML, content-type contains text/html. A definition list whose dt/dd labels are exactly: Capture calls, Outbox, Status, Terms version, Marketing opt-in. Reference may also be present. Values are plain text. Outbox contains the event name subscription_confirmed when that message was appended. Status is Active or none."
+    },
+    "routes": {
+      "GET /": "Landing.",
+      "follow Set up your subscription": "Link, exact accessible name, to /configure/type.",
+      "Continue": "button, exact name Continue, one per step. Posts the current step and redirects on success.",
+      "GET /configure/date": "Opened directly by 'I open the start-date step'.",
+      "GET /checkout/details": "URL matches /checkout/details.",
+      "GET /checkout/payment": "URL matches /checkout/payment.",
+      "GET /checkout/review": "URL matches /checkout/review.",
+      "GET /dashboard": "URL matches /dashboard. Reload stays on this document.",
+      "confirmation": "Reached by Place order. Link 'Go to your dashboard' has that exact accessible name."
+    },
+    "labels": [
+      "Full name",
+      "Phone",
+      "Address line 1",
+      "City",
+      "Postcode",
+      "Card number",
+      "Expiry month",
+      "Expiry year"
+    ],
+    "controls": {
+      "terms": "Checkbox whose accessible name is exactly 'I accept the terms ' plus the version, e.g. 'I accept the terms cpd-gtc-2020-08'.",
+      "marketing": "Checkbox whose accessible name is exactly 'Email me about IQOS products and services'. It starts unchecked.",
+      "place_order": "button, exact name 'Place order'. Must remain enabled when terms are unchecked so the server can reject the post.",
+      "expiry": "Input or select. A select's option value or label must equal the typed month or year.",
+      "login": "No password input, and no button, link, or heading whose name matches /log in|sign in|login/i.",
+      "edit_skip_reschedule": "No link or button named exactly Edit, Skip, or Reschedule."
+    },
+    "assertions": {
+      "title": "Document title matches ^Subscription$ exactly.",
+      "page_does_not_contain": "Raw document HTML must not contain the string. Covers the title as well as the body.",
+      "I_see": "body visible text contains the string, case-sensitive. Includes the Unicode minus in −£5.00 (U+2212).",
+      "I_do_not_see": "body text omits the string, and no input, textarea, or select value contains it. If the string is all digits, the raw HTML must omit it too (the PAN and the rejected card '1234').",
+      "only_start_date": "The date text is visible. input[type=radio] and select option together number 0 or 1. When there is one, its text, label, or value contains the date.",
+      "observe_secrets": "The observe HTML must not contain the full name, phone, postcode, or card number typed in that scenario, either raw or after decoding &amp; &lt; &gt; &quot; &#39; &apos; &#x27;."
+    },
+    "compound_givens": {
+      "I have reached checkout details": "Landing, follow Set up your subscription, then Continue four times (type, frequency, items, date). Lands on /checkout/details.",
+      "I have entered valid delivery details": "That path, then Full name Anne-Marie O'Neil, Phone 07700900123, Address line 1 1 Example Street, City London, Postcode SW1A 1AA, Continue. Lands on /checkout/payment.",
+      "I am on the review page with marketing left unchecked": "Valid delivery, then card 4242424242424242, expiry month 12, expiry year 2028, Continue. Lands on /checkout/review with the marketing box unchecked."
     }
   },
-  "cc_rules": {
-    "base": 1,
-    "increments": [
-      "+1 per `if` (including `else if`; bare `else` does NOT count)",
-      "+1 per `for` loop",
-      "+1 per `for ... range` loop",
-      "+1 per `case` clause in a `switch` (not the switch itself)",
-      "+1 per `case` clause in a `select`",
-      "+1 per `&&`",
-      "+1 per `||`"
-    ],
-    "closures": "Any anonymous func literal inside a top-level func body contributes its complexity to the enclosing top-level func. Only one Row per top-level func.",
-    "scope": "Top-level funcs AND methods (with a receiver) both get a Row. init() also counts as top-level."
-  },
-  "coverprofile_rules": {
-    "format": "Standard Go coverprofile. Optional `mode: set|count|atomic` first line — tolerated, not a Block.",
-    "block_line": "<file>:<startLine>.<startCol>,<endLine>.<endCol> <numStmts> <count>",
-    "intersection": "A Block belongs to a function iff block.File matches the function's file AND block.StartLine <= fn.EndLine AND block.EndLine >= fn.StartLine.",
-    "fraction": "cov = sum(numStmts where count>0) / sum(numStmts) over matching blocks. Zero when no matching blocks.",
-    "path_resolution": "The Architect noted that coverprofiles carry package-qualified paths (e.g. github.com/...). For the E2E tests I wrote, the coverprofile path matches the on-disk file path verbatim via t.TempDir(), so you can start with literal string equality and layer on package-qualified resolution later if the self-application smoke test demands it."
-  },
-  "cli_surface": {
-    "invocation": "swarmforge crap --coverprofile=<path> [--root=<dir>] [--json] [--threshold-cc=<int>] [--threshold-crap=<float>]",
-    "defaults": {"--root": ".", "--threshold-cc": 4, "--threshold-crap": 30},
-    "exit_codes": {
-      "0": "every row satisfies CC <= threshold-cc AND CRAP < threshold-crap",
-      "1": "at least one row violates either threshold (CRAP >= threshold-crap counts as a violation — the `>=` is intentional)",
-      "2": "usage error (missing --coverprofile, unknown flag) OR I/O error (missing/unreadable coverprofile, any filesystem error during walk)"
-    }
-  },
-  "tests_currently_red": {
-    "internal/cli/cli_test.go": [
-      "TestDispatchCrap — compile-fails on missing cli.Config.Crap field. Fix by adding `Crap Handler` to cli.Config and a `case \"crap\"` branch in Dispatch."
-    ],
-    "internal/crap/cc_test.go": [
-      "TestComplexityOfFunc (table-driven, 6 subtests for each CC rule)",
-      "TestComplexityOfFunc_FoldsClosures (closure folding → one row, CC=4)"
-    ],
-    "internal/crap/cover_test.go": [
-      "TestCoverageForRange_FractionFromOverlappingBlocks",
-      "TestCoverageForRange_NoMatchesIsZero",
-      "TestParseCoverprofile_ToleratesModeLine",
-      "TestCoverageForRange_PerFunctionSelectivity"
-    ],
-    "internal/crap/analyzer_test.go": [
-      "TestAnalyze_FileFilters — walks a t.TempDir fixture with foo.go, foo_test.go, vendor/x/y.go, .git/a.go, .claude/b.go, README.md, pkg/c.go, main.go. Only foo.go, pkg/c.go, main.go may produce rows.",
-      "TestCrapScore — 8 (cc, cov) -> (crap, band) rows from the Gherkin Scenario Outline."
-    ],
-    "internal/crap/report_test.go": [
-      "TestRenderText_SortOrder — feeds rows out of order (A, C, D, B); expects rendered order B, C, D, A. Also a CRAP tie broken by CC desc.",
-      "TestRenderText_ColumnsPresent — expects literals `x.go:3`, `F`, `5`, `40.0%`, `12.48`, `moderate` in the output.",
-      "TestRenderText_ViolationsColumn — three sub-cases: cc-only, both, neither. (Row.Violations is expected to already be populated; renderer prints it verbatim.)",
-      "TestRenderJSON_ShapeAndFields — valid JSON array; each element has the full key set and correct types.",
-      "TestRenderJSON_SortOrder — unsorted input; expects sorted JSON output by crap desc."
-    ],
-    "internal/acceptance/swarmforge_crap_test.go": [
-      "TestCrap_ExitCode2OnUsageAndIOErrors — missing --coverprofile, unknown flag, nonexistent file each produce the expected error / exit 2 + stderr mention.",
-      "TestCrap_RootFlagDefaultAndOverride — default `.`, override `./internal/crap`.",
-      "TestCrap_ThresholdFlags — defaults {CC:4, CRAP:30}; --threshold-cc=8 --threshold-crap=50.",
-      "TestCrap_ExitCodePolicy — clean → 0; CC=5 fixture with default CC threshold → 1; CC=5 cov=0 (CRAP=30) with CC threshold raised to 10 → 1 (proves `>=` is a violation).",
-      "TestCrap_SelfApplicationIsClean — currently t.Skip-ed. Un-skip as your final step once the repo is clean under the default thresholds. Helper `findRepoRoot` + commented body are already there for you."
-    ]
-  },
-  "tests_currently_green_keep_that_way": [
-    "Everything outside internal/cli, internal/acceptance, and internal/crap. I verified with `go test $(go list ./... | grep -v -E 'internal/(crap|acceptance|cli)')` — all green."
+  "scenarios": [
+    "A fixture customer subscribes without a login screen",
+    "The only start date is the next 1st still at least 7 days away",
+    "Missing name, phone, or postcode blocks checkout",
+    "A card number that cannot be stored stays on payment",
+    "Place order requires the terms and stores the marketing choice"
   ],
-  "scenario_to_test_map": [
-    {"gherkin": "crap subcommand is dispatched by the CLI", "test": "internal/cli/cli_test.go::TestDispatchCrap"},
-    {"gherkin": "--coverprofile is required", "test": "internal/acceptance/swarmforge_crap_test.go::TestCrap_ExitCode2OnUsageAndIOErrors"},
-    {"gherkin": "I/O errors exit with code 2", "test": "same"},
-    {"gherkin": "usage errors exit with code 2", "test": "same"},
-    {"gherkin": "--root defaults / --root explicit", "test": "TestCrap_RootFlagDefaultAndOverride"},
-    {"gherkin": "default thresholds 4/30 / threshold flags override", "test": "TestCrap_ThresholdFlags"},
-    {"gherkin": "clean → 0 / any violation → 1 (CC or CRAP)", "test": "TestCrap_ExitCodePolicy"},
-    {"gherkin": "CC rule: no branches", "test": "internal/crap/cc_test.go::TestComplexityOfFunc/baseline_no_branches"},
-    {"gherkin": "CC rule: two ifs", "test": "TestComplexityOfFunc/two_if_statements"},
-    {"gherkin": "CC rule: for + range", "test": "TestComplexityOfFunc/for_and_range"},
-    {"gherkin": "CC rule: switch with 3 cases", "test": "TestComplexityOfFunc/switch_three_cases"},
-    {"gherkin": "CC rule: select with 2 cases", "test": "TestComplexityOfFunc/select_two_cases"},
-    {"gherkin": "CC rule: && and ||", "test": "TestComplexityOfFunc/mixed_and_or_in_if"},
-    {"gherkin": "closure complexity folds", "test": "TestComplexityOfFunc_FoldsClosures"},
-    {"gherkin": "file filters: _test.go, vendor/, hidden dirs, non-.go", "test": "internal/crap/analyzer_test.go::TestAnalyze_FileFilters"},
-    {"gherkin": "coverage fraction from overlapping blocks", "test": "internal/crap/cover_test.go::TestCoverageForRange_FractionFromOverlappingBlocks"},
-    {"gherkin": "no matching blocks ⇒ 0", "test": "TestCoverageForRange_NoMatchesIsZero"},
-    {"gherkin": "mode line tolerated", "test": "TestParseCoverprofile_ToleratesModeLine"},
-    {"gherkin": "blocks matched by file + range", "test": "TestCoverageForRange_PerFunctionSelectivity"},
-    {"gherkin": "CRAP formula scenario outline", "test": "internal/crap/analyzer_test.go::TestCrapScore"},
-    {"gherkin": "text sort CRAP desc then CC desc", "test": "internal/crap/report_test.go::TestRenderText_SortOrder"},
-    {"gherkin": "text columns present", "test": "TestRenderText_ColumnsPresent"},
-    {"gherkin": "violations column", "test": "TestRenderText_ViolationsColumn"},
-    {"gherkin": "--json shape + fields + types", "test": "TestRenderJSON_ShapeAndFields"},
-    {"gherkin": "JSON sort order", "test": "TestRenderJSON_SortOrder"},
-    {"gherkin": "self-application clean", "test": "TestCrap_SelfApplicationIsClean (currently t.Skip — un-skip as final step)"}
+  "do_not": [
+    "Do not edit features/cpd-01-subscribe.feature.",
+    "Do not edit features/subscriptions-vertical-slices.md or IQOSSubscriptionsInitSpec.md.",
+    "Do not implement CPD-02 or later slices.",
+    "Do not charge a card or call capture on place order.",
+    "Do not add a login, registration, or age check.",
+    "Do not set the Place order button's disabled attribute.",
+    "Do not commit web/.features-gen, web/node_modules, web/build, or web/test-results.",
+    "Do not replace test:e2e with a hand-written spec that copies the scenarios."
   ],
-  "implementation_hints": [
-    "Use go/parser + go/token + go/ast to parse Go sources. Walk each source with ast.Inspect or a custom walker; count per-node contributions. For the closure-folding test, track the enclosing top-level FuncDecl while visiting ast.FuncLit nodes and roll the count up.",
-    "For the walker, filepath.WalkDir is natural. Skip a directory entry when its basename starts with '.' or equals 'vendor'; skip a file entry when it ends with '_test.go' or doesn't end with '.go'.",
-    "ParseArgs: I suggest using a `flag.NewFlagSet(\"crap\", flag.ContinueOnError)` with SetOutput(stderr) — ContinueOnError returns errors instead of os.Exit-ing, which is what the tests want. Use --threshold-crap as a float (Float64Var).",
-    "Run: after ParseArgs (or accepting a pre-parsed Config), os.Open the coverprofile. If that fails, write \"<path>: <err>\" to Stderr and return 2. On any other filesystem error during Analyze, same treatment.",
-    "Keep every function under CC 4 (Constitution Rule 3) and under 30 lines (Rule 5). The AST walker is a natural source of complexity — consider extracting `countFromStmt(stmt ast.Stmt) int` and `countFromExpr(expr ast.Expr) int` helpers or a visitor struct.",
-    "Violations list generation: `violations := []string{}` then `if row.CC > th.CC { append \"cc\" }` / `if row.CRAP >= th.CRAP { append \"crap\" }`. Keep it as a sorted []string so JSON output is deterministic."
+  "coder_owned_tests": "Vitest cases listed under 'Coder tests' in agent_context/cpd-01-architecture.md are yours. Write each one red before the production code that makes it pass. The E2E agent did not add them.",
+  "constitution": [
+    "Rule 1: tests first. The Playwright scenarios are already red. Add Vitest the same way for domain behavior.",
+    "Rule 2: the Gherkin file is the behavior source. These Playwright steps execute it.",
+    "Rules 3 and 4 do not bind web/ until a TypeScript gate exists. Still keep functions at or under 30 lines and nesting at or under 2.",
+    "Rule 5: eslint . --max-warnings 0 once you add the linter. No unused imports. Name constants. No magic numbers in domain or pricing code."
   ],
-  "constitution_reminders": [
-    "Rule 1 (TDD): The red tests define the contract. Write minimum code to turn each green; no gold-plating.",
-    "Rule 3 (Simplicity): every method ≤ 4 cyclomatic complexity, ≤ 30 lines. Your own `crap` subcommand will check this — self-application MUST be clean when you un-skip TestCrap_SelfApplicationIsClean.",
-    "Rule 4 (Mutation testing): once green, Mutation Hunter will try to flip `>` ↔ `>=`, `&&` ↔ `||`, boundary ±1 in CC and threshold comparisons. Kill every mutant. Two obvious kill-candidates:",
-    "  • Coverage fraction: an off-by-one in the overlap predicate (`<` vs `<=`) flips the per-function selectivity test. Good.",
-    "  • Exit-code threshold comparison: `CRAP > th.CRAP` would pass TestCrap_ExitCodePolicy's equality case ONLY if you swap it to `>=`. That test deliberately targets the boundary.",
-    "Rule 5 (Linter): `gofmt`, `go vet` clean. No dead variables; no unused imports."
-  ],
-  "how_to_verify": [
-    "`go test ./internal/crap/... ./internal/acceptance/... ./internal/cli/...` — every listed red test goes green; no new failures elsewhere.",
-    "`go test ./...` — whole repo green.",
-    "`go vet ./...` — clean.",
-    "`go build ./cmd/swarmforge/` — succeeds. Smoke test by hand: `./swarmforge crap --coverprofile=<something>` dispatches to the new handler.",
-    "Rule 3 self-check: once implementation is in, run your own tool against the repo and fix any rows it surfaces before un-skipping TestCrap_SelfApplicationIsClean."
-  ],
-  "known_design_questions_you_may_revisit": [
-    "RenderText sort vs. Analyze sort: I assumed both sort (tests feed unsorted rows to the renderer). If you prefer a single sort in Analyze and a preserves-order RenderText, change the test to feed pre-sorted rows — but keep the sort CONTRACT somewhere testable.",
-    "RenderText thresholds parameter: currently unused if Violations are pre-populated on Row. If you want to recompute violations inside RenderText, the tests construct rows with Violations already set AND pass matching thresholds, so either design passes.",
-    "Row.Violations element order: tests check membership (Contains). Pick either alphabetical or insertion order; keep it deterministic for JSON stability."
-  ],
-  "when_you_are_done": "Write agent_context/handoff-to-architect.json summarizing: files touched, design choices (sort placement, path resolution, violations ordering), self-application test un-skip status, any surviving edge cases. Then notify pane 0 via `./swarmforge notify 0`.",
-  "timestamp": "2026-04-19T03:00:00Z"
+  "when_you_are_done": "Write agent_context/handoff-to-architect.json with the files you added, how the in-memory composition root is stored, and the green test:e2e command output. Then ./swarmforge notify 0."
 }

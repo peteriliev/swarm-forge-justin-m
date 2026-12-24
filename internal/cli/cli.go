@@ -11,12 +11,13 @@ type Config struct {
 	Notify Handler
 	Log    Handler
 	Crap   Handler
+	Dry    Handler
 }
 
 // Dispatch routes CLI arguments to the appropriate handler.
 func Dispatch(args []string, cfg Config) error {
 	if len(args) == 0 {
-		return fmt.Errorf("usage: swarmforge <start|notify|log|crap> [args...]")
+		return fmt.Errorf("usage: swarmforge <start|notify|log|crap|dry> [args...]")
 	}
 	handler, ok := handlerMap(cfg)[args[0]]
 	if !ok {
@@ -31,5 +32,6 @@ func handlerMap(cfg Config) map[string]Handler {
 		"notify": cfg.Notify,
 		"log":    cfg.Log,
 		"crap":   cfg.Crap,
+		"dry":    cfg.Dry,
 	}
 }

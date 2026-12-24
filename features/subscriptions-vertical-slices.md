@@ -2,7 +2,7 @@
 
 The toolbox calls this Consumables Premium Delivery. In this product it is a subscription. Use “subscription” in the domain, the pages, and agent prompts. Cite the toolbox name only when pointing at the PDF.
 
-Derived from `CPD - Chapter 3 - Mechanics.pdf` (52 pages, August 2020 toolbox). This catalog is the build contract. On approval, save it unchanged to `features/subscriptions-vertical-slices.md`. No application code in that step.
+Derived from `CPD-Chapter3-Mechanics.pdf` (52 pages, August 2020 toolbox). This catalog is the build contract. On approval, save it unchanged to `features/subscriptions-vertical-slices.md`. No application code in that step.
 
 ## Decisions locked with the stakeholder
 

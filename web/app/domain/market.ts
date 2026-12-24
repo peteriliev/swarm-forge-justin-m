@@ -1,0 +1,68 @@
+export const LONDON_ZONE = "Europe/London";
+export const LEAD_DAYS = 7;
+export const WINDOW_EXTRA_DAYS = 3;
+export const FIRST_OF_MONTH = 1;
+export const JANUARY = 1;
+export const DECEMBER = 12;
+export const MONTH_INDEX_OFFSET = 1;
+
+export const AMBER_RSP_PENCE = 5000;
+export const AMBER_COMMITMENT_PENCE = 4750;
+export const AMBER_CARTONS = 2;
+export const STICKS_QUANTITY = 1;
+export const STICKS_PENCE = 0;
+export const TAX_PENCE = 400;
+export const SHIPPING_PENCE = 0;
+
+export const AMBER_SKU = "heets-amber";
+export const STICKS_SKU = "iqos-cleaning-sticks";
+export const AMBER_ON_HAND = 1;
+export const OUT_OF_STOCK = 0;
+
+export const PRODUCT_HEETS = "HEETS";
+export const FREQUENCY_MONTHLY = "monthly" as const;
+export const STATUS_ACTIVE = "Active" as const;
+export const STATUS_PAUSED = "Paused" as const;
+export const STATUS_ON_HOLD = "OnHold" as const;
+export const STATUS_INACTIVE = "Inactive" as const;
+export const STATUS_SCHEDULED = "Scheduled" as const;
+export const STATUS_NONE = "none";
+export const EVENT_CONFIRMED = "subscription_confirmed";
+export const TERMS_VERSION = "cpd-gtc-2020-08";
+
+export const PAN_LENGTH = 16;
+export const LAST4_LENGTH = 4;
+export const MIN_MONTH = 1;
+export const MAX_MONTH = 12;
+export const YEAR_LENGTH = 4;
+export const LUHN_MODULUS = 10;
+export const DOUBLE_DIGIT = 2;
+export const MAX_SINGLE_DIGIT = 9;
+export const PREFIX_LENGTH = 2;
+
+export const BRAND_VISA = "Visa" as const;
+export const BRAND_MASTERCARD = "Mastercard" as const;
+export const BRAND_AMEX = "American Express" as const;
+export const VISA_PREFIX = "4";
+export const MASTERCARD_PREFIX_MIN = 51;
+export const MASTERCARD_PREFIX_MAX = 55;
+export const AMEX_PREFIXES = ["34", "37"] as const;
+
+export const RESET_INSTANT = "2020-12-01T00:00:00.000Z";
+export const INITIAL_SEQUENCE = 1;
+export const REFERENCE_WIDTH = 8;
+export const SUBSCRIPTION_PREFIX = "SUB-";
+export const ORDER_PREFIX = "ORD-";
+
+export const ERROR_FULL_NAME = "Enter your full name.";
+export const ERROR_PHONE = "Enter your phone number.";
+export const ERROR_ADDRESS_LINE_1 = "Enter the first line of your address.";
+export const ERROR_CITY = "Enter your city.";
+export const ERROR_POSTCODE = "Enter your postcode.";
+export const ERROR_CARD = "Enter a card number we can store.";
+export const ERROR_TERMS = "Accept the terms to place the order.";
+export const ERROR_ALREADY_SUBSCRIBED =
+  "It looks like you already have a subscription set up. However, if you'd like a change, you can change your order.";
+
+export const MARKETING_YES = "yes";
+export const MARKETING_NO = "no";

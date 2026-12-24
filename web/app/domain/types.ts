@@ -1,0 +1,104 @@
+export type CivilDate = {
+  year: number;
+  month: number;
+  day: number;
+};
+
+export type DeliveryWindow = {
+  start: CivilDate;
+  end: CivilDate;
+  cutoff: CivilDate;
+};
+
+export type Address = {
+  line1: string;
+  line2: string;
+  city: string;
+  postcode: string;
+};
+
+export type CardBrand = "Visa" | "Mastercard" | "American Express";
+
+export type PaymentToken = {
+  brand: CardBrand;
+  last4: string;
+  expiryMonth: number;
+  expiryYear: number;
+};
+
+export type UnitPrice = {
+  rspPence: number;
+  commitmentPence: number;
+};
+
+export type Estimate = {
+  standardPence: number;
+  commitmentPence: number;
+  subtotalPence: number;
+  taxPence: number;
+  shippingPence: number;
+  totalPence: number;
+};
+
+export type OrderLine = {
+  sku: string;
+  quantity: number;
+  unitPence: number;
+};
+
+export type StandardOrder = {
+  frequency: "monthly";
+  lines: OrderLine[];
+  window: DeliveryWindow;
+};
+
+export type SubscriptionStatus = "Active" | "Paused" | "OnHold" | "Inactive";
+
+export type Subscription = {
+  id: string;
+  customerId: string;
+  status: SubscriptionStatus;
+  termsVersion: string;
+  marketingOptIn: boolean;
+  standardOrder: StandardOrder;
+};
+
+export type DeliveryOrder = {
+  id: string;
+  subscriptionId: string;
+  customerId: string;
+  status: "Scheduled";
+  lines: OrderLine[];
+  window: DeliveryWindow;
+  estimate: Estimate;
+  shipTo: Address;
+  phone: string;
+  billingAddress: Address;
+  token: PaymentToken;
+};
+
+export type CustomerProfile = {
+  customerId: string;
+  fullName: string;
+  phone: string;
+  shipTo: Address;
+  billingAddress: Address;
+  token: PaymentToken;
+};
+
+export type DetailsInput = {
+  fullName: string;
+  phone: string;
+  addressLine1: string;
+  addressLine2: string;
+  city: string;
+  postcode: string;
+};
+
+export type DetailsErrors = {
+  fullName: string;
+  phone: string;
+  addressLine1: string;
+  city: string;
+  postcode: string;
+};

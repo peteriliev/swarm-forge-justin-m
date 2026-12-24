@@ -1,0 +1,47 @@
+import type { ConfirmationView, DashboardView, ObserveView } from "../view-models";
+import { getShop, projectNow } from "./composition.server";
+import { readCustomerId, redirectSeeOther, seamsClosed } from "./http.server";
+import {
+  presentConfirmation,
+  presentDashboard,
+  presentEmptyDashboard,
+  presentObserve,
+} from "./present.server";
+import { findDelivery, findSubscription, findSubscriptionById } from "./state.server";
+
+const DASHBOARD_PATH = "/dashboard";
+
+/** Shows the confirmed subscription. */
+export function confirmationPage(reference: string): ConfirmationView {
+  const shop = getShop();
+  projectNow(shop);
+  const subscription = findSubscriptionById(shop.state, reference);
+  const delivery = subscription ? findDelivery(shop.state, subscription.id) : undefined;
+  if (!subscription || !delivery) {
+    throw redirectSeeOther(DASHBOARD_PATH);
+  }
+  return presentConfirmation(subscription, delivery);
+}
+
+/** Shows this customer's subscription, or the promo when they have none. */
+export function dashboardPage(request: Request): DashboardView {
+  const shop = getShop();
+  projectNow(shop);
+  const subscription = findSubscription(shop.state, readCustomerId(request));
+  const delivery = subscription ? findDelivery(shop.state, subscription.id) : undefined;
+  if (!subscription || !delivery) {
+    return presentEmptyDashboard();
+  }
+  return presentDashboard(subscription, delivery);
+}
+
+/** Renders the test observe page, or 404 when the seam is off. */
+export function observePage(request: Request): ObserveView {
+  const closed = seamsClosed();
+  if (closed) {
+    throw closed;
+  }
+  const shop = getShop();
+  projectNow(shop);
+  return presentObserve(shop.state, readCustomerId(request));
+}

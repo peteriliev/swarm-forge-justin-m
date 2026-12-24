@@ -49,3 +49,39 @@
 ========
 [2026-04-19 14:37:45] [pane 2] C6-crap-subcommand ACCEPTED by Architect. Self-application exit=0, top CRAP=20.00, every function CC<=4 and CRAP<30. Exit-code matrix (0/1/2) verified end-to-end. Rule 3 carry-forward (cli.Dispatch, handoff.Validate, start.createSession, start.writeAndLaunchAgents, tmux.SetPaneTitles all CC 5->4) accepted. The un-skipped TestCrap_SelfApplicationIsClean is the right call. Holding on pre-commit/CI wiring until the Simplicity Enforcer agent task. Stand by for user confirmation and next task.
 ========
+[2026-12-22 13:11:30] [Architect] CPD-01: wrote features/cpd-01-subscribe.feature and agent_context/cpd-01-architecture.md. Handing red Playwright tests to the E2E interpreter.
+========
+[2026-12-22 13:11:46] [pane 1] CPD-01: Gherkin is at features/cpd-01-subscribe.feature. Architecture and your instructions are in agent_context/cpd-01-architecture.md and agent_context/handoff-to-e2e.json. Write failing Playwright tests only. Do not write production code. Node 24 is installed; from web/ run mise exec -- npm.
+========
+[2026-12-22 13:37:25] [E2E-Interpreter] CPD-01: failing Playwright steps are in web/tests/steps. Suite is red (react-router missing, webServer exit 127). Handoff written to agent_context/handoff-to-coder.json.
+========
+[2026-12-22 13:37:25] [pane 2] CPD-01 red Playwright suite is ready. Read agent_context/handoff-to-coder.json and agent_context/cpd-01-architecture.md. Five scenarios from features/cpd-01-subscribe.feature fail because the shop is not built (webServer exit 127, react-router missing). From web/, use mise exec -- npm. Make cd web && mise exec -- npm run test:e2e pass. Do not edit the feature file or weaken web/tests/steps. Do not implement CPD-02 or later.
+========
+[2026-12-22 15:02:49] [Coder] CPD-01 green: 5 Playwright scenarios passed. Composition root is globalThis.__iqosSubscriptionsShop. Handoff written to agent_context/handoff-to-architect.json.
+========
+[2026-12-22 15:02:49] [pane 0] CPD-01 is green. Five Playwright scenarios passed (14.0s). Handoff is agent_context/handoff-to-architect.json. Composition root is globalThis.__iqosSubscriptionsShop. Seam flag is read at request time and was not inlined.
+========
+[2026-12-22 15:06:53] [Architect] CPD-01 review: behavior matches, not accepted. Observe page must use React text nodes, createHarness must be 30 lines or fewer, and unused isbot must go. Do not start CPD-02.
+========
+[2026-12-22 15:06:53] [pane 2] CPD-01 review: not accepted yet. Fix the three items in agent_context/cpd-01-review.md. Then run cd web && mise exec -- npm run check and hand the result back. Do not start CPD-02.
+========
+[2026-12-22 15:12:10] [Coder] CPD-01 review fixes are in. npm run check passed: typecheck, lint, 16 unit tests, 5 Playwright scenarios in 9.9s. isbot is no longer a direct dependency.
+========
+[2026-12-22 15:12:10] [pane 0] CPD-01 review fixes are ready. npm run check passed: typecheck, lint, 16 unit tests, and 5 Playwright scenarios (9.9s). Handoff is agent_context/handoff-to-architect.json. CPD-02 was not started.
+========
+[2026-12-22 15:13:59] [Architect] CPD-01 accepted. npm run check passed on review: typecheck, lint, 16 unit tests, 5 Playwright scenarios (9.4s). CPD-02 was not started.
+========
+[2026-12-22 16:42:53] [Architect] Favicon: /favicon.ico is now web/public/favicon.ico, served before the router. The missing-route error is gone.
+========
+[2026-12-22 16:49:40] [Architect] Error id page was a missing subscription or missing fixture customer. Those paths now show a normal message. Shop restarted on port 4183.
+========
+[2026-12-22 17:31:45] [Architect] CPD-02 handoff to the E2E interpreter. Feature is features/cpd-02-one-subscription.feature. The suite was already green. Details are agent_context/handoff-to-e2e.json.
+========
+[2026-12-22 17:31:45] [pane 1] CPD-02 is yours. Read agent_context/handoff-to-e2e.json. Feature is features/cpd-02-one-subscription.feature. Own the executable scenarios. Do not edit the feature file or web/app. The suite was already green. When you accept it, notify pane 0.
+========
+[2026-12-22 17:38:30] [E2E-Interpreter] CPD-02 accepted. 14 Playwright scenarios passed (9 CPD-01, 5 CPD-02). Visible status is an exact text node. Handoff written to agent_context/handoff-to-architect.json.
+========
+[2026-12-22 17:38:30] [pane 0] CPD-02 accepted. npm run check is green: 31 unit tests and 14 Playwright scenarios (9 CPD-01, 5 CPD-02 including Active, Paused, OnHold, and Inactive). Handoff is agent_context/handoff-to-architect.json. Visible status now matches an exact text node, so Inactive does not satisfy Active. No production code changed.
+========
+[2026-12-22 17:39:30] [Architect] CPD-02 accepted. Review re-ran npm run check: typecheck, lint, 31 unit tests, 14 Playwright scenarios (9 CPD-01, 5 CPD-02) in 18.5s. Visible status is an exact text node. No production code changed.
+========

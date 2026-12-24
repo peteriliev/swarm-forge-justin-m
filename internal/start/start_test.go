@@ -169,6 +169,31 @@ func TestRunFailsOnMissingDep(t *testing.T) {
 	}
 }
 
+func TestRunFailsWhenOnlyDryerMissing(t *testing.T) {
+	cmd := newRecCmd()
+	fs := newFakeFS()
+	fs.files["/project/Constitution.md"] = []byte("constitution")
+	var stdout bytes.Buffer
+
+	cfg := fullCfg(cmd, fs, &stdout)
+	cfg.LookPath = func(name string) (string, error) {
+		if name == "dryer" {
+			return "", errors.New("dryer: not found")
+		}
+		return "/usr/bin/" + name, nil
+	}
+	err := start.Run(cfg)
+	if err == nil {
+		t.Fatal("expected preflight error")
+	}
+	if !strings.Contains(err.Error(), "dryer") {
+		t.Fatalf("error should mention dryer, got: %v", err)
+	}
+	if len(cmd.calls) > 0 {
+		t.Fatal("no tmux calls after preflight failure")
+	}
+}
+
 func TestRunFailsOnMissingConstitution(t *testing.T) {
 	cmd := newRecCmd()
 	fs := newFakeFS() // no constitution

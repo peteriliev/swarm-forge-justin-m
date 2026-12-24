@@ -97,7 +97,7 @@ func TestCLI_PreflightRejectsMissingDependency(t *testing.T) {
 	}
 
 	// When the user runs preflight checks
-	err := preflight.Check(lookPath, "tmux", "grok", "watch")
+	err := preflight.Check(lookPath, "tmux", "grok", "watch", "dryer")
 
 	// Then an error is returned containing "tmux"
 	if err == nil {
@@ -111,13 +111,13 @@ func TestCLI_PreflightRejectsMissingDependency(t *testing.T) {
 // ── Scenario 2: Preflight passes with all dependencies ──────────────
 
 func TestCLI_PreflightPassesAllDeps(t *testing.T) {
-	// Given the system has "tmux", "grok", and "watch" installed
+	// Given the system has "tmux", "grok", "watch", and "dryer" installed
 	lookPath := func(name string) (string, error) {
 		return "/usr/bin/" + name, nil
 	}
 
 	// When the user runs preflight checks
-	err := preflight.Check(lookPath, "tmux", "grok", "watch")
+	err := preflight.Check(lookPath, "tmux", "grok", "watch", "dryer")
 
 	// Then no error is returned
 	if err != nil {

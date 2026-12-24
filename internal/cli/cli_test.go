@@ -79,6 +79,36 @@ func TestDispatchCrap(t *testing.T) {
 	}
 }
 
+func TestDispatchDry(t *testing.T) {
+	var gotArgs []string
+	called := false
+	cfg := cli.Config{
+		Dry: func(args []string) error {
+			called = true
+			gotArgs = args
+			return nil
+		},
+	}
+	err := cli.Dispatch([]string{"dry"}, cfg)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if !called {
+		t.Fatal("dry handler not called")
+	}
+	if len(gotArgs) != 0 {
+		t.Fatalf("dry handler received unexpected args: %v", gotArgs)
+	}
+}
+
+func TestDispatchUsageIncludesDry(t *testing.T) {
+	err := cli.Dispatch(nil, cli.Config{})
+	want := "usage: swarmforge <start|notify|log|crap|dry> [args...]"
+	if err == nil || err.Error() != want {
+		t.Fatalf("usage = %v, want %q", err, want)
+	}
+}
+
 func TestDispatchEmptyArgs(t *testing.T) {
 	cfg := cli.Config{
 		Start:  func(_ []string) error { return nil },
