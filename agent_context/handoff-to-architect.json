@@ -1,7 +1,7 @@
 {
   "from": "coder",
   "to": "architect",
-  "id": "CPD-16",
+  "id": "CPD-17",
   "status": "ready",
-  "summary": "CPD-16 reactivate implemented. Vitest 301, Playwright 152/152, typecheck and lint clean, dry 0, mutate --changed 0 (no new survivors). New domain/reactivate.ts (reactivatable, reactivateSubscription) reusing exported place-order helpers; /reactivate seeds a reactivating draft; guard lets Inactive/OnHold through only with that draft; confirmation shows Order reactivated from state.reactivated. Not committed."
+  "summary": "CPD-17 out-of-stock hold implemented. Vitest 335, Playwright 159/159, typecheck and lint clean, dry 0, mutate --changed 0 (no new survivors). New domain/stock-hold.ts (guardStock, isHeld, editable, heldFlavourNotices, outOfStockSkus); DeliveryOrder.heldSkus; projectNow guards stock before lock; /__test/stock projects after setting; edit flow open to OnHold with a held order via requireEditable; changeItems releases the hold and checks stock (ChangeDeps gains stock). Not committed."
 }

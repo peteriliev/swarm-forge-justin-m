@@ -122,6 +122,11 @@ export const METHOD_NONE = "None" as const;
 export const WARNING_DAYS = 30;
 export const LAST_DAY_OFFSET = -1;
 
+export const OUT_OF_STOCK_NOTICE =
+  "are currently out of stock and your order can’t be delivered. You can keep the same items for your next delivery, or choose another flavour.";
+export const OUT_OF_STOCK_REASON = "out_of_stock" as const;
+export const EVENT_OUT_OF_STOCK = "out_of_stock";
+export const ERROR_OUT_OF_STOCK = "A flavour you chose is out of stock.";
 export const REACTIVATE_REASON = "reactivate" as const;
 export const EVENT_REACTIVATED = "reactivated";
 export const CANCEL_REASON = "cancel" as const;

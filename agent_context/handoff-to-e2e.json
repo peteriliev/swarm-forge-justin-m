@@ -2,8 +2,8 @@
   "from": "architect",
   "to": "e2e-interpreter",
   "status": "pending",
-  "id": "CPD-16",
-  "feature": "features/cpd-16-reactivate.feature",
-  "summary": "CPD-16 reactivate by configuring again. Bind the new steps and confirm the CPD-16 scenarios fail for missing behavior.",
-  "instructions": "Read agent_context/cpd-16-architecture.md and features/cpd-16-reactivate.feature. Add cpd-16 to web/playwright.config.ts and bind the two new phrases (I open the reactivate page, I reach the review with the example details) in web/tests/steps only. Do not edit any feature file or web/app. CPD-01..15 (145 scenarios) must stay green. Run cd web && mise exec -- npm run test:e2e and confirm CPD-16 scenarios fail because behavior is missing, not because a step is unbound. 'I reach the review with the example details' starts on the checkout details page (after the date step's Continue) and ends on /checkout/review; reuse fillDelivery and fillCard and keep the 'entered' bookkeeping so the observe-page secrets guard still works. If an existing step asserts something that contradicts the feature (for example a URL), report it to pane 0 instead of editing the feature. Then write agent_context/handoff-to-coder.json (status pending, id CPD-16, red summary, page_contract with exact labels, link names, texts and routes) and run ./swarmforge notify 2."
+  "id": "CPD-17",
+  "feature": "features/cpd-17-out-of-stock-hold.feature",
+  "summary": "CPD-17 hold when a chosen flavour is out of stock. Bind the new step and confirm the CPD-17 scenarios fail for missing behavior.",
+  "instructions": "Read agent_context/cpd-17-architecture.md and features/cpd-17-out-of-stock-hold.feature. Add cpd-17 to web/playwright.config.ts and bind the one new phrase (I have an active subscription with Amber and Yellow) in web/tests/steps only. Do not edit any feature file or web/app. CPD-01..16 (152 scenarios) must stay green. Run cd web && mise exec -- npm run test:e2e and confirm CPD-17 scenarios fail because behavior is missing, not because a step is unbound. Note the feature text uses the typographic apostrophe in can’t; assert it exactly. If an existing step contradicts the feature (for example an exact-name link or a URL assertion), report it to pane 0 instead of editing the feature. Then write agent_context/handoff-to-coder.json (status pending, id CPD-17, red summary, page_contract with exact texts, link names and routes) and run ./swarmforge notify 2."
 }

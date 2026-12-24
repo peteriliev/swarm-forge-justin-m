@@ -1,6 +1,7 @@
 import { flavourBySku } from "../domain/flavours";
 import { standardQuantities } from "../domain/change-items";
 import { changeable } from "../domain/cancel";
+import { editable } from "../domain/stock-hold";
 import { normalizeTypes, type Quantities } from "../domain/mix";
 import type { DeliveryOrder, Subscription } from "../domain/types";
 import { getShop, projectNow, type Shop } from "./composition.server";
@@ -18,14 +19,27 @@ export type ActiveCustomer = {
 
 /** The fixture customer with an Active subscription. Anyone else goes back to the dashboard. */
 export function requireActive(request: Request): ActiveCustomer {
+  return requireCustomerFor(request, (subscription) => changeable(subscription));
+}
+
+/** Like requireActive, and also lets in an OnHold subscription whose open order is held for stock. */
+export function requireEditable(request: Request): ActiveCustomer {
+  return requireCustomerFor(request, editable);
+}
+
+function requireCustomerFor(
+  request: Request,
+  allowed: (subscription: Subscription, open: DeliveryOrder | undefined) => boolean,
+): ActiveCustomer {
   const shop = getShop();
   projectNow(shop);
   const customerId = readCustomerId(request);
   const subscription = findSubscription(shop.state, customerId);
-  if (!customerId || !subscription || !changeable(subscription)) {
+  const open = subscription ? findDelivery(shop.state, subscription.id) : undefined;
+  if (!customerId || !subscription || !allowed(subscription, open)) {
     throw redirectSeeOther(DASHBOARD_PATH);
   }
-  return { shop, customerId, subscription, open: findDelivery(shop.state, subscription.id) };
+  return { shop, customerId, subscription, open };
 }
 
 /** The product types and cartons of the standard order, for seeding a draft. */

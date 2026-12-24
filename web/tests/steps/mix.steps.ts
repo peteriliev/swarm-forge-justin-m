@@ -5,7 +5,7 @@ import {
   STOCK_PATH,
   UPDATE_ESTIMATE_BUTTON,
 } from "./constants";
-import { Given, Then, When } from "./fixtures";
+import { Step, Then, When } from "./fixtures";
 import {
   expectSelectable,
   expectStep,
@@ -17,7 +17,8 @@ import {
 import { observeField } from "./observe";
 import { postSeam } from "./seams";
 
-Given("the stock of {string} is {string}", async ({ page }, flavour: string, onHand: string) => {
+// Generic step: the feature changes stock after a When as well as in Given position.
+Step("the stock of {string} is {string}", async ({ page }, flavour: string, onHand: string) => {
   const sku = FLAVOUR_SKUS[flavour];
   expect(sku, `unknown flavour "${flavour}"`).toBeDefined();
   await postSeam(page, STOCK_PATH, { sku: sku ?? "", onHand });

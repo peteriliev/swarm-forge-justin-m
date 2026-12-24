@@ -1,7 +1,7 @@
 import { changeItems } from "../domain/change-items";
 import { normalizeTypes, pruneQuantities, validateTypes } from "../domain/mix";
 import type { EditedView, ItemsView, TypeView } from "../view-models";
-import { requireActive, standardMix, type ActiveCustomer } from "./active.server";
+import { requireEditable, standardMix, type ActiveCustomer } from "./active.server";
 import { quantitiesFrom, typesFrom } from "./form.server";
 import { formText, redirectSeeOther } from "./http.server";
 import { presentEdited, presentItems, presentTypes } from "./present.server";
@@ -65,7 +65,7 @@ export function editedPage(request: Request): EditedView {
 }
 
 function requireEditing(request: Request): Editing {
-  return requireActive(request);
+  return requireEditable(request);
 }
 
 function seedDraft(editing: Editing): EditDraft {

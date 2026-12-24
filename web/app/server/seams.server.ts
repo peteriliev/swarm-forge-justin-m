@@ -89,6 +89,7 @@ export async function setStockSeam(request: Request): Promise<Response> {
   if (!/^\d+$/.test(onHand) || !setStock(shop.state, formText(form, "sku"), parseQuantity(onHand))) {
     return badRequest();
   }
+  projectNow(shop);
   return noContent();
 }
 

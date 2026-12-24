@@ -26,6 +26,7 @@ const testDir = defineBddConfig({
     "../features/cpd-10-pause-resume.feature",
     "../features/cpd-15-cancel.feature",
     "../features/cpd-16-reactivate.feature",
+    "../features/cpd-17-out-of-stock-hold.feature",
   ],
   steps: "tests/steps/**/*.ts",
 });

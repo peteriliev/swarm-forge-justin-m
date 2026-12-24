@@ -85,18 +85,46 @@ describe("change items refusals", () => {
   });
 });
 
+describe("changing a held order", () => {
+  const held = { ...order("Scheduled"), heldSkus: ["heets-yellow"] };
+
+  it("accepts an OnHold subscription with a held order, clears the hold and activates", () => {
+    const run = harness();
+    const result = changeItems({ ...subscription(), status: "OnHold" }, held, ["HEETS"], { "heets-turquoise": 2 }, run.deps);
+    expect(result).toEqual({ ok: true });
+    expect(run.subscriptions[0]?.status).toBe("Active");
+    expect(run.orders[0]?.heldSkus).toBeUndefined();
+    expect(run.outbox).toEqual(["order_changed"]);
+  });
+
+  it("refuses a line that is still out of stock and saves nothing", () => {
+    const run = harness(listPrice, ["heets-yellow"]);
+    const result = changeItems({ ...subscription(), status: "OnHold" }, held, ["HEETS"], { "heets-yellow": 2 }, run.deps);
+    expect(result).toEqual({ ok: false, error: "A flavour you chose is out of stock." });
+    expect(run.subscriptions).toEqual([]);
+    expect(run.orders).toEqual([]);
+  });
+
+  it("does not check stock for a line with no cartons", () => {
+    const run = harness(listPrice, ["heets-yellow"]);
+    const result = changeItems(subscription(), order("Scheduled"), ["HEETS"], { "heets-amber": 2, "heets-yellow": 0 }, run.deps);
+    expect(result).toEqual({ ok: true });
+  });
+});
+
 describe("standard quantities", () => {
   it("reads the paid cartons and leaves out the cleaning sticks", () => {
     expect(standardQuantities(subscription().standardOrder.lines)).toEqual({ "heets-amber": 2 });
   });
 });
 
-function harness(price: (sku: string) => UnitPrice = listPrice) {
+function harness(price: (sku: string) => UnitPrice = listPrice, zero: string[] = []) {
   const subscriptions: Subscription[] = [];
   const orders: DeliveryOrder[] = [];
   const outbox: string[] = [];
   const deps: ChangeDeps = {
     catalogue: { price },
+    stock: { available: (sku) => (zero.includes(sku) ? 0 : 100) },
     subscriptions: { save: (item) => subscriptions.push(item), list: () => subscriptions },
     deliveries: { save: (item) => orders.push(item) },
     outbox: { append: (name) => outbox.push(name), names: () => outbox },

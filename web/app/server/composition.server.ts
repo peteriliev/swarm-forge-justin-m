@@ -1,5 +1,6 @@
 import type { DeliveryDeps } from "../domain/delivery";
 import { lockIfDue } from "../domain/lock";
+import { guardStock } from "../domain/stock-hold";
 import { settleOrder } from "../domain/settle";
 import type { DeliveryOrder } from "../domain/types";
 import { projectSubscription } from "../domain/project";
@@ -71,7 +72,15 @@ export function projectNow(shop: Shop): void {
     shop.state.subscriptions.set(id, projectSubscription(subscription, now));
   }
   for (const [id, order] of shop.state.deliveries) {
-    settleDelivery(shop, id, lockIfDue(order, now));
+    guardDelivery(shop, order, now);
+    settleDelivery(shop, id, lockIfDue(shop.state.deliveries.get(id) ?? order, now));
+  }
+}
+
+function guardDelivery(shop: Shop, order: DeliveryOrder, now: Date): void {
+  const subscription = shop.state.subscriptions.get(order.subscriptionId);
+  if (subscription) {
+    guardStock(order, subscription, now, { ...deliveryDeps(shop), stock: shop.stock });
   }
 }
 

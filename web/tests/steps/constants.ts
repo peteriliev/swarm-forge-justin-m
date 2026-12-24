@@ -150,3 +150,8 @@ export const OBSERVE_CANCELLATION_PENDING = "Cancellation pending";
 export const OUTBOX_ENTRY_SEPARATOR = /[\s,]+/;
 
 export const REACTIVATE_PATH = "/reactivate";
+
+export const AMBER_YELLOW_EXTRA_FLAVOUR = "Yellow";
+export const AMBER_YELLOW_EXTRA_CARTONS = "1";
+export const EDIT_SAVED_TEXT =
+  "You have successfully changed your next and all future orders. Please see below for details.";

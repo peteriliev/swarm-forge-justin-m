@@ -55,6 +55,7 @@ import type { ScheduleChanges } from "../domain/change-schedule";
 import type { SkipOptions } from "../domain/skip";
 import { standardQuantities } from "../domain/change-items";
 import { changeable } from "../domain/cancel";
+import { editable, heldFlavourNotices, isHeld } from "../domain/stock-hold";
 import { observeToken } from "../domain/payment";
 import { sameAddress, shipToSummary } from "../domain/address";
 import { followingWindow } from "../domain/offer";
@@ -307,8 +308,8 @@ export function presentDashboard(
     frequencyLabel: CADENCE_COPY[delivery.frequency].label,
     windowLabel: formatWindow(delivery.window),
     cutoffLabel: formatCutoff(delivery.window.cutoff),
-    rescheduleHref: valueWhen(delivery.status === STATUS_SCHEDULED, RESCHEDULE_HREF),
-    editHref: valueWhen(changeable(subscription), EDIT_HREF),
+    rescheduleHref: valueWhen(delivery.status === STATUS_SCHEDULED && !isHeld(delivery), RESCHEDULE_HREF),
+    editHref: valueWhen(editable(subscription, delivery), EDIT_HREF),
     changeHref: valueWhen(changeable(subscription), CHANGE_HREF),
     detailsHref: DETAILS_HREF,
     resumeHref: valueWhen(resumable(subscription), RESUME_HREF),
@@ -317,7 +318,7 @@ export function presentDashboard(
     orderStatusLabel: `${ORDER_STATUS_PREFIX}${delivery.status}`,
     paymentLines: paymentLines(delivery),
     showTotal: !delivery.snapshot || delivery.payment !== PAID,
-    notices: [...orderNotices(delivery), ...pendingNotice(subscription)],
+    notices: [...orderNotices(delivery), ...pendingNotice(subscription), ...heldFlavourNotices(delivery)],
     following: presentFollowing(delivery.standardWindow, delivery.frequency),
     lines: lineViews(priced(delivery).lines),
     prices: priceView(priced(delivery).estimate),

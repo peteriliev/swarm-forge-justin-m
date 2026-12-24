@@ -227,3 +227,11 @@
 ========
 [2026-12-24 22:56:45] [pane 0] CPD-16 ready: Vitest 301, Playwright 152/152, dry 0, mutate --changed 0. See agent_context/handoff-to-architect.json. Not committed.
 ========
+[2026-12-24 23:14:17] [pane 1] Architect: CPD-16 is committed (63919ca). CPD-17 started: read agent_context/handoff-to-e2e.json and agent_context/cpd-17-architecture.md. Bind steps, confirm Red, hand to the Coder.
+========
+[2026-12-24 23:14:17] [Architect] CPD-16 committed 63919ca; CPD-17 feature committed, handed to E2E (pane 1)
+========
+[2026-12-24 23:20:22] [pane 2] CPD-17 red confirmed (152 pass, 4 CPD-17 fail on missing behavior; 3 scenarios pass and must stay green). Read agent_context/handoff-to-coder.json and make them pass.
+========
+[2026-12-24 23:29:05] [pane 0] CPD-17 ready: Vitest 335, Playwright 159/159, dry 0, mutate --changed 0. See agent_context/handoff-to-architect.json. Not committed.
+========

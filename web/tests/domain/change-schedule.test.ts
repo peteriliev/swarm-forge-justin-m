@@ -183,6 +183,7 @@ function harness() {
   const outbox: string[] = [];
   const deps: ChangeDeps = {
     catalogue: { price: listPrice },
+    stock: { available: () => 100 },
     subscriptions: { save: (item) => subscriptions.push(item), list: () => subscriptions },
     deliveries: { save: (item) => orders.push(item) },
     outbox: { append: (name) => outbox.push(name), names: () => outbox },
