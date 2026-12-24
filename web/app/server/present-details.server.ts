@@ -3,9 +3,10 @@ import {
   DETAILS_CHANGED_SENTENCE,
   PAYMENT_CHANGED_SENTENCE,
 } from "../copy";
+import { cancellable, changeable } from "../domain/cancel";
 import { describeToken } from "../domain/payment";
 import { COUNTRY_UK, METHOD_CARD, METHOD_DIRECT_DEBIT, METHOD_PAYPAL } from "../domain/market";
-import type { Address, CustomerProfile, PaymentToken } from "../domain/types";
+import type { Address, CustomerProfile, PaymentToken, Subscription } from "../domain/types";
 import type {
   DetailsDoneView,
   DetailsValues,
@@ -20,6 +21,7 @@ const CHANGE_HREF = "/details/change";
 const PAYMENT_HREF = "/details/payment";
 const BILLING_HREF = "/details/billing";
 const PAUSE_HREF = "/pause";
+const CANCEL_HREF = "/cancel";
 const METHODS = [METHOD_CARD, METHOD_PAYPAL, METHOD_DIRECT_DEBIT] as const;
 
 function addressLines(address: Address): string[] {
@@ -27,7 +29,7 @@ function addressLines(address: Address): string[] {
 }
 
 /** Formats the My Details page. */
-export function presentDetails(profile: CustomerProfile, canPause: boolean): DetailsView {
+export function presentDetails(profile: CustomerProfile, subscription: Subscription): DetailsView {
   return {
     addressLines: addressLines(profile.shipTo),
     country: COUNTRY_UK,
@@ -37,7 +39,8 @@ export function presentDetails(profile: CustomerProfile, canPause: boolean): Det
     billingLines: addressLines(profile.billingAddress),
     paymentHref: PAYMENT_HREF,
     billingHref: BILLING_HREF,
-    pauseHref: canPause ? PAUSE_HREF : undefined,
+    pauseHref: changeable(subscription) ? PAUSE_HREF : undefined,
+    cancelHref: cancellable(subscription) ? CANCEL_HREF : undefined,
   };
 }
 

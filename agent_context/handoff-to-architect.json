@@ -1,7 +1,7 @@
 {
   "from": "coder",
   "to": "architect",
-  "id": "CPD-10",
+  "id": "CPD-15",
   "status": "ready",
-  "summary": "CPD-10 pause and resume implemented. Vitest 274, Playwright 136/136, typecheck and lint clean, dry 0, mutate --changed 0 (no new survivors). New domain/pause.ts (pauseSubscription, resumeSubscription, resumeWindow); applyDelivered creates no next order while Paused; gapBase ignores orders before the last pause. Not committed."
+  "summary": "CPD-15 cancel implemented. Vitest 291, Playwright 145/145, typecheck and lint clean, dry 0, mutate --changed 0 (no new survivors). New domain/cancel.ts (cancelSubscription, cancellable, changeable); Subscription.cancelPending; DeliveryDeps gains subscriptions store; applyDelivered completes a pending cancel; resume refuses a pending cancel; idle dashboard generalised for Paused and Inactive. /reactivate is only linked (CPD-16). Not committed."
 }

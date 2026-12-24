@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router";
 import { CONTINUE_LABEL } from "../copy";
 
 /** Posts the current step. The submit control is the only Continue button. */
@@ -53,4 +54,12 @@ export function FieldError({ message }: { message?: string }) {
     return null;
   }
   return <p>{message}</p>;
+}
+
+/** A link, or nothing when there is no target. */
+export function OptionalLink({ href, label }: { href?: string; label: string }) {
+  if (!href) {
+    return null;
+  }
+  return <Link to={href}>{label}</Link>;
 }

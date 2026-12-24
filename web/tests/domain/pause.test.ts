@@ -123,6 +123,13 @@ describe("resumeSubscription", () => {
     expect(saved).toEqual({ subscriptions: [], orders: [], outbox: [] });
   });
 
+  it("is refused while a cancellation is pending", () => {
+    const { deps, saved } = harness();
+    const pending = { ...subscription("Paused"), cancelPending: true };
+    expect(resumeSubscription(pending, order("Processing"), NOW, deps)).toEqual({ ok: false, error: NOT_EDITABLE });
+    expect(saved).toEqual({ subscriptions: [], orders: [], outbox: [] });
+  });
+
   it("makes no order when the profile is missing", () => {
     const { deps, saved } = harness();
     const none = { ...deps, profiles: { save: () => undefined, find: () => undefined } };

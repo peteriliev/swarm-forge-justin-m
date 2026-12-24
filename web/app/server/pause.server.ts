@@ -3,7 +3,7 @@ import { STATUS_PAUSED } from "../domain/market";
 import { PAUSE_BUTTON, PAUSE_WARNING, PAUSED_SENTENCE, DASHBOARD_LINK } from "../copy";
 import type { PausedView, PauseView } from "../view-models";
 import { requireActive } from "./active.server";
-import { pauseDeps } from "./composition.server";
+import { deliveryDeps } from "./composition.server";
 import { redirectSeeOther } from "./http.server";
 import { requireSubscriber } from "./subscriber.server";
 
@@ -19,7 +19,7 @@ export function pausePage(request: Request): PauseView {
 /** Pauses the subscription and goes to the confirmation. */
 export function savePause(request: Request): Response {
   const { shop, subscription, open } = requireActive(request);
-  const result = pauseSubscription(subscription, open, pauseDeps(shop));
+  const result = pauseSubscription(subscription, open, deliveryDeps(shop));
   if (!result.ok) {
     return redirectSeeOther(DASHBOARD_PATH);
   }
@@ -38,7 +38,7 @@ export function pausedPage(request: Request): PausedView {
 /** Resumes the subscription and returns to the dashboard. */
 export function saveResume(request: Request): Response {
   const { shop, subscription, open } = requireSubscriber(request);
-  resumeSubscription(subscription, open, shop.clock.now(), pauseDeps(shop));
+  resumeSubscription(subscription, open, shop.clock.now(), deliveryDeps(shop));
   return redirectSeeOther(DASHBOARD_PATH);
 }
 

@@ -1,6 +1,6 @@
 import { Link, useLoaderData } from "react-router";
-import { CHANGE_LINK, DETAILS_LINK, EDIT_LINK, RESUME_BUTTON, RESCHEDULE_LINK } from "../copy";
-import { FieldError } from "../ui/forms";
+import { CHANGE_LINK, DETAILS_LINK, EDIT_LINK, REACTIVATE_LINK, RESUME_BUTTON, RESCHEDULE_LINK } from "../copy";
+import { FieldError, OptionalLink } from "../ui/forms";
 import { dashboardPage } from "../server/read.server";
 import { Following, OrderLines, PriceBreakdown } from "../ui/summary";
 import type { DashboardView, EmptyDashboardView, FilledDashboardView, IdleDashboardView } from "../view-models";
@@ -69,6 +69,7 @@ function IdleDashboard({ page }: { page: IdleDashboardView }) {
       <p>{page.status}</p>
       <Link to={page.detailsHref}>{DETAILS_LINK}</Link>
       <ResumeForm href={page.resumeHref} />
+      <OptionalLink href={page.reactivateHref} label={REACTIVATE_LINK} />
       <p>{page.frequencyLabel}</p>
       <p>{page.message}</p>
     </main>
@@ -84,11 +85,4 @@ function ResumeForm({ href }: { href?: string }) {
       <button type="submit">{RESUME_BUTTON}</button>
     </form>
   );
-}
-
-function OptionalLink({ href, label }: { href?: string; label: string }) {
-  if (!href) {
-    return null;
-  }
-  return <Link to={href}>{label}</Link>;
 }

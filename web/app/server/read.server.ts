@@ -1,7 +1,7 @@
 import type { ConfirmationView, DashboardView, ObserveView } from "../view-models";
 import { londonCivilDate } from "../domain/civil-date";
 import { expiryWarning } from "../domain/payment";
-import { STATUS_PAUSED } from "../domain/market";
+import { STATUS_INACTIVE, STATUS_PAUSED } from "../domain/market";
 import type { Subscription } from "../domain/types";
 import { getShop, projectNow, type Shop } from "./composition.server";
 import { readCustomerId, redirectSeeOther, seamsClosed } from "./http.server";
@@ -9,12 +9,13 @@ import {
   presentConfirmation,
   presentDashboard,
   presentEmptyDashboard,
-  presentPausedIdle,
+  presentIdle,
   presentObserve,
 } from "./present.server";
 import { findDelivery, findSubscription, findSubscriptionById } from "./state.server";
 
 const DASHBOARD_PATH = "/dashboard";
+const IDLE_STATUSES: readonly string[] = [STATUS_PAUSED, STATUS_INACTIVE];
 
 /** Shows the confirmed subscription. */
 export function confirmationPage(reference: string): ConfirmationView {
@@ -34,8 +35,8 @@ export function dashboardPage(request: Request): DashboardView {
   projectNow(shop);
   const subscription = findSubscription(shop.state, readCustomerId(request));
   const delivery = subscription ? findDelivery(shop.state, subscription.id) : undefined;
-  if (subscription?.status === STATUS_PAUSED && !delivery) {
-    return presentPausedIdle(subscription);
+  if (subscription && !delivery && IDLE_STATUSES.includes(subscription.status)) {
+    return presentIdle(subscription);
   }
   if (!subscription || !delivery) {
     return presentEmptyDashboard();

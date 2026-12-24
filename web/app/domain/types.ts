@@ -68,6 +68,7 @@ export type Subscription = {
   status: SubscriptionStatus;
   termsVersion: string;
   marketingOptIn: boolean;
+  cancelPending?: boolean;
   standardOrder: StandardOrder;
 };
 
@@ -93,7 +94,7 @@ export type DeliveryOrder = {
   phone: string;
   billingAddress: Address;
   token: PaymentToken;
-  reason?: "skip" | "pause";
+  reason?: "skip" | "pause" | "cancel";
   payment?: PaymentState;
   snapshot?: PriceSnapshot;
 };

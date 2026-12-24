@@ -24,6 +24,7 @@ const testDir = defineBddConfig({
     "../features/cpd-13-change-address.feature",
     "../features/cpd-14-change-payment.feature",
     "../features/cpd-10-pause-resume.feature",
+    "../features/cpd-15-cancel.feature",
   ],
   steps: "tests/steps/**/*.ts",
 });

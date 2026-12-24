@@ -140,6 +140,20 @@ describe("apply a delivery event", () => {
     expect(run.saved.map((item) => item.status)).toEqual(["Delivered"]);
   });
 
+  it("makes the subscription Inactive and creates no next order when a cancellation is pending", () => {
+    const run = harness();
+    const pending = { ...subscription(), cancelPending: true };
+    expect(applyDeliveryEvent("delivered", order("Dispatched", "Paid"), pending, run.deps)).toBe(true);
+    expect(run.saved.map((item) => item.status)).toEqual(["Delivered"]);
+    expect(run.subscriptions).toEqual([{ ...subscription(), status: "Inactive", cancelPending: false }]);
+  });
+
+  it("leaves the subscription alone when no cancellation is pending", () => {
+    const run = harness();
+    applyDeliveryEvent("delivered", order("Dispatched", "Paid"), subscription(), run.deps);
+    expect(run.subscriptions).toEqual([]);
+  });
+
   it("refuses to deliver when the customer has no profile", () => {
     const run = harness(listPrice, false);
     expect(applyDeliveryEvent("delivered", order("Dispatched", "Paid"), subscription(), run.deps)).toBe(false);
@@ -151,6 +165,7 @@ function harness(price: (sku: string) => UnitPrice = listPrice, hasProfile = tru
   const saved: DeliveryOrder[] = [];
   const events: string[] = [];
   const outbox: string[] = [];
+  const subscriptions: Subscription[] = [];
   const deps: DeliveryDeps = {
     catalogue: { price },
     profiles: { save: () => undefined, find: () => (hasProfile ? profile() : undefined) },
@@ -158,8 +173,9 @@ function harness(price: (sku: string) => UnitPrice = listPrice, hasProfile = tru
     outbox: { append: (name) => outbox.push(name), names: () => outbox },
     events: { enqueue: (name) => events.push(name), pending: () => events },
     ids: { nextSubscription: () => "SUB-00000002", nextDelivery: () => "ORD-00000002" },
+    subscriptions: { save: (item) => subscriptions.push(item), list: () => [] },
   };
-  return { deps, saved, events, outbox };
+  return { deps, saved, events, outbox, subscriptions };
 }
 
 function profile(): CustomerProfile {

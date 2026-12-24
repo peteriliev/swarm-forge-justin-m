@@ -143,3 +143,8 @@ export const OBSERVE_OPEN_ORDER_BILLING = "Open order billing address";
 export const PAUSE_PATH = "/pause";
 export const CONFIRM_PAUSE_BUTTON = "Confirm pause";
 export const RESUME_BUTTON = "Resume subscription";
+
+export const CANCEL_PATH = "/cancel";
+export const CONFIRM_CANCEL_BUTTON = "Yes, please cancel";
+export const OBSERVE_CANCELLATION_PENDING = "Cancellation pending";
+export const OUTBOX_ENTRY_SEPARATOR = /[\s,]+/;

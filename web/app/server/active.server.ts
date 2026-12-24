@@ -1,6 +1,6 @@
 import { flavourBySku } from "../domain/flavours";
 import { standardQuantities } from "../domain/change-items";
-import { STATUS_ACTIVE } from "../domain/market";
+import { changeable } from "../domain/cancel";
 import { normalizeTypes, type Quantities } from "../domain/mix";
 import type { DeliveryOrder, Subscription } from "../domain/types";
 import { getShop, projectNow, type Shop } from "./composition.server";
@@ -22,7 +22,7 @@ export function requireActive(request: Request): ActiveCustomer {
   projectNow(shop);
   const customerId = readCustomerId(request);
   const subscription = findSubscription(shop.state, customerId);
-  if (!customerId || !subscription || subscription.status !== STATUS_ACTIVE) {
+  if (!customerId || !subscription || !changeable(subscription)) {
     throw redirectSeeOther(DASHBOARD_PATH);
   }
   return { shop, customerId, subscription, open: findDelivery(shop.state, subscription.id) };

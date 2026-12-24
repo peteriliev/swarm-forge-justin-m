@@ -10,10 +10,9 @@ import {
   STATUS_SCHEDULED,
 } from "./market";
 import { cutoffInstant, nextWindow } from "./offer";
-import type { SubscriptionStore } from "./ports";
 import type { DeliveryOrder, DeliveryWindow, Frequency, Subscription } from "./types";
 
-export type PauseDeps = DeliveryDeps & { subscriptions: SubscriptionStore };
+export type PauseDeps = DeliveryDeps;
 
 export type PauseResult = { ok: true } | { ok: false; error: string };
 
@@ -42,7 +41,7 @@ export function resumeSubscription(
   deps: PauseDeps,
 ): PauseResult {
   const profile = deps.profiles.find(subscription.customerId);
-  if (subscription.status !== STATUS_PAUSED || !profile) {
+  if (subscription.status !== STATUS_PAUSED || subscription.cancelPending || !profile) {
     return { ok: false, error: ERROR_NOT_EDITABLE };
   }
   if (!open) {

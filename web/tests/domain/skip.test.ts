@@ -157,6 +157,7 @@ function harness(hasProfile = true) {
     outbox: { append: (name) => outbox.push(name), names: () => outbox },
     events: { enqueue: (name) => events.push(name), pending: () => events },
     ids: { nextSubscription: () => "SUB-00000002", nextDelivery: () => "ORD-00000002" },
+    subscriptions: { save: () => undefined, list: () => [] },
   };
   return { deps, saved, events, outbox };
 }

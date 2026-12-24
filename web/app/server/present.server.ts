@@ -2,6 +2,8 @@ import {
   CARTONS_FIELD_SUFFIX,
   ADJUST_LABEL,
   PAUSED_IDLE_MESSAGE,
+  CANCELLED_MESSAGE,
+  CANCEL_PENDING_NOTICE,
   CARD_EXPIRY_WARNING,
   CHANGE_ORDER_LINK,
   CHANGED_DATES_SENTENCE,
@@ -50,6 +52,7 @@ import { rescheduleRange } from "../domain/reschedule";
 import type { ScheduleChanges } from "../domain/change-schedule";
 import type { SkipOptions } from "../domain/skip";
 import { standardQuantities } from "../domain/change-items";
+import { changeable } from "../domain/cancel";
 import { observeToken } from "../domain/payment";
 import { sameAddress, shipToSummary } from "../domain/address";
 import { followingWindow } from "../domain/offer";
@@ -63,8 +66,8 @@ import {
   MARKETING_NO,
   MARKETING_YES,
   METHOD_NONE,
-  STATUS_ACTIVE,
   STATUS_NONE,
+  STATUS_INACTIVE,
   STATUS_PAUSED,
   STATUS_DELIVERED,
   STATUS_DISPATCHED,
@@ -117,6 +120,7 @@ const OBSERVE_OPEN_METHOD = "Open order payment method";
 const OBSERVE_CAPTURED_METHOD = "Last captured payment method";
 const OBSERVE_PROFILE_BILLING = "Profile billing address";
 const OBSERVE_OPEN_BILLING = "Open order billing address";
+const OBSERVE_CANCEL_PENDING = "Cancellation pending";
 const OBSERVE_STATUS = "Status";
 const OBSERVE_TERMS = "Terms version";
 const OBSERVE_MARKETING = "Marketing opt-in";
@@ -131,6 +135,11 @@ const CHANGE_ITEMS_HREF = "/change/items";
 const LANDING_HREF = "/";
 const DETAILS_HREF = "/details";
 const RESUME_HREF = "/resume";
+const REACTIVATE_HREF = "/reactivate";
+const IDLE_MESSAGE: Partial<Record<string, string>> = {
+  Paused: PAUSED_IDLE_MESSAGE,
+  Inactive: CANCELLED_MESSAGE,
+};
 
 /** Formats the product type checkboxes. */
 export function presentTypes(selected: readonly string[]): TypeView {
@@ -256,17 +265,18 @@ export function presentEmptyDashboard(): DashboardView {
   };
 }
 
-/** Formats the dashboard of a Paused subscription that has no open order. */
-export function presentPausedIdle(subscription: Subscription): DashboardView {
+/** Formats the dashboard of a Paused or Inactive subscription that has no open order. */
+export function presentIdle(subscription: Subscription): DashboardView {
   return {
     empty: false,
     idle: true,
     heading: DASHBOARD_HEADING,
     status: subscription.status,
     frequencyLabel: CADENCE_COPY[subscription.standardOrder.frequency].label,
-    message: PAUSED_IDLE_MESSAGE,
+    message: IDLE_MESSAGE[subscription.status] ?? PAUSED_IDLE_MESSAGE,
     detailsHref: DETAILS_HREF,
-    resumeHref: RESUME_HREF,
+    resumeHref: valueWhen(subscription.status === STATUS_PAUSED, RESUME_HREF),
+    reactivateHref: valueWhen(subscription.status === STATUS_INACTIVE, REACTIVATE_HREF),
   };
 }
 
@@ -295,15 +305,15 @@ export function presentDashboard(
     windowLabel: formatWindow(delivery.window),
     cutoffLabel: formatCutoff(delivery.window.cutoff),
     rescheduleHref: valueWhen(delivery.status === STATUS_SCHEDULED, RESCHEDULE_HREF),
-    editHref: valueWhen(subscription.status === STATUS_ACTIVE, EDIT_HREF),
-    changeHref: valueWhen(subscription.status === STATUS_ACTIVE, CHANGE_HREF),
+    editHref: valueWhen(changeable(subscription), EDIT_HREF),
+    changeHref: valueWhen(changeable(subscription), CHANGE_HREF),
     detailsHref: DETAILS_HREF,
-    resumeHref: valueWhen(subscription.status === STATUS_PAUSED, RESUME_HREF),
+    resumeHref: valueWhen(resumable(subscription), RESUME_HREF),
     cardWarning: valueWhen(cardDue, CARD_EXPIRY_WARNING),
     orderStatusLabel: `${ORDER_STATUS_PREFIX}${delivery.status}`,
     paymentLines: paymentLines(delivery),
     showTotal: !delivery.snapshot || delivery.payment !== PAID,
-    notices: orderNotices(delivery),
+    notices: [...orderNotices(delivery), ...pendingNotice(subscription)],
     following: presentFollowing(delivery.standardWindow, delivery.frequency),
     lines: lineViews(priced(delivery).lines),
     prices: priceView(priced(delivery).estimate),
@@ -446,6 +456,17 @@ function paymentLines(delivery: DeliveryOrder): string[] {
   return [];
 }
 
+function resumable(subscription: Subscription): boolean {
+  return subscription.status === STATUS_PAUSED && !subscription.cancelPending;
+}
+
+function pendingNotice(subscription: Subscription): string[] {
+  if (subscription.cancelPending) {
+    return [CANCEL_PENDING_NOTICE];
+  }
+  return [];
+}
+
 function orderNotices(delivery: DeliveryOrder): string[] {
   if (delivery.status === STATUS_SCHEDULED) {
     return [`${EDIT_UNTIL_PREFIX}${formatCutoff(delivery.window.cutoff)}.`];
@@ -488,6 +509,7 @@ function orderRows(state: ShopState, subscription: Subscription | undefined): Ob
   const delivery = subscription ? findDelivery(state, subscription.id) : undefined;
   return [
     { label: OBSERVE_OPEN_ORDER, value: delivery?.status ?? STATUS_NONE },
+    { label: OBSERVE_CANCEL_PENDING, value: String(subscription?.cancelPending === true) },
     ...historyRows(state, subscription),
     { label: OBSERVE_STANDARD_START, value: standardStart(subscription) },
     ...standardRows(subscription),

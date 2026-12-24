@@ -4,6 +4,7 @@ import {
   EVENT_DISPATCHED_MESSAGE,
   STATUS_DELIVERED,
   STATUS_DISPATCHED,
+  STATUS_INACTIVE,
   STATUS_PAUSED,
   STATUS_PROCESSING,
   STATUS_SCHEDULED,
@@ -17,6 +18,7 @@ import type {
   IdSource,
   OutboxPort,
   ProfilePort,
+  SubscriptionStore,
 } from "./ports";
 import type { CustomerProfile, DeliveryOrder, DeliveryWindow, Subscription } from "./types";
 
@@ -29,6 +31,7 @@ export type DeliveryDeps = {
   outbox: OutboxPort;
   events: DeliveryEventsPort;
   ids: IdSource;
+  subscriptions: SubscriptionStore;
 };
 
 /** Reads a delivery event name, or undefined when it is not one. */
@@ -87,10 +90,23 @@ function applyDelivered(
     return false;
   }
   deps.deliveries.save(delivered);
+  afterDelivery(delivered, subscription, profile, deps);
+  return true;
+}
+
+function afterDelivery(
+  delivered: DeliveryOrder,
+  subscription: Subscription,
+  profile: CustomerProfile,
+  deps: DeliveryDeps,
+): void {
+  if (subscription.cancelPending) {
+    deps.subscriptions.save({ ...subscription, status: STATUS_INACTIVE, cancelPending: false });
+    return;
+  }
   if (subscription.status !== STATUS_PAUSED) {
     deps.deliveries.save(nextOrder(delivered, subscription, profile, deps));
   }
-  return true;
 }
 
 function nextOrder(

@@ -97,7 +97,8 @@ export type IdleDashboardView = {
   frequencyLabel: string;
   message: string;
   detailsHref: string;
-  resumeHref: string;
+  resumeHref?: string;
+  reactivateHref?: string;
 };
 
 export type FilledDashboardView = {
@@ -217,6 +218,7 @@ export type DetailsView = {
   paymentHref: string;
   billingHref: string;
   pauseHref?: string;
+  cancelHref?: string;
 };
 
 export type DetailsFormView = {
@@ -248,4 +250,20 @@ export type PausedView = {
   sentence: string;
   dashboardLabel: string;
   dashboardHref: string;
+};
+
+export type CancelView = {
+  question: string;
+  buttonLabel: string;
+  keepLabel: string;
+  keepHref: string;
+};
+
+export type CancelledView = {
+  sentence: string;
+  pendingNote?: string;
+  accountLabel: string;
+  accountHref: string;
+  reactivateLabel: string;
+  reactivateHref: string;
 };
