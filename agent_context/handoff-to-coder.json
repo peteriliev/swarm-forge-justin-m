@@ -1,11 +1,22 @@
 {
   "from": "e2e-interpreter",
   "to": "coder",
-  "id": "CPD-13",
+  "id": "CPD-14",
   "status": "pending",
-  "feature": "features/cpd-13-change-address.feature",
-  "summary": "Bindings re-checked against the amended feature (commit e31be6e). 97 pass, 6 fail, all because the observe ship-to rows still include the postcode: CPD-01 'observe page does not show ... postcode' (finds SW1A 1AA), and 5 CPD-13 scenarios (expected '1 Example Street, London' / '22 New Road, Leeds', received with the postcode appended).",
-  "what_changed": "No binding change was needed. The CPD-01 step is untouched (I reverted my temporary exemption). The cut-off scenario now follows 'Go to your dashboard' before delivery events, so 'I reload the dashboard' passes its URL check.",
-  "observe_contract": "Rows 'Profile ship-to' and 'Open order ship-to' are 'line1, city' only, plus line2 between them when non-empty, joined by ', ' (e.g. '1 Example Street, London'). No postcode, name, phone or card in /__test/observe. The postcode is checked on visible pages only.",
+  "feature": "features/cpd-14-change-payment.feature",
+  "summary": "Red confirmed: 103 CPD-01..13 pass, 18 CPD-14 scenarios fail for missing behavior (no payment/billing on /details, /details/payment and /details/billing give the generic error page, observe rows missing). No step is unbound. One CPD-09 scenario (bi-weekly 90 days) timed out once under load and passed alone in 3s: a flake, not a regression.",
+  "bindings": "web/tests/steps/payment-details.ts and payment-details.steps.ts (new), constants.ts; web/playwright.config.ts lists the CPD-14 feature. All new steps are generic Steps. Radios use role radio with exact name.",
+  "page_contract": [
+    "/details shows 'Payment method' and 'Billing address' with 'Visa ending 4242, expires 12/2028' (fixture), billing '1 Example Street', links exactly 'Change payment method' (to /details/payment) and 'Change billing address' (to /details/billing). Link 'Change' stays exact for the ship-to.",
+    "/details/payment: radios role radio exact names 'Card', 'PayPal', 'Direct Debit (Sofort)'; text fields 'Card number', 'Expiry month', 'Expiry year' (always rendered); buttons exactly 'Save payment method' and 'Remove payment method'. No text 'Promo code'. Page text includes 'Card', 'PayPal', 'Direct Debit (Sofort)'.",
+    "/details/billing: fields 'Address line 1', 'Address line 2 (optional)', 'City', 'Postcode', 'Country' (prefilled 'United Kingdom'); button exactly 'Save billing address'; no text 'Find address'.",
+    "Confirmation: 'You have successfully changed your payment details.' plus the stored method line ('Mastercard ending 4444, expires 12/2030', 'American Express ending 0005, expires 10/2030', 'PayPal', 'Direct Debit (Sofort)', or 'No payment method stored') and billing address with postcode (e.g. '22 Bill Street', 'LS1 4AP'). PayPal and Direct Debit pages never contain 'expires'. Link 'Go to your dashboard' (exact).",
+    "Errors exactly: 'Enter a card number we can store.', 'You need a payment method while your subscription is active.', 'Enter your postcode.', 'Enter the first line of your address.', 'We deliver to the United Kingdom only.'. Nothing saved, no payment_changed on error.",
+    "Remove allowed only when status is Inactive (set by the 'subscription status is' step); then the profile token is None.",
+    "Dashboard warning exactly 'Your payment card is due to expire soon. Please update your payment details.' for Active + card from the 30-day-before-month-end civil date (Europe/London), inclusive: card 01/2021 hidden at 2020-12-31T00:00Z, shown at 2021-01-01T00:00Z; card 12/2020 shown at the reset clock; clears with 12/2030; never for PayPal.",
+    "Scheduled open order takes the new token and billing; Processing keeps its copy; next order after delivery takes the new token; capture at 2020-12-25T00:01Z uses the token at lock time; capture count stays 0 on save.",
+    "No subscription: GET /details/payment redirects to the dashboard empty state 'You do not have a subscription yet.' with no 'Save payment method'."
+  ],
+  "observe_contract": "/__test/observe rows (dt/dd), never postcode, name, phone or card number: 'Profile payment method' and 'Open order payment method' ('<Brand> <last4>', 'PayPal', 'Direct Debit (Sofort)' or 'None', e.g. 'Visa 4242', 'Mastercard 4444', 'American Express 0005'); 'Last captured payment method' (same format for the token passed to the latest take, 'None' before any capture); 'Profile billing address' and 'Open order billing address' ('line1, city', e.g. '1 Example Street, London'). Outbox gains 'payment_changed' once per successful save or removal. The CPD-01 step 'observe page does not show ... postcode ... card number' must keep passing.",
   "rules": "Fix web/app only. Unit tests first, CC<=4, typecheck, lint, vitest green. Do not edit features or tests/steps. Do not commit."
 }

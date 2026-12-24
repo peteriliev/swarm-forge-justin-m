@@ -6,6 +6,7 @@ import {
   TAX_LABEL,
   TOTAL_LABEL,
 } from "../copy";
+import type { ReactNode } from "react";
 import { Link } from "react-router";
 import type { EditedView, FollowingView, LineView, PriceView, RescheduledView } from "../view-models";
 
@@ -98,6 +99,24 @@ export function EditedSummary({ page }: { page: EditedView }) {
       <OrderLines lines={page.lines} />
       <PriceBreakdown prices={page.prices} />
       <Link to={page.dashboardHref}>{page.dashboardLabel}</Link>
+    </main>
+  );
+}
+
+/** A confirmation page: optional heading, the sentence, the details, and the dashboard link. */
+export function Confirmed(props: {
+  heading?: string;
+  sentence: string;
+  dashboardHref: string;
+  dashboardLabel: string;
+  children: ReactNode;
+}) {
+  return (
+    <main>
+      {props.heading ? <h1>{props.heading}</h1> : null}
+      <p>{props.sentence}</p>
+      {props.children}
+      <Link to={props.dashboardHref}>{props.dashboardLabel}</Link>
     </main>
   );
 }

@@ -23,6 +23,8 @@ export default [
   route("edit/confirmation", "routes/edit-confirmation.tsx"),
   route("details", "routes/details.tsx"),
   route("details/change", "routes/details-change.tsx"),
+  route("details/payment", "routes/details-payment.tsx"),
+  route("details/billing", "routes/details-billing.tsx"),
   route("details/confirmation", "routes/details-confirmation.tsx"),
   route("skip/confirmation", "routes/skip-confirmation.tsx"),
   route("__test/reset", "routes/test-reset.tsx"),

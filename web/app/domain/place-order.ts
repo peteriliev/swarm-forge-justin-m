@@ -194,10 +194,5 @@ function copyAddress(address: Address): Address {
 }
 
 function copyToken(token: PaymentToken): PaymentToken {
-  return {
-    brand: token.brand,
-    last4: token.last4,
-    expiryMonth: token.expiryMonth,
-    expiryYear: token.expiryYear,
-  };
+  return { ...token };
 }

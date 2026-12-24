@@ -31,6 +31,22 @@ export function CheckField({ label, name, value }: { label: string; name: string
   );
 }
 
+/** A radio or checkbox followed by its label. */
+export function ChoiceField(props: {
+  id: string;
+  name: string;
+  type: "radio" | "checkbox";
+  checked: boolean;
+  label: string;
+}) {
+  return (
+    <p>
+      <input id={props.id} name={props.name} type={props.type} value={props.id} defaultChecked={props.checked} />
+      <label htmlFor={props.id}>{props.label}</label>
+    </p>
+  );
+}
+
 /** Shows a validation message, or nothing when there is none. */
 export function FieldError({ message }: { message?: string }) {
   if (!message) {

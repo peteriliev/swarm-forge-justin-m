@@ -1,6 +1,7 @@
 import {
   CARTONS_FIELD_SUFFIX,
   ADJUST_LABEL,
+  CARD_EXPIRY_WARNING,
   CHANGE_ORDER_LINK,
   CHANGED_DATES_SENTENCE,
   CHANGED_FREQUENCY_SENTENCE,
@@ -48,6 +49,7 @@ import { rescheduleRange } from "../domain/reschedule";
 import type { ScheduleChanges } from "../domain/change-schedule";
 import type { SkipOptions } from "../domain/skip";
 import { standardQuantities } from "../domain/change-items";
+import { observeToken } from "../domain/payment";
 import { sameAddress, shipToSummary } from "../domain/address";
 import { followingWindow } from "../domain/offer";
 import { cartonsText, countText, mixEstimate, mixLines, PRODUCT_TYPES, type PriceLookup, totalCartons, type Quantities } from "../domain/mix";
@@ -59,6 +61,7 @@ import {
   FREQUENCY_MONTHLY,
   MARKETING_NO,
   MARKETING_YES,
+  METHOD_NONE,
   STATUS_ACTIVE,
   STATUS_NONE,
   STATUS_DELIVERED,
@@ -67,7 +70,7 @@ import {
   STICKS_SKU,
   TERMS_VERSION,
 } from "../domain/market";
-import type { CivilDate, DeliveryOrder, DeliveryWindow, Estimate, Frequency, OrderLine, PaymentToken, Subscription } from "../domain/types";
+import type { Address, CivilDate, DeliveryOrder, DeliveryWindow, Estimate, Frequency, OrderLine, CardToken, PaymentToken, Subscription } from "../domain/types";
 import type {
   ConfirmationView,
   DashboardView,
@@ -107,6 +110,11 @@ const OBSERVE_CAPTURE = "Capture calls";
 const OBSERVE_OUTBOX = "Outbox";
 const OBSERVE_PROFILE_SHIP_TO = "Profile ship-to";
 const OBSERVE_OPEN_SHIP_TO = "Open order ship-to";
+const OBSERVE_PROFILE_METHOD = "Profile payment method";
+const OBSERVE_OPEN_METHOD = "Open order payment method";
+const OBSERVE_CAPTURED_METHOD = "Last captured payment method";
+const OBSERVE_PROFILE_BILLING = "Profile billing address";
+const OBSERVE_OPEN_BILLING = "Open order billing address";
 const OBSERVE_STATUS = "Status";
 const OBSERVE_TERMS = "Terms version";
 const OBSERVE_MARKETING = "Marketing opt-in";
@@ -209,7 +217,7 @@ const CADENCE_COPY: Record<Frequency, { label: string; later: string }> = {
 
 type ReviewInput = {
   fullName: string;
-  token: PaymentToken;
+  token: CardToken;
   window: DeliveryWindow;
   lines: OrderLine[];
   estimate: Estimate;
@@ -256,7 +264,11 @@ export function presentBlockedConfigurator(): TypeView {
 }
 
 /** Formats the dashboard from the stored delivery copy. */
-export function presentDashboard(subscription: Subscription, delivery: DeliveryOrder): DashboardView {
+export function presentDashboard(
+  subscription: Subscription,
+  delivery: DeliveryOrder,
+  cardDue = false,
+): DashboardView {
   return {
     empty: false,
     heading: DASHBOARD_HEADING,
@@ -265,10 +277,11 @@ export function presentDashboard(subscription: Subscription, delivery: DeliveryO
     frequencyLabel: CADENCE_COPY[delivery.frequency].label,
     windowLabel: formatWindow(delivery.window),
     cutoffLabel: formatCutoff(delivery.window.cutoff),
-    rescheduleHref: hrefWhen(delivery.status === STATUS_SCHEDULED, RESCHEDULE_HREF),
-    editHref: hrefWhen(subscription.status === STATUS_ACTIVE, EDIT_HREF),
-    changeHref: hrefWhen(subscription.status === STATUS_ACTIVE, CHANGE_HREF),
+    rescheduleHref: valueWhen(delivery.status === STATUS_SCHEDULED, RESCHEDULE_HREF),
+    editHref: valueWhen(subscription.status === STATUS_ACTIVE, EDIT_HREF),
+    changeHref: valueWhen(subscription.status === STATUS_ACTIVE, CHANGE_HREF),
     detailsHref: DETAILS_HREF,
+    cardWarning: valueWhen(cardDue, CARD_EXPIRY_WARNING),
     orderStatusLabel: `${ORDER_STATUS_PREFIX}${delivery.status}`,
     paymentLines: paymentLines(delivery),
     showTotal: !delivery.snapshot || delivery.payment !== PAID,
@@ -336,9 +349,9 @@ export function presentEdited(subscription: Subscription, price: PriceLookup): E
   };
 }
 
-function hrefWhen(condition: boolean, href: string): string | undefined {
+function valueWhen(condition: boolean, value: string): string | undefined {
   if (condition) {
-    return href;
+    return value;
   }
   return undefined;
 }
@@ -461,6 +474,7 @@ function orderRows(state: ShopState, subscription: Subscription | undefined): Ob
     { label: OBSERVE_STANDARD_START, value: standardStart(subscription) },
     ...standardRows(subscription),
     ...shipToRows(state, subscription, delivery),
+    ...paymentRows(state, subscription, delivery),
     { label: OBSERVE_ADDRESS_COPIED, value: String(addressCopied(state, delivery)) },
   ];
 }
@@ -475,6 +489,36 @@ function shipToRows(
     { label: OBSERVE_PROFILE_SHIP_TO, value: profile ? shipToSummary(profile.shipTo) : "" },
     { label: OBSERVE_OPEN_SHIP_TO, value: delivery ? shipToSummary(delivery.shipTo) : "" },
   ];
+}
+
+function paymentRows(
+  state: ShopState,
+  subscription: Subscription | undefined,
+  delivery: DeliveryOrder | undefined,
+): ObserveRow[] {
+  const profile = subscription ? state.profiles.get(subscription.customerId) : undefined;
+  const captured = state.captureTokens[state.captureTokens.length - 1];
+  return [
+    { label: OBSERVE_PROFILE_METHOD, value: tokenText(profile?.token) },
+    { label: OBSERVE_OPEN_METHOD, value: tokenText(delivery?.token) },
+    { label: OBSERVE_CAPTURED_METHOD, value: tokenText(captured) },
+    { label: OBSERVE_PROFILE_BILLING, value: summaryText(profile?.billingAddress) },
+    { label: OBSERVE_OPEN_BILLING, value: summaryText(delivery?.billingAddress) },
+  ];
+}
+
+function tokenText(token: PaymentToken | undefined): string {
+  if (!token) {
+    return METHOD_NONE;
+  }
+  return observeToken(token);
+}
+
+function summaryText(address: Address | undefined): string {
+  if (!address) {
+    return "";
+  }
+  return shipToSummary(address);
 }
 
 function standardStart(subscription: Subscription | undefined): string {

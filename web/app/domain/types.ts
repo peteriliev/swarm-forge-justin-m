@@ -21,12 +21,18 @@ export type Address = {
 
 export type CardBrand = "Visa" | "Mastercard" | "American Express";
 
-export type PaymentToken = {
+export type CardToken = {
   brand: CardBrand;
   last4: string;
   expiryMonth: number;
   expiryYear: number;
 };
+
+export type OtherMethod = "PayPal" | "Direct Debit (Sofort)" | "None";
+
+export type OtherToken = { method: OtherMethod };
+
+export type PaymentToken = CardToken | OtherToken;
 
 export type UnitPrice = {
   rspPence: number;

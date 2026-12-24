@@ -1,6 +1,6 @@
-import { Link, useLoaderData } from "react-router";
+import { useLoaderData } from "react-router";
 import { confirmationPage } from "../server/read.server";
-import { PriceBreakdown } from "../ui/summary";
+import { Confirmed, PriceBreakdown } from "../ui/summary";
 import type { ConfirmationView } from "../view-models";
 
 export function loader({ params }: { params: { reference: string } }): ConfirmationView {
@@ -10,12 +10,14 @@ export function loader({ params }: { params: { reference: string } }): Confirmat
 export default function Confirmation() {
   const page = useLoaderData<ConfirmationView>();
   return (
-    <main>
-      <h1>{page.heading}</h1>
-      <p>{page.sentence}</p>
+    <Confirmed
+      heading={page.heading}
+      sentence={page.sentence}
+      dashboardHref={page.dashboardHref}
+      dashboardLabel={page.dashboardLabel}
+    >
       <p>{page.reference}</p>
       <PriceBreakdown prices={page.prices} />
-      <Link to={page.dashboardHref}>{page.dashboardLabel}</Link>
-    </main>
+    </Confirmed>
   );
 }

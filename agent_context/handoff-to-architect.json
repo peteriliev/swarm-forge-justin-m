@@ -1,0 +1,7 @@
+{
+  "from": "coder",
+  "to": "architect",
+  "id": "CPD-14",
+  "status": "ready",
+  "summary": "CPD-14 payment method and billing address implemented. Vitest 250, Playwright 121/121, typecheck and lint clean, dry 0, mutate --changed 0 (no new survivors). PaymentToken is now CardToken | OtherToken; tokeniseCard accepts 15-digit American Express. Not committed."
+}

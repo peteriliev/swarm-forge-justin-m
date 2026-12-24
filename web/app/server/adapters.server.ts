@@ -87,8 +87,9 @@ export function createCapture(state: ShopState): PaymentCapturePort {
     count() {
       return state.captureLog.length;
     },
-    take(orderId: string, amountPence: number, _token: PaymentToken) {
+    take(orderId: string, amountPence: number, token: PaymentToken) {
       state.captureLog.push(orderId);
+      state.captureTokens.push(token);
       if (state.captureMode === MODE_DECLINE) {
         return { approved: false };
       }

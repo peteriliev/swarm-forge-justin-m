@@ -1,7 +1,13 @@
 import { Link, useLoaderData } from "react-router";
-import { DETAILS_CHANGE_LINK } from "../copy";
+import {
+  BILLING_HEADING,
+  CHANGE_BILLING_LINK,
+  CHANGE_PAYMENT_LINK,
+  DETAILS_CHANGE_LINK,
+  PAYMENT_METHOD_HEADING,
+} from "../copy";
 import { detailsPage } from "../server/details.server";
-import { AddressBlock } from "../ui/address";
+import { TextLines } from "../ui/address";
 import type { DetailsView } from "../view-models";
 
 export function loader({ request }: { request: Request }): DetailsView {
@@ -12,8 +18,14 @@ export default function Details() {
   const page = useLoaderData<DetailsView>();
   return (
     <main>
-      <AddressBlock lines={[...page.addressLines, page.country]} phone={page.phone} />
+      <TextLines lines={[...page.addressLines, page.country, page.phone]} />
       <Link to={page.changeHref}>{DETAILS_CHANGE_LINK}</Link>
+      <h2>{PAYMENT_METHOD_HEADING}</h2>
+      <TextLines lines={[page.paymentLine]} />
+      <Link to={page.paymentHref}>{CHANGE_PAYMENT_LINK}</Link>
+      <h2>{BILLING_HEADING}</h2>
+      <TextLines lines={page.billingLines} />
+      <Link to={page.billingHref}>{CHANGE_BILLING_LINK}</Link>
     </main>
   );
 }

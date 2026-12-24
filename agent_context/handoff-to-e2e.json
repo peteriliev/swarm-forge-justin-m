@@ -2,13 +2,8 @@
   "from": "architect",
   "to": "e2e-interpreter",
   "status": "pending",
-  "id": "CPD-13",
-  "feature": "features/cpd-13-change-address.feature",
-  "summary": "CPD-13 feature amended after the Coder's two blockers. Re-check the bindings, confirm 103 scenarios, then hand back to the Coder.",
-  "changes": [
-    "Observe rows 'Profile ship-to' and 'Open order ship-to' now carry 'line1, city' only (no postcode). The CPD-01 step 'the observe page does not show the name, the phone, the postcode, or the card number' stays unchanged. Update the CPD-13 step bindings and constants accordingly. The postcode is checked on the visible pages ('I see \"LS1 4AP\"').",
-    "The after-cut-off scenario now does 'I follow \"Go to your dashboard\"' before the delivery events, so 'I reload the dashboard' keeps its URL assertion.",
-    "Fixture ship-to in comments and expectations: '1 Example Street, London'."
-  ],
-  "instructions": "Edit web/tests/steps only. Do not edit features or web/app. Run cd web && mise exec -- npm run test:e2e. Expected: only CPD-13 failures that come from the Coder's observe rows still containing the postcode (the Coder will fix web/app). Then rewrite agent_context/handoff-to-coder.json (status pending, id CPD-13, what changed) and run ./swarmforge notify 2."
+  "id": "CPD-14",
+  "feature": "features/cpd-14-change-payment.feature",
+  "summary": "CPD-14 replace the payment token and billing address. Bind the new steps and confirm the CPD-14 scenarios fail for missing behavior.",
+  "instructions": "Read agent_context/cpd-14-architecture.md and features/cpd-14-change-payment.feature. Add cpd-14 to web/playwright.config.ts and bind the new phrases in web/tests/steps only. Do not edit any feature file or web/app. CPD-01..13 (103 scenarios) must stay green. Run cd web && mise exec -- npm run test:e2e and confirm CPD-14 scenarios fail because behavior is missing, not because a step is unbound. Radios are found by role radio with exact name. The step 'the observe page does not show the name, the phone, the postcode, or the card number' must keep passing; observe rows never include a postcode or a card number. If a contradiction with the feature appears, report it to pane 0 instead of editing the feature. Then write agent_context/handoff-to-coder.json (status pending, id CPD-14, red summary, page_contract with exact labels, button names, error strings and observe rows) and run ./swarmforge notify 2."
 }

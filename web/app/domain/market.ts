@@ -44,6 +44,7 @@ export const EVENT_CONFIRMED = "subscription_confirmed";
 export const TERMS_VERSION = "cpd-gtc-2020-08";
 
 export const PAN_LENGTH = 16;
+export const AMEX_LENGTH = 15;
 export const LAST4_LENGTH = 4;
 export const MIN_MONTH = 1;
 export const MAX_MONTH = 12;
@@ -111,6 +112,15 @@ export const ERROR_UK_ONLY = "We deliver to the United Kingdom only.";
 export const ERROR_POSTCODE_MISS = "We could not find that postcode. Enter the address by hand.";
 export const EVENT_ADDRESS_CHANGED = "address_changed";
 export const COUNTRY_UK = "United Kingdom";
+
+export const ERROR_NEED_PAYMENT = "You need a payment method while your subscription is active.";
+export const EVENT_PAYMENT_CHANGED = "payment_changed";
+export const METHOD_CARD = "Card";
+export const METHOD_PAYPAL = "PayPal" as const;
+export const METHOD_DIRECT_DEBIT = "Direct Debit (Sofort)" as const;
+export const METHOD_NONE = "None" as const;
+export const WARNING_DAYS = 30;
+export const LAST_DAY_OFFSET = -1;
 
 export const MARKETING_YES = "yes";
 export const MARKETING_NO = "no";

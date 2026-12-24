@@ -1,7 +1,7 @@
 import { useActionData, useLoaderData } from "react-router";
 import { OUT_OF_STOCK_LABEL, UPDATE_ESTIMATE_LABEL } from "../copy";
 import type { FrequencyOption, ItemRow, ItemsView, TypeOption } from "../view-models";
-import { ContinueForm, FieldError } from "./forms";
+import { ChoiceField, ContinueForm, FieldError } from "./forms";
 import { OrderLines, PriceBreakdown } from "./summary";
 
 /** The items step: a field per flavour, count, estimate, and the update and submit buttons. */
@@ -91,12 +91,7 @@ export function TypeForm({ options, error }: { options: TypeOption[]; error?: st
 }
 
 function TypeBox({ option }: { option: TypeOption }) {
-  return (
-    <p>
-      <input id={option.label} name="type" type="checkbox" value={option.label} defaultChecked={option.checked} />
-      <label htmlFor={option.label}>{option.label}</label>
-    </p>
-  );
+  return <ChoiceField id={option.label} name="type" type="checkbox" checked={option.checked} label={option.label} />;
 }
 
 function ItemField({ row }: { row: ItemRow }) {

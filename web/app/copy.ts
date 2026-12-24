@@ -96,3 +96,13 @@ export const LABEL_COUNTRY = "Country";
 export const FIND_ADDRESS = "Find address";
 export const SAVE_DETAILS = "Save details";
 export const DETAILS_CHANGED_SENTENCE = "You have successfully changed your address or contact details.";
+export const PAYMENT_METHOD_HEADING = "Payment method";
+export const BILLING_HEADING = "Billing address";
+export const CHANGE_PAYMENT_LINK = "Change payment method";
+export const CHANGE_BILLING_LINK = "Change billing address";
+export const SAVE_PAYMENT = "Save payment method";
+export const REMOVE_PAYMENT = "Remove payment method";
+export const SAVE_BILLING = "Save billing address";
+export const PAYMENT_CHANGED_SENTENCE = "You have successfully changed your payment details.";
+export const CARD_EXPIRY_WARNING =
+  "Your payment card is due to expire soon. Please update your payment details.";

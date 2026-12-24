@@ -101,6 +101,7 @@ export type DashboardView =
       editHref?: string;
       changeHref?: string;
       detailsHref: string;
+      cardWarning?: string;
       orderStatusLabel: string;
       paymentLines: string[];
       showTotal: boolean;
@@ -196,16 +197,28 @@ export type DetailsView = {
   country: string;
   phone: string;
   changeHref: string;
+  paymentLine: string;
+  billingLines: string[];
+  paymentHref: string;
+  billingHref: string;
 };
 
 export type DetailsFormView = {
   values: DetailsValues;
 };
 
+export type MethodOption = {
+  label: string;
+  checked: boolean;
+};
+
+export type PaymentFormView = {
+  options: MethodOption[];
+};
+
 export type DetailsDoneView = {
   sentence: string;
-  addressLines: string[];
-  phone: string;
+  lines: string[];
   dashboardLabel: string;
   dashboardHref: string;
 };

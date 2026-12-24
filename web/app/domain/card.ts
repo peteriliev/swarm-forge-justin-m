@@ -1,5 +1,6 @@
 import { londonCivilDate } from "./civil-date";
 import {
+  AMEX_LENGTH,
   AMEX_PREFIXES,
   BRAND_AMEX,
   BRAND_MASTERCARD,
@@ -17,7 +18,7 @@ import {
   VISA_PREFIX,
   YEAR_LENGTH,
 } from "./market";
-import type { CardBrand, CivilDate, PaymentToken } from "./types";
+import type { CardBrand, CardToken, CivilDate } from "./types";
 
 export type CardInput = {
   pan: string;
@@ -25,7 +26,7 @@ export type CardInput = {
   expiryYear: string;
 };
 
-export type TokeniseResult = { ok: true; token: PaymentToken } | { ok: false };
+export type TokeniseResult = { ok: true; token: CardToken } | { ok: false };
 
 /** Turns a card number into a brand token, or refuses a number we cannot store. */
 export function tokeniseCard(input: CardInput, now: Date): TokeniseResult {
@@ -43,10 +44,14 @@ export function tokeniseCard(input: CardInput, now: Date): TokeniseResult {
 
 function panDigits(raw: string): string | undefined {
   const digits = raw.replaceAll(" ", "");
-  if (digits.length !== PAN_LENGTH || !isDigits(digits)) {
+  if (!isPanLength(digits.length) || !isDigits(digits)) {
     return undefined;
   }
   return digits;
+}
+
+function isPanLength(length: number): boolean {
+  return length === PAN_LENGTH || length === AMEX_LENGTH;
 }
 
 function isDigits(value: string): boolean {
@@ -83,10 +88,10 @@ function doubled(value: number): number {
 }
 
 function brandOf(digits: string): CardBrand | undefined {
-  if (digits.startsWith(VISA_PREFIX)) {
+  if (digits.startsWith(VISA_PREFIX) && digits.length === PAN_LENGTH) {
     return BRAND_VISA;
   }
-  if (isMastercard(digits)) {
+  if (isMastercard(digits) && digits.length === PAN_LENGTH) {
     return BRAND_MASTERCARD;
   }
   if (isAmex(digits)) {
@@ -101,7 +106,7 @@ function isMastercard(digits: string): boolean {
 }
 
 function isAmex(digits: string): boolean {
-  return AMEX_PREFIXES.some((prefix) => digits.startsWith(prefix));
+  return digits.length === AMEX_LENGTH && AMEX_PREFIXES.some((prefix) => digits.startsWith(prefix));
 }
 
 type Expiry = { month: number; year: number };
@@ -140,7 +145,7 @@ function isExpired(month: number, year: number, today: CivilDate): boolean {
   return year === today.year && month < today.month;
 }
 
-function toToken(brand: CardBrand, digits: string, expiry: Expiry): PaymentToken {
+function toToken(brand: CardBrand, digits: string, expiry: Expiry): CardToken {
   return {
     brand,
     last4: digits.slice(digits.length - LAST4_LENGTH),

@@ -1,6 +1,7 @@
-import { Link, useLoaderData } from "react-router";
+import { useLoaderData } from "react-router";
 import { detailsDonePage } from "../server/details.server";
-import { AddressBlock } from "../ui/address";
+import { TextLines } from "../ui/address";
+import { Confirmed } from "../ui/summary";
 import type { DetailsDoneView } from "../view-models";
 
 export function loader({ request }: { request: Request }): DetailsDoneView {
@@ -10,10 +11,8 @@ export function loader({ request }: { request: Request }): DetailsDoneView {
 export default function DetailsConfirmation() {
   const page = useLoaderData<DetailsDoneView>();
   return (
-    <main>
-      <p>{page.sentence}</p>
-      <AddressBlock lines={page.addressLines} phone={page.phone} />
-      <Link to={page.dashboardHref}>{page.dashboardLabel}</Link>
-    </main>
+    <Confirmed {...page}>
+      <TextLines lines={page.lines} />
+    </Confirmed>
   );
 }

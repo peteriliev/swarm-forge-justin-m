@@ -1,5 +1,8 @@
 import type { ConfirmationView, DashboardView, ObserveView } from "../view-models";
-import { getShop, projectNow } from "./composition.server";
+import { londonCivilDate } from "../domain/civil-date";
+import { expiryWarning } from "../domain/payment";
+import type { Subscription } from "../domain/types";
+import { getShop, projectNow, type Shop } from "./composition.server";
 import { readCustomerId, redirectSeeOther, seamsClosed } from "./http.server";
 import {
   presentConfirmation,
@@ -32,7 +35,15 @@ export function dashboardPage(request: Request): DashboardView {
   if (!subscription || !delivery) {
     return presentEmptyDashboard();
   }
-  return presentDashboard(subscription, delivery);
+  return presentDashboard(subscription, delivery, cardDue(shop, subscription));
+}
+
+function cardDue(shop: Shop, subscription: Subscription): boolean {
+  const token = shop.profiles.find(subscription.customerId)?.token;
+  if (!token) {
+    return false;
+  }
+  return expiryWarning(token, subscription.status, londonCivilDate(shop.clock.now()));
 }
 
 /** Renders the test observe page, or 404 when the seam is off. */

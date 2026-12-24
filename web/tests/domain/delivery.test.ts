@@ -128,7 +128,7 @@ describe("apply a delivery event", () => {
     expect(next?.shipTo.line1).toBe("2 Moved Road");
     expect(next?.billingAddress.city).toBe("Leeds");
     expect(next?.phone).toBe("07700900999");
-    expect(next?.token.last4).toBe("1111");
+    expect(next?.token).toEqual({ brand: "Visa", last4: "1111", expiryMonth: 11, expiryYear: 2030 });
     expect(next?.customerId).toBe("cust-amber");
     expect(next?.subscriptionId).toBe("SUB-00000001");
   });

@@ -97,7 +97,7 @@ describe("apply a skip", () => {
     const run = harness();
     applySkip(order("Scheduled", 1, 1), subscription("monthly"), [], "2 months", run.deps);
     expect(run.saved[1]?.shipTo.city).toBe("Leeds");
-    expect(run.saved[1]?.token.last4).toBe("1111");
+    expect(run.saved[1]?.token).toEqual({ brand: "Visa", last4: "1111", expiryMonth: 11, expiryYear: 2030 });
     expect(run.saved[1]?.estimate.totalPence).toBe(9_900);
     expect(run.saved[1]?.window.start.month).toBe(3);
   });

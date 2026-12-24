@@ -61,3 +61,34 @@ describe("card token", () => {
     expect(current.ok).toBe(true);
   });
 });
+
+describe("American Express length", () => {
+  const input = (pan: string) => ({ pan, expiryMonth: "12", expiryYear: "2028" });
+
+  it("accepts a 15-digit American Express number", () => {
+    const result = tokeniseCard(input("378282246310005"), RESET);
+    expect(result.ok && result.token.brand).toBe("American Express");
+    expect(result.ok && result.token.last4).toBe("0005");
+  });
+
+  it.each(["424242424242424", "555555555555558"])("rejects the 15-digit non-Amex number %s", (pan) => {
+    expect(tokeniseCard(input(pan), RESET).ok).toBe(false);
+  });
+
+  it("rejects a 16-digit number starting 37", () => {
+    expect(tokeniseCard(input("3782822463100052"), RESET).ok).toBe(false);
+  });
+});
+
+describe("Mastercard prefix range", () => {
+  const input = (pan: string) => ({ pan, expiryMonth: "12", expiryYear: "2028" });
+
+  it.each(["5100000000000008", "5500000000000004"])("accepts the edge prefix in %s", (pan) => {
+    const result = tokeniseCard(input(pan), RESET);
+    expect(result.ok && result.token.brand).toBe("Mastercard");
+  });
+
+  it.each(["5000000000000009", "5600000000000003"])("rejects the prefix just outside in %s", (pan) => {
+    expect(tokeniseCard(input(pan), RESET).ok).toBe(false);
+  });
+});

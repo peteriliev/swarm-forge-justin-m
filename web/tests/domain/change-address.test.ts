@@ -60,6 +60,11 @@ describe("changeAddress validation", () => {
     expect(result).toEqual({ ok: false, error: "Enter your postcode." });
   });
 
+  it("reports the phone before the country", () => {
+    const result = changeAddress(profile(), undefined, { ...INPUT, phone: "", country: "France" }, deps().ports);
+    expect(result).toEqual({ ok: false, error: "Enter your phone number." });
+  });
+
   it("accepts the country in any case with padding", () => {
     const result = changeAddress(profile(), undefined, { ...INPUT, country: " united kingdom " }, deps().ports);
     expect(result.ok).toBe(true);

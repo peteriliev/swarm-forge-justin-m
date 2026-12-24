@@ -1,5 +1,5 @@
 import { placeOrder } from "../domain/place-order";
-import type { Address, DeliveryWindow, Frequency, PaymentToken } from "../domain/types";
+import type { Address, DeliveryWindow, Frequency, CardToken } from "../domain/types";
 import { validateDetails } from "../domain/details";
 import { mixEstimate, mixLines, type Quantities } from "../domain/mix";
 import { tokeniseCard } from "../domain/card";
@@ -134,7 +134,7 @@ type CompleteDraft = {
   fullName: string;
   phone: string;
   address: Address;
-  token: PaymentToken;
+  token: CardToken;
   window: DeliveryWindow;
   quantities: Quantities;
   frequency: Frequency;

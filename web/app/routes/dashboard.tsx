@@ -1,5 +1,6 @@
 import { Link, useLoaderData } from "react-router";
 import { CHANGE_LINK, DETAILS_LINK, EDIT_LINK, RESCHEDULE_LINK } from "../copy";
+import { FieldError } from "../ui/forms";
 import { dashboardPage } from "../server/read.server";
 import { Following, OrderLines, PriceBreakdown } from "../ui/summary";
 import type { DashboardView } from "../view-models";
@@ -39,6 +40,7 @@ function FilledDashboard({ page }: { page: DashboardView & { empty: false } }) {
       <OptionalLink href={page.changeHref} label={CHANGE_LINK} />
       <OptionalLink href={page.detailsHref} label={DETAILS_LINK} />
       <p>{page.orderStatusLabel}</p>
+      <FieldError message={page.cardWarning} />
       {page.paymentLines.map((line) => (
         <p key={line}>{line}</p>
       ))}

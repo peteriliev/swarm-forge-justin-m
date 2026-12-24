@@ -128,3 +128,14 @@ export const FIND_ADDRESS_BUTTON = "Find address";
 export const SAVE_DETAILS_BUTTON = "Save details";
 export const OBSERVE_PROFILE_SHIP_TO = "Profile ship-to";
 export const OBSERVE_OPEN_ORDER_SHIP_TO = "Open order ship-to";
+
+export const PAYMENT_DETAILS_PATH = "/details/payment";
+export const BILLING_DETAILS_PATH = "/details/billing";
+export const SAVE_PAYMENT_BUTTON = "Save payment method";
+export const REMOVE_PAYMENT_BUTTON = "Remove payment method";
+export const SAVE_BILLING_BUTTON = "Save billing address";
+export const OBSERVE_PROFILE_PAYMENT = "Profile payment method";
+export const OBSERVE_OPEN_ORDER_PAYMENT = "Open order payment method";
+export const OBSERVE_LAST_CAPTURED_PAYMENT = "Last captured payment method";
+export const OBSERVE_PROFILE_BILLING = "Profile billing address";
+export const OBSERVE_OPEN_ORDER_BILLING = "Open order billing address";

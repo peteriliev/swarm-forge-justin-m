@@ -1,6 +1,8 @@
-import { validateDetails } from "./details";
 import {
   COUNTRY_UK,
+  ERROR_ADDRESS_LINE_1,
+  ERROR_CITY,
+  ERROR_PHONE,
   ERROR_POSTCODE,
   ERROR_POSTCODE_MISS,
   ERROR_UK_ONLY,
@@ -8,7 +10,7 @@ import {
   STATUS_SCHEDULED,
 } from "./market";
 import type { DeliveryStore, OutboxPort, PostcodeDirectory, ProfilePort } from "./ports";
-import type { Address, CustomerProfile, DeliveryOrder, DetailsErrors } from "./types";
+import type { Address, CustomerProfile, DeliveryOrder } from "./types";
 
 export type AddressInput = Address & { country: string; phone: string };
 
@@ -29,7 +31,7 @@ export function changeAddress(
   input: AddressInput,
   deps: AddressDeps,
 ): AddressResult {
-  const error = inputError(profile, input);
+  const error = inputError(input);
   if (error) {
     return { ok: false, error };
   }
@@ -55,28 +57,34 @@ export function lookupAddress(directory: PostcodeDirectory, postcode: string): L
   return { ok: true, address };
 }
 
-function inputError(profile: CustomerProfile, input: AddressInput): string | undefined {
-  const errors = validateDetails({
-    fullName: profile.fullName,
-    phone: input.phone,
-    addressLine1: input.line1,
-    addressLine2: input.line2,
-    city: input.city,
-    postcode: input.postcode,
-  });
-  const field = fieldError(errors);
-  if (field) {
-    return field;
-  }
-  return countryError(input.country);
+function inputError(input: AddressInput): string | undefined {
+  const candidates = [blankAddressError(input), blankError(input.phone, ERROR_PHONE), countryError(input.country)];
+  return candidates.find((message) => message !== undefined);
 }
 
-function fieldError(errors: DetailsErrors | undefined): string | undefined {
-  if (!errors) {
-    return undefined;
+/** The first problem with an address form: line 1, city, postcode, then the country. */
+export function addressError(address: Address, country: string): string | undefined {
+  const blank = blankAddressError(address);
+  if (blank) {
+    return blank;
   }
-  const ordered = [errors.addressLine1, errors.city, errors.postcode, errors.phone];
-  return ordered.find((message) => message !== "");
+  return countryError(country);
+}
+
+function blankAddressError(address: Address): string | undefined {
+  const candidates = [
+    blankError(address.line1, ERROR_ADDRESS_LINE_1),
+    blankError(address.city, ERROR_CITY),
+    blankError(address.postcode, ERROR_POSTCODE),
+  ];
+  return candidates.find((message) => message !== undefined);
+}
+
+function blankError(value: string, message: string): string | undefined {
+  if (value.trim() === "") {
+    return message;
+  }
+  return undefined;
 }
 
 function countryError(country: string): string | undefined {
