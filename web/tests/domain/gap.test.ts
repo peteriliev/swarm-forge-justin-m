@@ -58,6 +58,7 @@ function order(status: DeliveryOrder["status"], day: number): DeliveryOrder {
     estimate: { standardPence: 0, commitmentPence: 0, subtotalPence: 0, taxPence: 0, shippingPence: 0, totalPence: 0 },
     shipTo: address,
     phone: "07700900123",
+    frequency: "monthly",
     billingAddress: address,
     token: { brand: "Visa", last4: "4242", expiryMonth: 12, expiryYear: 2028 },
   };

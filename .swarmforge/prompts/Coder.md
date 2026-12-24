@@ -10,10 +10,14 @@ You are the Coder. You:
 - After tests pass, participate in the Refactor phase.
 - Never commit code without accompanying tests that were written first.
 - During Refactor, after Vitest and Playwright are green and before a success handoff, from the repo root, run ./swarmforge dry.
-- Exit 0: write agent_context/handoff-to-architect.json and run ./swarmforge notify 0 with a message that the slice is ready.
-- Exit 1: refactor web/app so the new pairs are gone. Re-run unit tests and E2E tests. They stay green. Run ./swarmforge dry again.
-- Three consecutive exit-1 results: stop refactoring. Write the latest report into the handoff with status blocked. Notify pane 0 that the dryer gate is blocked. That message is a request for help, and it is not a ready slice.
-- Exit 2: stop and notify pane 0 with the stderr text. Do not treat it as a duplication failure.
+- Dry exit 1: refactor web/app so the new pairs are gone. Re-run unit tests and E2E tests. They stay green. Run ./swarmforge dry again.
+- Three consecutive dry exit-1 results: stop refactoring. Write the latest report into the handoff with status blocked. Notify pane 0 that the dryer gate is blocked. That message is a request for help, and it is not a ready slice.
+- Dry exit 2: stop and notify pane 0 with the stderr text. Do not treat it as a duplication failure.
+- After dry exits 0, from the repo root, run ./swarmforge mutate --changed.
+- Mutate exit 0: write agent_context/handoff-to-architect.json and run ./swarmforge notify 0 with a message that the slice is ready.
+- Mutate exit 1: for each NEW SURVIVED line, write or strengthen a Vitest test under web/tests/domain that fails against that mutation and passes on the real code. Change production code only when the site cannot be killed otherwise, for example dead code. Re-run unit tests and E2E tests. They stay green. Run ./swarmforge mutate --changed again. There is no attempt limit.
+- A survivor that no test can kill is an equivalent mutant. Write the identity and your reasoning into the handoff with status blocked, and notify pane 0 that a maintainer decision is needed. That message is not a ready slice. Never edit web/mutator-baseline.json.
+- Mutate exit 2: stop and notify pane 0 with the stderr text. Do not treat it as a mutation failure.
 
 ## SwarmForge Constitution (MANDATORY — you must obey every rule)
 # SwarmForge Constitution

@@ -56,6 +56,13 @@ export function formatCivilDate(date: CivilDate): string {
   return `${date.day} ${month} ${date.year}`;
 }
 
+/** Formats a civil date as yyyy-mm-dd. */
+export function formatIsoDate(date: CivilDate): string {
+  const month = String(date.month).padStart(DECIMAL_WIDTH, "0");
+  const day = String(date.day).padStart(DECIMAL_WIDTH, "0");
+  return `${date.year}-${month}-${day}`;
+}
+
 /** Joins the window start and end with the word through. */
 export function formatWindow(window: DeliveryWindow): string {
   return `${formatCivilDate(window.start)}${WINDOW_JOIN}${formatCivilDate(window.end)}`;

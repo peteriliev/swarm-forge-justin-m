@@ -68,6 +68,7 @@ function order(
     },
     shipTo: { line1: "1 Example Street", line2: "", city: "London", postcode: "SW1A 1AA" },
     phone: "07700900123",
+    frequency: "monthly",
     billingAddress: { line1: "1 Example Street", line2: "", city: "London", postcode: "SW1A 1AA" },
     token: { brand: "Visa", last4: "4242", expiryMonth: 12, expiryYear: 2028 },
   };

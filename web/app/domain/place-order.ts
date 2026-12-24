@@ -152,6 +152,7 @@ function buildDelivery(
     lines: copyLines(subscription.standardOrder.lines),
     window: copyWindow(subscription.standardOrder.window),
     standardWindow: copyWindow(subscription.standardOrder.window),
+    frequency: subscription.standardOrder.frequency,
     estimate: { ...estimate },
     shipTo: copyAddress(command.address),
     phone: command.phone,

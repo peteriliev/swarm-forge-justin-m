@@ -1,6 +1,6 @@
 import { useActionData, useLoaderData } from "react-router";
 import { OUT_OF_STOCK_LABEL, UPDATE_ESTIMATE_LABEL } from "../copy";
-import type { ItemRow, ItemsView, TypeOption } from "../view-models";
+import type { FrequencyOption, ItemRow, ItemsView, TypeOption } from "../view-models";
 import { ContinueForm, FieldError } from "./forms";
 import { OrderLines, PriceBreakdown } from "./summary";
 
@@ -23,6 +23,7 @@ export function ItemsForm({
         <p>{page.countLabel}</p>
         <OrderLines lines={page.lines} />
         <PriceBreakdown prices={page.prices} />
+        <FieldError message={page.notice} />
         <FieldError message={error} />
         <button type="submit" name="intent" value="update">
           {UPDATE_ESTIMATE_LABEL}
@@ -32,6 +33,38 @@ export function ItemsForm({
         </button>
       </form>
     </main>
+  );
+}
+
+/** The frequency radios with a Continue button. */
+export function FrequencyForm({ options }: { options: FrequencyOption[] }) {
+  return (
+    <main>
+      <ContinueForm>
+        <FrequencyRadios options={options} />
+      </ContinueForm>
+    </main>
+  );
+}
+
+function FrequencyRadios({ options }: { options: FrequencyOption[] }) {
+  return (
+    <>
+      {options.map((option) => (
+        <FrequencyRadio key={option.value} option={option} />
+      ))}
+    </>
+  );
+}
+
+function FrequencyRadio({ option }: { option: FrequencyOption }) {
+  return (
+    <p>
+      <input id={option.value} name="frequency" type="radio" value={option.value} defaultChecked={option.checked} />
+      <label htmlFor={option.value}>
+        {option.label} <span>{option.hint}</span>
+      </label>
+    </p>
   );
 }
 

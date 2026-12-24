@@ -33,13 +33,14 @@ export function parseCivilDate(text: string): CivilDate | undefined {
     return undefined;
   }
   const date = { year: Number(match[1]), month: Number(match[2]), day: Number(match[3]) };
-  if (!isSameDay(date, addCalendarDays(date, 0))) {
+  if (!civilDateEquals(date, addCalendarDays(date, 0))) {
     return undefined;
   }
   return date;
 }
 
-function isSameDay(left: CivilDate, right: CivilDate): boolean {
+/** True when two civil dates are the same day. */
+export function civilDateEquals(left: CivilDate, right: CivilDate): boolean {
   return left.year === right.year && left.month === right.month && left.day === right.day;
 }
 

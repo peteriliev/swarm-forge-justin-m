@@ -31,7 +31,7 @@ export function nextWindow(window: DeliveryWindow, frequency: Frequency): Delive
   if (frequency === FREQUENCY_BIWEEKLY) {
     return followingWindow(window);
   }
-  return windowFromStart(firstOfNextMonth(window.start));
+  return windowFromStart(sameDayNextMonth(window.start));
 }
 
 /** Returns 00:00 Europe/London seven calendar days before the window start. */
@@ -60,4 +60,11 @@ function firstOfNextMonth(date: CivilDate): CivilDate {
     return { year: date.year + 1, month: JANUARY, day: FIRST_OF_MONTH };
   }
   return { year: date.year, month: date.month + 1, day: FIRST_OF_MONTH };
+}
+
+function sameDayNextMonth(date: CivilDate): CivilDate {
+  if (date.month === DECEMBER) {
+    return { year: date.year + 1, month: JANUARY, day: date.day };
+  }
+  return { year: date.year, month: date.month + 1, day: date.day };
 }

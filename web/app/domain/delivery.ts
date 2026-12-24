@@ -96,8 +96,14 @@ function nextOrder(
   profile: CustomerProfile,
   deps: DeliveryDeps,
 ): DeliveryOrder {
-  const window = nextWindow(delivered.standardWindow, subscription.standardOrder.frequency);
-  return buildScheduled(window, subscription, profile, deps);
+  return buildScheduled(followingOf(delivered, subscription), subscription, profile, deps);
+}
+
+function followingOf(delivered: DeliveryOrder, subscription: Subscription): DeliveryWindow {
+  if (delivered.nextWindow) {
+    return delivered.nextWindow;
+  }
+  return nextWindow(delivered.standardWindow, subscription.standardOrder.frequency);
 }
 
 /** Builds a Scheduled order for a window from the standard order, the profile and current prices. */
@@ -119,6 +125,7 @@ export function buildScheduled(
     lines: mixLines(quantities, price),
     window,
     standardWindow: window,
+    frequency: subscription.standardOrder.frequency,
     estimate: mixEstimate(quantities, price),
     shipTo: { ...profile.shipTo },
     phone: profile.phone,

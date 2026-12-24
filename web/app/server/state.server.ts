@@ -1,3 +1,4 @@
+import type { ScheduleChanges } from "../domain/change-schedule";
 import { FLAVOURS, flavourBySku, listPrice } from "../domain/flavours";
 import { FREQUENCY_MONTHLY, INITIAL_SEQUENCE, STATUS_CANCELLED, STATUS_DELIVERED, PRODUCT_HEETS, RESET_INSTANT } from "../domain/market";
 import { defaultQuantities, pruneQuantities, type Quantities } from "../domain/mix";
@@ -35,12 +36,21 @@ export type EditDraft = {
   quantities: Quantities;
 };
 
+export type ChangeDraft = {
+  frequency: Frequency;
+  types: string[];
+  quantities: Quantities;
+  start: string;
+};
+
 export type ShopState = {
   clock: Date;
   projectedAt: string;
   profiles: Map<string, CustomerProfile>;
   drafts: Map<string, Draft>;
   editDrafts: Map<string, EditDraft>;
+  changeDrafts: Map<string, ChangeDraft>;
+  changeResults: Map<string, ScheduleChanges>;
   subscriptions: Map<string, Subscription>;
   deliveries: Map<string, DeliveryOrder>;
   stock: Map<string, number>;
@@ -62,6 +72,8 @@ export function createState(): ShopState {
     profiles: new Map(),
     drafts: new Map(),
     editDrafts: new Map(),
+    changeDrafts: new Map(),
+    changeResults: new Map(),
     subscriptions: new Map(),
     deliveries: new Map(),
     stock: new Map(),
@@ -84,6 +96,8 @@ export function resetState(state: ShopState): void {
   state.profiles = fresh.profiles;
   state.drafts = fresh.drafts;
   state.editDrafts = fresh.editDrafts;
+  state.changeDrafts = fresh.changeDrafts;
+  state.changeResults = fresh.changeResults;
   state.subscriptions = fresh.subscriptions;
   state.deliveries = fresh.deliveries;
   state.stock = fresh.stock;

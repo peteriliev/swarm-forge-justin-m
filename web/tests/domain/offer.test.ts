@@ -76,3 +76,24 @@ describe("next window", () => {
     expect(nextWindow(first, "biweekly")).toEqual(followingWindow(first));
   });
 });
+
+describe("next window keeps the day of the month", () => {
+  const tenth = {
+    start: { year: 2021, month: 1, day: 10 },
+    end: { year: 2021, month: 1, day: 13 },
+    cutoff: { year: 2021, month: 1, day: 3 },
+  };
+
+  it("repeats the same day next month", () => {
+    expect(nextWindow(tenth, "monthly")).toEqual({
+      start: { year: 2021, month: 2, day: 10 },
+      end: { year: 2021, month: 2, day: 13 },
+      cutoff: { year: 2021, month: 2, day: 3 },
+    });
+  });
+
+  it("rolls over the year on the same day", () => {
+    const december = { ...tenth, start: { year: 2021, month: 12, day: 28 } };
+    expect(nextWindow(december, "monthly").start).toEqual({ year: 2022, month: 1, day: 28 });
+  });
+});

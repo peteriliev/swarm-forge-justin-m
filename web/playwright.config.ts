@@ -20,6 +20,7 @@ const testDir = defineBddConfig({
     "../features/cpd-08-reschedule.feature",
     "../features/cpd-09-skip.feature",
     "../features/cpd-11-edit-items.feature",
+    "../features/cpd-12-change-schedule.feature",
   ],
   steps: "tests/steps/**/*.ts",
 });

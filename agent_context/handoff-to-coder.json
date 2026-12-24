@@ -1,21 +1,21 @@
 {
   "from": "e2e-interpreter",
   "to": "coder",
-  "id": "CPD-05",
+  "id": "CPD-12",
   "status": "pending",
-  "feature": "features/cpd-05-cutoff-locks.feature",
-  "summary": "Red confirmed: 32 pass (CPD-01..04), 7 CPD-05 fail for missing behavior: dashboard has no 'Order status: ...' text, and /__test/observe lacks the new labels. No step is unbound.",
-  "bindings": "web/tests/steps/lock.ts and lock.steps.ts (new), constants.ts, journey.ts (fillDelivery and fillCard now exported), web/playwright.config.ts lists the CPD-05 feature.",
-  "observe_contract": [
-    "<dt>Open order status</dt><dd>Scheduled|Processing</dd>",
-    "<dt>Standard order quantity <Flavour></dt><dd>N</dd> e.g. 'Standard order quantity Amber' -> '2' (0 when absent)",
-    "<dt>Locked order address copies delivery details</dt><dd>true</dd> (the string 'true' when the open order's stored address equals the entered delivery details; never print name, phone, postcode or card data)",
-    "The observe page reads must apply the lock from the injected clock (projectNow), same as dashboard reads. The existing 'Status' label stays the subscription status ('Active')."
-  ],
+  "feature": "features/cpd-12-change-schedule.feature",
+  "summary": "Red confirmed: 81 pass (CPD-01..11), 13 CPD-12 fail for missing behavior: no 'Edit frequency and dates' dashboard link, /change/* routes missing (no Continue button, no frequency radios; GET /change/frequency gives the generic error page). No step is unbound.",
+  "bindings": "web/tests/steps/change.ts and change.steps.ts (new), constants.ts, web/playwright.config.ts lists the CPD-12 feature. All new steps are generic Steps.",
   "page_contract": [
-    "Dashboard text 'Order status: Scheduled' or 'Order status: Processing' as one text node.",
-    "Scheduled: 'You can edit this order until 25 Dec 2020 at 00:00.' and nowhere the words 'will not change'.",
-    "Processing: 'This order is being processed and will not change.' and 'Changes you make now apply to your following delivery.', and never 'You can edit this order until'."
+    "Dashboard link named exactly 'Edit frequency and dates'. 'I open the change page' goes straight to GET /change/frequency.",
+    "/change/frequency: radios found by role radio with name containing 'Once a month' / 'Every 2 weeks' (hints allowed inside the label); button 'Continue'; current frequency checked. Page shows both labels, so 'I see Once a month' and 'I see Every 2 weeks' pass there.",
+    "/change/items: CPD-03 fields '<Flavour> cartons', counter, 'Update estimate', button 'Continue' (not 'Save changes'); blocked-frequency text 'To proceed with a delivery frequency of every two weeks, you must reduce your order to a total of two cartons.'; URL path must end /change/items.",
+    "/change/date: field labelled exactly 'Regular start date' filled as plain typed text (use type=text, not type=date: the step also enters 'next week' and expects 'Enter the date as yyyy-mm-dd.'); its value is the ISO standard start, e.g. '2021-01-01'. Link 'Adjust quantities'. Terms checkbox with the existing label 'I accept the terms cpd-gtc-2020-08' (exact). Button 'Save schedule'. Cadence sentence 'Later deliveries use the same dates.' (monthly). URL path must end /change/date, and errors re-render there.",
+    "Errors exactly: 'Accept the terms to save your changes.', 'Enter the date as yyyy-mm-dd.', 'Choose a start date at least 7 days from now.', 'Choose a day between 1 and 28 of the month.', 'Choose a date after your current delivery.'",
+    "/change/confirmation: 'You have successfully changed the dates of your regular delivery. Please see below for details.' and/or 'You have successfully changed the frequency of your regular delivery.'; when only dates changed, the page must not contain 'changed the frequency'. Window and cut-off text, link 'Go to your dashboard'.",
+    "No subscription: GET /change/frequency redirects to the dashboard empty state ('You do not have a subscription yet.') with no text 'Save schedule'.",
+    "A blocked frequency change (5 cartons to every 2 weeks) must leave the stored standard order, its frequency and the dashboard text 'Once a month' unchanged; dashboard must not contain 'Every 2 weeks'."
   ],
+  "observe_contract": "No new labels. Existing 'Standard window start', 'Standard order quantity <Flavour>', 'Outbox', 'Capture calls' are used. Outbox: dates_changed / frequency_changed / order_changed each at most once and only when applicable.",
   "rules": "Unit tests first, CC<=4, typecheck, lint, vitest green. Do not edit features or tests/steps. Do not commit."
 }

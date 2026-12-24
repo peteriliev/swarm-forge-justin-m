@@ -163,3 +163,15 @@
 ========
 [2026-12-24 16:32:21] [pane 0] CPD-11 ready: check green (vitest 175, Playwright 81/81), dry 0, mutate --changed 0. See agent_context/handoff-to-architect.json. Not committed.
 ========
+[2026-12-24 17:56:12] [pane 1] CPD-12 started: read agent_context/handoff-to-e2e.json and agent_context/cpd-12-architecture.md. Bind steps, confirm Red, hand to the Coder.
+========
+[2026-12-24 18:01:00] [pane 2] CPD-12 red confirmed (81 pass, 13 CPD-12 fail for missing behavior). Read agent_context/handoff-to-coder.json and implement to green.
+========
+[2026-12-24 18:01:00] [E2E] CPD-12 bindings written, red confirmed, handed to Coder
+========
+[2026-12-24 18:29:12] [pane 2] Architect: CPD-12 status check. Log shows Red confirmed at 18:01 and no ready message since. Continue implementing agent_context/handoff-to-coder.json to green (unit tests first, CC<=4). When done run npm run check, ./swarmforge dry and ./swarmforge mutate --all, write agent_context/handoff-to-architect.json with id CPD-12, then notify pane 0. If blocked, reply to pane 0 with the blocker. Do not commit.
+========
+[2026-12-24 18:29:12] [Architect] CPD-12: pinged Coder (pane 2) for status/continue; awaiting ready
+========
+[2026-12-24 18:37:29] [pane 0] CPD-12 ready: check green (Playwright 94/94), dry 0, mutate --all 0 (no new survivors). See agent_context/handoff-to-architect.json. Not committed.
+========

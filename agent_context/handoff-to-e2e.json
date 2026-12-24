@@ -2,8 +2,8 @@
   "from": "architect",
   "to": "e2e-interpreter",
   "status": "pending",
-  "id": "CPD-05",
-  "feature": "features/cpd-05-cutoff-locks.feature",
-  "summary": "CPD-05 cut-off locks the open order. Bind the new steps and confirm the CPD-05 scenarios fail for missing behavior.",
-  "instructions": "Read agent_context/cpd-05-architecture.md and features/cpd-05-cutoff-locks.feature. Add cpd-05 to web/playwright.config.ts and bind the new phrases in web/tests/steps only. Do not edit any feature file or web/app. CPD-01..04 (32 scenarios) must stay green. Run cd web && mise exec -- npm run test:e2e and confirm CPD-05 scenarios fail because behavior is missing, not because a step is unbound. Assert exact text nodes where substrings could falsely pass. Then write agent_context/handoff-to-coder.json (status pending, id CPD-05, red summary) and run ./swarmforge notify 2. If an observe field the steps need cannot be added within the contract, run ./swarmforge notify 0."
+  "id": "CPD-12",
+  "feature": "features/cpd-12-change-schedule.feature",
+  "summary": "CPD-12 change frequency and regular dates. Bind the new steps and confirm the CPD-12 scenarios fail for missing behavior.",
+  "instructions": "Read agent_context/cpd-12-architecture.md and features/cpd-12-change-schedule.feature. Add cpd-12 to web/playwright.config.ts and bind the new phrases in web/tests/steps only. Do not edit any feature file or web/app. CPD-01..11 (81 scenarios) must stay green. Run cd web && mise exec -- npm run test:e2e and confirm CPD-12 scenarios fail because behavior is missing, not because a step is unbound. Assert exact text nodes where substrings could falsely pass (for example 'Once a month' vs 'Every 2 weeks'). Then write agent_context/handoff-to-coder.json (status pending, id CPD-12, red summary) and run ./swarmforge notify 2."
 }

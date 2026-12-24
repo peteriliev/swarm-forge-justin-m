@@ -1,0 +1,33 @@
+import { Link, useActionData, useLoaderData } from "react-router";
+import { SAVE_SCHEDULE, START_DATE_LABEL } from "../copy";
+import { changeDatePage, saveChangeDate } from "../server/change.server";
+import { CheckField, FieldError } from "../ui/forms";
+import type { ChangeDateView } from "../view-models";
+
+export function loader({ request }: { request: Request }): ChangeDateView {
+  return changeDatePage(request);
+}
+
+export function action({ request }: { request: Request }) {
+  return saveChangeDate(request);
+}
+
+export default function ChangeDate() {
+  const page = useLoaderData<ChangeDateView>();
+  const posted = useActionData() as { error?: string } | undefined;
+  return (
+    <main>
+      <form method="post">
+        <p>
+          <label htmlFor="regularStart">{START_DATE_LABEL}</label>
+          <input id="regularStart" name="regularStart" type="text" defaultValue={page.startValue} />
+        </p>
+        <p>{page.laterLabel}</p>
+        <CheckField label={page.termsLabel} name="terms" value={page.termsValue} />
+        <FieldError message={posted?.error} />
+        <button type="submit">{SAVE_SCHEDULE}</button>
+      </form>
+      <Link to={page.adjustHref}>{page.adjustLabel}</Link>
+    </main>
+  );
+}

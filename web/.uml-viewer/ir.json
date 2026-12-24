@@ -1,0 +1,7602 @@
+{
+  "version": 1,
+  "root": "/home/omarchy/Projects/swarm-forge/web",
+  "components": [
+    {
+      "id": "app",
+      "name": "app",
+      "parent": ""
+    },
+    {
+      "id": "app/domain",
+      "name": "domain",
+      "parent": "app"
+    },
+    {
+      "id": "app/routes",
+      "name": "routes",
+      "parent": "app"
+    },
+    {
+      "id": "app/server",
+      "name": "server",
+      "parent": "app"
+    },
+    {
+      "id": "app/ui",
+      "name": "ui",
+      "parent": "app"
+    }
+  ],
+  "files": [
+    {
+      "id": "app/copy.ts",
+      "name": "copy.ts",
+      "component": "app",
+      "symbols": [
+        {
+          "name": "PRODUCT_NAME",
+          "kind": "variable",
+          "line": 1
+        },
+        {
+          "name": "ADULT_NOTICE",
+          "kind": "variable",
+          "line": 2
+        },
+        {
+          "name": "PROMISE",
+          "kind": "variable",
+          "line": 4
+        },
+        {
+          "name": "SETUP_LINK",
+          "kind": "variable",
+          "line": 5
+        },
+        {
+          "name": "CONTINUE_LABEL",
+          "kind": "variable",
+          "line": 6
+        },
+        {
+          "name": "PLACE_ORDER_LABEL",
+          "kind": "variable",
+          "line": 7
+        },
+        {
+          "name": "HEETS_LABEL",
+          "kind": "variable",
+          "line": 8
+        },
+        {
+          "name": "MONTHLY_LABEL",
+          "kind": "variable",
+          "line": 9
+        },
+        {
+          "name": "MONTHLY_HINT",
+          "kind": "variable",
+          "line": 10
+        },
+        {
+          "name": "BIWEEKLY_LABEL",
+          "kind": "variable",
+          "line": 11
+        },
+        {
+          "name": "BIWEEKLY_HINT",
+          "kind": "variable",
+          "line": 12
+        },
+        {
+          "name": "BIWEEKLY_LATER",
+          "kind": "variable",
+          "line": 13
+        },
+        {
+          "name": "FOLLOWING_WINDOW",
+          "kind": "variable",
+          "line": 14
+        },
+        {
+          "name": "FOLLOWING_CUTOFF",
+          "kind": "variable",
+          "line": 15
+        },
+        {
+          "name": "CARTONS_FIELD_SUFFIX",
+          "kind": "variable",
+          "line": 16
+        },
+        {
+          "name": "OUT_OF_STOCK_LABEL",
+          "kind": "variable",
+          "line": 17
+        },
+        {
+          "name": "UPDATE_ESTIMATE_LABEL",
+          "kind": "variable",
+          "line": 18
+        },
+        {
+          "name": "STICKS_LABEL",
+          "kind": "variable",
+          "line": 19
+        },
+        {
+          "name": "LATER_DELIVERIES",
+          "kind": "variable",
+          "line": 20
+        },
+        {
+          "name": "ESTIMATE_HELPER",
+          "kind": "variable",
+          "line": 21
+        },
+        {
+          "name": "TERMS_CHECKBOX",
+          "kind": "variable",
+          "line": 23
+        },
+        {
+          "name": "MARKETING_CHECKBOX",
+          "kind": "variable",
+          "line": 24
+        },
+        {
+          "name": "ORDER_CONFIRMED",
+          "kind": "variable",
+          "line": 25
+        },
+        {
+          "name": "CONFIRMED_SENTENCE",
+          "kind": "variable",
+          "line": 26
+        },
+        {
+          "name": "DASHBOARD_LINK",
+          "kind": "variable",
+          "line": 27
+        },
+        {
+          "name": "DASHBOARD_HEADING",
+          "kind": "variable",
+          "line": 28
+        },
+        {
+          "name": "GENERIC_ERROR",
+          "kind": "variable",
+          "line": 29
+        },
+        {
+          "name": "FIXTURE_PROMPT",
+          "kind": "variable",
+          "line": 30
+        },
+        {
+          "name": "FIXTURE_LABEL",
+          "kind": "variable",
+          "line": 31
+        },
+        {
+          "name": "FIXTURE_BUTTON",
+          "kind": "variable",
+          "line": 32
+        },
+        {
+          "name": "DEFAULT_FIXTURE_CUSTOMER",
+          "kind": "variable",
+          "line": 33
+        },
+        {
+          "name": "NO_SUBSCRIPTION",
+          "kind": "variable",
+          "line": 34
+        },
+        {
+          "name": "PROMO_HEADING",
+          "kind": "variable",
+          "line": 35
+        },
+        {
+          "name": "PROMO_LINK",
+          "kind": "variable",
+          "line": 36
+        },
+        {
+          "name": "CHANGE_ORDER_LINK",
+          "kind": "variable",
+          "line": 37
+        },
+        {
+          "name": "ORDER_STATUS_PREFIX",
+          "kind": "variable",
+          "line": 38
+        },
+        {
+          "name": "EDIT_UNTIL_PREFIX",
+          "kind": "variable",
+          "line": 39
+        },
+        {
+          "name": "PROCESSING_NOTICE",
+          "kind": "variable",
+          "line": 40
+        },
+        {
+          "name": "FOLLOWING_DELIVERY_NOTICE",
+          "kind": "variable",
+          "line": 41
+        },
+        {
+          "name": "PAYMENT_PAID",
+          "kind": "variable",
+          "line": 42
+        },
+        {
+          "name": "PAYMENT_DECLINED",
+          "kind": "variable",
+          "line": 43
+        },
+        {
+          "name": "AMOUNT_CHARGED_PREFIX",
+          "kind": "variable",
+          "line": 44
+        },
+        {
+          "name": "PAYMENT_FAILED_NOTICE",
+          "kind": "variable",
+          "line": 45
+        },
+        {
+          "name": "DISPATCHED_NOTICE",
+          "kind": "variable",
+          "line": 47
+        },
+        {
+          "name": "RESCHEDULE_LINK",
+          "kind": "variable",
+          "line": 49
+        },
+        {
+          "name": "RESCHEDULE_RANGE_PREFIX",
+          "kind": "variable",
+          "line": 50
+        },
+        {
+          "name": "NEW_START_LABEL",
+          "kind": "variable",
+          "line": 51
+        },
+        {
+          "name": "SAVE_NEW_DATE",
+          "kind": "variable",
+          "line": 52
+        },
+        {
+          "name": "RESCHEDULED_SENTENCE",
+          "kind": "variable",
+          "line": 53
+        },
+        {
+          "name": "SKIP_LINK",
+          "kind": "variable",
+          "line": 55
+        },
+        {
+          "name": "SKIP_BUTTON",
+          "kind": "variable",
+          "line": 56
+        },
+        {
+          "name": "SKIPPED_SENTENCE",
+          "kind": "variable",
+          "line": 57
+        },
+        {
+          "name": "SKIP_WARNING",
+          "kind": "variable",
+          "line": 59
+        },
+        {
+          "name": "SKIP_LIMIT_NOTE",
+          "kind": "variable",
+          "line": 61
+        },
+        {
+          "name": "RESUME_WORD",
+          "kind": "variable",
+          "line": 63
+        },
+        {
+          "name": "EDIT_LINK",
+          "kind": "variable",
+          "line": 64
+        },
+        {
+          "name": "SAVE_CHANGES",
+          "kind": "variable",
+          "line": 65
+        },
+        {
+          "name": "EDITED_SENTENCE",
+          "kind": "variable",
+          "line": 66
+        },
+        {
+          "name": "CHANGE_LINK",
+          "kind": "variable",
+          "line": 68
+        },
+        {
+          "name": "START_DATE_LABEL",
+          "kind": "variable",
+          "line": 69
+        },
+        {
+          "name": "ADJUST_LABEL",
+          "kind": "variable",
+          "line": 70
+        },
+        {
+          "name": "SAVE_SCHEDULE",
+          "kind": "variable",
+          "line": 71
+        },
+        {
+          "name": "BIWEEKLY_BLOCKED",
+          "kind": "variable",
+          "line": 72
+        },
+        {
+          "name": "CHANGED_DATES_SENTENCE",
+          "kind": "variable",
+          "line": 74
+        },
+        {
+          "name": "CHANGED_FREQUENCY_SENTENCE",
+          "kind": "variable",
+          "line": 76
+        },
+        {
+          "name": "LABEL_FULL_NAME",
+          "kind": "variable",
+          "line": 78
+        },
+        {
+          "name": "LABEL_PHONE",
+          "kind": "variable",
+          "line": 79
+        },
+        {
+          "name": "LABEL_ADDRESS_LINE_1",
+          "kind": "variable",
+          "line": 80
+        },
+        {
+          "name": "LABEL_ADDRESS_LINE_2",
+          "kind": "variable",
+          "line": 81
+        },
+        {
+          "name": "LABEL_CITY",
+          "kind": "variable",
+          "line": 82
+        },
+        {
+          "name": "LABEL_POSTCODE",
+          "kind": "variable",
+          "line": 83
+        },
+        {
+          "name": "LABEL_CARD_NUMBER",
+          "kind": "variable",
+          "line": 84
+        },
+        {
+          "name": "LABEL_EXPIRY_MONTH",
+          "kind": "variable",
+          "line": 85
+        },
+        {
+          "name": "LABEL_EXPIRY_YEAR",
+          "kind": "variable",
+          "line": 86
+        },
+        {
+          "name": "STANDARD_PRICE",
+          "kind": "variable",
+          "line": 87
+        },
+        {
+          "name": "COMMITMENT_PRICE",
+          "kind": "variable",
+          "line": 88
+        },
+        {
+          "name": "SUBTOTAL_LABEL",
+          "kind": "variable",
+          "line": 89
+        },
+        {
+          "name": "TAX_LABEL",
+          "kind": "variable",
+          "line": 90
+        },
+        {
+          "name": "SHIPPING_LABEL",
+          "kind": "variable",
+          "line": 91
+        },
+        {
+          "name": "TOTAL_LABEL",
+          "kind": "variable",
+          "line": 92
+        }
+      ],
+      "functions": []
+    },
+    {
+      "id": "app/domain/address.ts",
+      "name": "address.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "sameAddress",
+          "kind": "function",
+          "line": 4,
+          "complexity": 4
+        }
+      ],
+      "functions": [
+        {
+          "name": "sameAddress",
+          "startLine": 4,
+          "endLine": 11,
+          "complexity": 4
+        }
+      ]
+    },
+    {
+      "id": "app/domain/card.ts",
+      "name": "card.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "CardInput",
+          "kind": "type",
+          "line": 22
+        },
+        {
+          "name": "TokeniseResult",
+          "kind": "type",
+          "line": 28
+        },
+        {
+          "name": "tokeniseCard",
+          "kind": "function",
+          "line": 31,
+          "complexity": 5
+        }
+      ],
+      "functions": [
+        {
+          "name": "tokeniseCard",
+          "startLine": 31,
+          "endLine": 42,
+          "complexity": 5
+        },
+        {
+          "name": "panDigits",
+          "startLine": 44,
+          "endLine": 50,
+          "complexity": 3
+        },
+        {
+          "name": "isDigits",
+          "startLine": 52,
+          "endLine": 54,
+          "complexity": 1
+        },
+        {
+          "name": "luhnValid",
+          "startLine": 56,
+          "endLine": 58,
+          "complexity": 1
+        },
+        {
+          "name": "luhnSum",
+          "startLine": 60,
+          "endLine": 66,
+          "complexity": 2
+        },
+        {
+          "name": "luhnDigit",
+          "startLine": 68,
+          "endLine": 75,
+          "complexity": 2
+        },
+        {
+          "name": "doubled",
+          "startLine": 77,
+          "endLine": 83,
+          "complexity": 2
+        },
+        {
+          "name": "brandOf",
+          "startLine": 85,
+          "endLine": 96,
+          "complexity": 4
+        },
+        {
+          "name": "isMastercard",
+          "startLine": 98,
+          "endLine": 101,
+          "complexity": 2
+        },
+        {
+          "name": "isAmex",
+          "startLine": 103,
+          "endLine": 105,
+          "complexity": 1
+        },
+        {
+          "name": "readExpiry",
+          "startLine": 109,
+          "endLine": 116,
+          "complexity": 4
+        },
+        {
+          "name": "monthNumber",
+          "startLine": 118,
+          "endLine": 127,
+          "complexity": 4
+        },
+        {
+          "name": "yearNumber",
+          "startLine": 129,
+          "endLine": 134,
+          "complexity": 3
+        },
+        {
+          "name": "isExpired",
+          "startLine": 136,
+          "endLine": 141,
+          "complexity": 3
+        },
+        {
+          "name": "toToken",
+          "startLine": 143,
+          "endLine": 150,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/domain/change-items.ts",
+      "name": "change-items.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "ChangeDeps",
+          "kind": "type",
+          "line": 12
+        },
+        {
+          "name": "ChangeResult",
+          "kind": "type",
+          "line": 19
+        },
+        {
+          "name": "standardQuantities",
+          "kind": "function",
+          "line": 22,
+          "complexity": 1
+        },
+        {
+          "name": "changeItems",
+          "kind": "function",
+          "line": 29,
+          "complexity": 4
+        }
+      ],
+      "functions": [
+        {
+          "name": "standardQuantities",
+          "startLine": 22,
+          "endLine": 26,
+          "complexity": 1
+        },
+        {
+          "name": "changeItems",
+          "startLine": 29,
+          "endLine": 54,
+          "complexity": 4
+        }
+      ]
+    },
+    {
+      "id": "app/domain/change-schedule.ts",
+      "name": "change-schedule.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "ScheduleDraft",
+          "kind": "type",
+          "line": 23
+        },
+        {
+          "name": "ScheduleChanges",
+          "kind": "type",
+          "line": 31
+        },
+        {
+          "name": "ScheduleResult",
+          "kind": "type",
+          "line": 32
+        },
+        {
+          "name": "changeSchedule",
+          "kind": "function",
+          "line": 39,
+          "complexity": 3
+        }
+      ],
+      "functions": [
+        {
+          "name": "changeSchedule",
+          "startLine": 39,
+          "endLine": 56,
+          "complexity": 3
+        },
+        {
+          "name": "check",
+          "startLine": 58,
+          "endLine": 79,
+          "complexity": 5
+        },
+        {
+          "name": "checkStart",
+          "startLine": 81,
+          "endLine": 97,
+          "complexity": 7
+        },
+        {
+          "name": "diff",
+          "startLine": 99,
+          "endLine": 106,
+          "complexity": 1
+        },
+        {
+          "name": "persist",
+          "startLine": 108,
+          "endLine": 135,
+          "complexity": 8
+        },
+        {
+          "name": "updatedOrder",
+          "startLine": 137,
+          "endLine": 156,
+          "complexity": 6
+        },
+        {
+          "name": "lockedUpdate",
+          "startLine": 158,
+          "endLine": 167,
+          "complexity": 2
+        },
+        {
+          "name": "announce",
+          "startLine": 169,
+          "endLine": 179,
+          "complexity": 4
+        },
+        {
+          "name": "isScheduled",
+          "startLine": 181,
+          "endLine": 183,
+          "complexity": 1
+        },
+        {
+          "name": "sameQuantities",
+          "startLine": 185,
+          "endLine": 187,
+          "complexity": 1
+        },
+        {
+          "name": "positive",
+          "startLine": 189,
+          "endLine": 193,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/domain/civil-date.ts",
+      "name": "civil-date.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "londonCivilDate",
+          "kind": "function",
+          "line": 9,
+          "complexity": 1
+        },
+        {
+          "name": "addCalendarDays",
+          "kind": "function",
+          "line": 15,
+          "complexity": 1
+        },
+        {
+          "name": "daysBetween",
+          "kind": "function",
+          "line": 25,
+          "complexity": 1
+        },
+        {
+          "name": "parseCivilDate",
+          "kind": "function",
+          "line": 30,
+          "complexity": 3
+        },
+        {
+          "name": "civilDateEquals",
+          "kind": "function",
+          "line": 43,
+          "complexity": 3
+        },
+        {
+          "name": "londonMidnight",
+          "kind": "function",
+          "line": 52,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "londonCivilDate",
+          "startLine": 9,
+          "endLine": 12,
+          "complexity": 1
+        },
+        {
+          "name": "addCalendarDays",
+          "startLine": 15,
+          "endLine": 22,
+          "complexity": 1
+        },
+        {
+          "name": "daysBetween",
+          "startLine": 25,
+          "endLine": 27,
+          "complexity": 1
+        },
+        {
+          "name": "parseCivilDate",
+          "startLine": 30,
+          "endLine": 40,
+          "complexity": 3
+        },
+        {
+          "name": "civilDateEquals",
+          "startLine": 43,
+          "endLine": 45,
+          "complexity": 3
+        },
+        {
+          "name": "utcDay",
+          "startLine": 47,
+          "endLine": 49,
+          "complexity": 1
+        },
+        {
+          "name": "londonMidnight",
+          "startLine": 52,
+          "endLine": 56,
+          "complexity": 1
+        },
+        {
+          "name": "londonParts",
+          "startLine": 66,
+          "endLine": 83,
+          "complexity": 1
+        },
+        {
+          "name": "londonOffsetMinutes",
+          "startLine": 85,
+          "endLine": 95,
+          "complexity": 1
+        },
+        {
+          "name": "partNumber",
+          "startLine": 97,
+          "endLine": 100,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "id": "app/domain/delivery.ts",
+      "name": "delivery.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "DeliveryEvent",
+          "kind": "type",
+          "line": 22
+        },
+        {
+          "name": "DeliveryDeps",
+          "kind": "type",
+          "line": 24
+        },
+        {
+          "name": "parseDeliveryEvent",
+          "kind": "function",
+          "line": 34,
+          "complexity": 1
+        },
+        {
+          "name": "dispatchOrder",
+          "kind": "function",
+          "line": 39,
+          "complexity": 3
+        },
+        {
+          "name": "confirmDelivery",
+          "kind": "function",
+          "line": 47,
+          "complexity": 2
+        },
+        {
+          "name": "applyDeliveryEvent",
+          "kind": "function",
+          "line": 55,
+          "complexity": 2
+        },
+        {
+          "name": "buildScheduled",
+          "kind": "function",
+          "line": 110,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "parseDeliveryEvent",
+          "startLine": 34,
+          "endLine": 36,
+          "complexity": 1
+        },
+        {
+          "name": "dispatchOrder",
+          "startLine": 39,
+          "endLine": 44,
+          "complexity": 3
+        },
+        {
+          "name": "confirmDelivery",
+          "startLine": 47,
+          "endLine": 52,
+          "complexity": 2
+        },
+        {
+          "name": "applyDeliveryEvent",
+          "startLine": 55,
+          "endLine": 65,
+          "complexity": 2
+        },
+        {
+          "name": "applyDispatch",
+          "startLine": 67,
+          "endLine": 76,
+          "complexity": 2
+        },
+        {
+          "name": "applyDelivered",
+          "startLine": 78,
+          "endLine": 91,
+          "complexity": 3
+        },
+        {
+          "name": "nextOrder",
+          "startLine": 93,
+          "endLine": 100,
+          "complexity": 1
+        },
+        {
+          "name": "followingOf",
+          "startLine": 102,
+          "endLine": 107,
+          "complexity": 2
+        },
+        {
+          "name": "buildScheduled",
+          "startLine": 110,
+          "endLine": 135,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/domain/details.ts",
+      "name": "details.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "validateDetails",
+          "kind": "function",
+          "line": 11,
+          "complexity": 2
+        },
+        {
+          "name": "firstDetailsError",
+          "kind": "function",
+          "line": 20,
+          "complexity": 6
+        }
+      ],
+      "functions": [
+        {
+          "name": "validateDetails",
+          "startLine": 11,
+          "endLine": 17,
+          "complexity": 2
+        },
+        {
+          "name": "firstDetailsError",
+          "startLine": 20,
+          "endLine": 26,
+          "complexity": 6
+        },
+        {
+          "name": "fieldErrors",
+          "startLine": 28,
+          "endLine": 36,
+          "complexity": 1
+        },
+        {
+          "name": "blankMessage",
+          "startLine": 38,
+          "endLine": 43,
+          "complexity": 2
+        },
+        {
+          "name": "hasError",
+          "startLine": 45,
+          "endLine": 47,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/domain/estimate.ts",
+      "name": "estimate.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "amberEstimate",
+          "kind": "function",
+          "line": 15,
+          "complexity": 1
+        },
+        {
+          "name": "estimateFromUnitPrices",
+          "kind": "function",
+          "line": 20,
+          "complexity": 1
+        },
+        {
+          "name": "linesFor",
+          "kind": "function",
+          "line": 34,
+          "complexity": 1
+        },
+        {
+          "name": "amberUnitPrice",
+          "kind": "function",
+          "line": 42,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "amberEstimate",
+          "startLine": 15,
+          "endLine": 17,
+          "complexity": 1
+        },
+        {
+          "name": "estimateFromUnitPrices",
+          "startLine": 20,
+          "endLine": 31,
+          "complexity": 1
+        },
+        {
+          "name": "linesFor",
+          "startLine": 34,
+          "endLine": 39,
+          "complexity": 1
+        },
+        {
+          "name": "amberUnitPrice",
+          "startLine": 42,
+          "endLine": 44,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/domain/flavours.ts",
+      "name": "flavours.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "Flavour",
+          "kind": "type",
+          "line": 4
+        },
+        {
+          "name": "FLAVOURS",
+          "kind": "variable",
+          "line": 26
+        },
+        {
+          "name": "listPrice",
+          "kind": "function",
+          "line": 40,
+          "complexity": 2
+        },
+        {
+          "name": "flavoursOfTypes",
+          "kind": "function",
+          "line": 49,
+          "complexity": 1
+        },
+        {
+          "name": "flavourBySku",
+          "kind": "function",
+          "line": 54,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "heets",
+          "startLine": 15,
+          "endLine": 23,
+          "complexity": 1
+        },
+        {
+          "name": "listPrice",
+          "startLine": 40,
+          "endLine": 46,
+          "complexity": 2
+        },
+        {
+          "name": "flavoursOfTypes",
+          "startLine": 49,
+          "endLine": 51,
+          "complexity": 1
+        },
+        {
+          "name": "flavourBySku",
+          "startLine": 54,
+          "endLine": 56,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/domain/frequency.ts",
+      "name": "frequency.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "parseFrequency",
+          "kind": "function",
+          "line": 7,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "parseFrequency",
+          "startLine": 7,
+          "endLine": 9,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/domain/gap.ts",
+      "name": "gap.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "gapBase",
+          "kind": "function",
+          "line": 6,
+          "complexity": 2
+        },
+        {
+          "name": "withinMaxGap",
+          "kind": "function",
+          "line": 15,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "gapBase",
+          "startLine": 6,
+          "endLine": 12,
+          "complexity": 2
+        },
+        {
+          "name": "withinMaxGap",
+          "startLine": 15,
+          "endLine": 17,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/domain/ids.ts",
+      "name": "ids.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "formatReference",
+          "kind": "function",
+          "line": 4,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "formatReference",
+          "startLine": 4,
+          "endLine": 6,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/domain/lock.ts",
+      "name": "lock.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "lockIfDue",
+          "kind": "function",
+          "line": 6,
+          "complexity": 3
+        },
+        {
+          "name": "lockedError",
+          "kind": "function",
+          "line": 17,
+          "complexity": 2
+        }
+      ],
+      "functions": [
+        {
+          "name": "lockIfDue",
+          "startLine": 6,
+          "endLine": 14,
+          "complexity": 3
+        },
+        {
+          "name": "lockedError",
+          "startLine": 17,
+          "endLine": 22,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "id": "app/domain/market.ts",
+      "name": "market.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "LONDON_ZONE",
+          "kind": "variable",
+          "line": 1
+        },
+        {
+          "name": "LEAD_DAYS",
+          "kind": "variable",
+          "line": 2
+        },
+        {
+          "name": "WINDOW_EXTRA_DAYS",
+          "kind": "variable",
+          "line": 3
+        },
+        {
+          "name": "FIRST_OF_MONTH",
+          "kind": "variable",
+          "line": 4
+        },
+        {
+          "name": "JANUARY",
+          "kind": "variable",
+          "line": 5
+        },
+        {
+          "name": "DECEMBER",
+          "kind": "variable",
+          "line": 6
+        },
+        {
+          "name": "MONTH_INDEX_OFFSET",
+          "kind": "variable",
+          "line": 7
+        },
+        {
+          "name": "AMBER_RSP_PENCE",
+          "kind": "variable",
+          "line": 9
+        },
+        {
+          "name": "AMBER_COMMITMENT_PENCE",
+          "kind": "variable",
+          "line": 10
+        },
+        {
+          "name": "AMBER_CARTONS",
+          "kind": "variable",
+          "line": 11
+        },
+        {
+          "name": "STICKS_QUANTITY",
+          "kind": "variable",
+          "line": 12
+        },
+        {
+          "name": "STICKS_PENCE",
+          "kind": "variable",
+          "line": 13
+        },
+        {
+          "name": "TAX_PENCE",
+          "kind": "variable",
+          "line": 14
+        },
+        {
+          "name": "SHIPPING_PENCE",
+          "kind": "variable",
+          "line": 15
+        },
+        {
+          "name": "AMBER_SKU",
+          "kind": "variable",
+          "line": 17
+        },
+        {
+          "name": "STICKS_SKU",
+          "kind": "variable",
+          "line": 18
+        },
+        {
+          "name": "DEFAULT_ON_HAND",
+          "kind": "variable",
+          "line": 19
+        },
+        {
+          "name": "OUT_OF_STOCK",
+          "kind": "variable",
+          "line": 20
+        },
+        {
+          "name": "PRODUCT_HEETS",
+          "kind": "variable",
+          "line": 22
+        },
+        {
+          "name": "PRODUCT_VEEV",
+          "kind": "variable",
+          "line": 23
+        },
+        {
+          "name": "MIN_CARTONS",
+          "kind": "variable",
+          "line": 24
+        },
+        {
+          "name": "MAX_CARTONS",
+          "kind": "variable",
+          "line": 25
+        },
+        {
+          "name": "FREQUENCY_MONTHLY",
+          "kind": "variable",
+          "line": 26
+        },
+        {
+          "name": "FREQUENCY_BIWEEKLY",
+          "kind": "variable",
+          "line": 27
+        },
+        {
+          "name": "BIWEEKLY_CARTONS",
+          "kind": "variable",
+          "line": 28
+        },
+        {
+          "name": "FOLLOWING_DAYS",
+          "kind": "variable",
+          "line": 29
+        },
+        {
+          "name": "STATUS_ACTIVE",
+          "kind": "variable",
+          "line": 30
+        },
+        {
+          "name": "STATUS_PAUSED",
+          "kind": "variable",
+          "line": 31
+        },
+        {
+          "name": "STATUS_ON_HOLD",
+          "kind": "variable",
+          "line": 32
+        },
+        {
+          "name": "STATUS_INACTIVE",
+          "kind": "variable",
+          "line": 33
+        },
+        {
+          "name": "STATUS_SCHEDULED",
+          "kind": "variable",
+          "line": 34
+        },
+        {
+          "name": "STATUS_PROCESSING",
+          "kind": "variable",
+          "line": 35
+        },
+        {
+          "name": "STATUS_DISPATCHED",
+          "kind": "variable",
+          "line": 36
+        },
+        {
+          "name": "STATUS_DELIVERED",
+          "kind": "variable",
+          "line": 37
+        },
+        {
+          "name": "EVENT_DISPATCH",
+          "kind": "variable",
+          "line": 38
+        },
+        {
+          "name": "EVENT_DELIVERED",
+          "kind": "variable",
+          "line": 39
+        },
+        {
+          "name": "EVENT_DISPATCHED_MESSAGE",
+          "kind": "variable",
+          "line": 40
+        },
+        {
+          "name": "STATUS_NONE",
+          "kind": "variable",
+          "line": 41
+        },
+        {
+          "name": "EVENT_PAYMENT_FAILED",
+          "kind": "variable",
+          "line": 42
+        },
+        {
+          "name": "EVENT_CONFIRMED",
+          "kind": "variable",
+          "line": 43
+        },
+        {
+          "name": "TERMS_VERSION",
+          "kind": "variable",
+          "line": 44
+        },
+        {
+          "name": "PAN_LENGTH",
+          "kind": "variable",
+          "line": 46
+        },
+        {
+          "name": "LAST4_LENGTH",
+          "kind": "variable",
+          "line": 47
+        },
+        {
+          "name": "MIN_MONTH",
+          "kind": "variable",
+          "line": 48
+        },
+        {
+          "name": "MAX_MONTH",
+          "kind": "variable",
+          "line": 49
+        },
+        {
+          "name": "YEAR_LENGTH",
+          "kind": "variable",
+          "line": 50
+        },
+        {
+          "name": "LUHN_MODULUS",
+          "kind": "variable",
+          "line": 51
+        },
+        {
+          "name": "DOUBLE_DIGIT",
+          "kind": "variable",
+          "line": 52
+        },
+        {
+          "name": "MAX_SINGLE_DIGIT",
+          "kind": "variable",
+          "line": 53
+        },
+        {
+          "name": "PREFIX_LENGTH",
+          "kind": "variable",
+          "line": 54
+        },
+        {
+          "name": "BRAND_VISA",
+          "kind": "variable",
+          "line": 56
+        },
+        {
+          "name": "BRAND_MASTERCARD",
+          "kind": "variable",
+          "line": 57
+        },
+        {
+          "name": "BRAND_AMEX",
+          "kind": "variable",
+          "line": 58
+        },
+        {
+          "name": "VISA_PREFIX",
+          "kind": "variable",
+          "line": 59
+        },
+        {
+          "name": "MASTERCARD_PREFIX_MIN",
+          "kind": "variable",
+          "line": 60
+        },
+        {
+          "name": "MASTERCARD_PREFIX_MAX",
+          "kind": "variable",
+          "line": 61
+        },
+        {
+          "name": "AMEX_PREFIXES",
+          "kind": "variable",
+          "line": 62
+        },
+        {
+          "name": "RESET_INSTANT",
+          "kind": "variable",
+          "line": 64
+        },
+        {
+          "name": "INITIAL_SEQUENCE",
+          "kind": "variable",
+          "line": 65
+        },
+        {
+          "name": "REFERENCE_WIDTH",
+          "kind": "variable",
+          "line": 66
+        },
+        {
+          "name": "SUBSCRIPTION_PREFIX",
+          "kind": "variable",
+          "line": 67
+        },
+        {
+          "name": "ORDER_PREFIX",
+          "kind": "variable",
+          "line": 68
+        },
+        {
+          "name": "ERROR_FULL_NAME",
+          "kind": "variable",
+          "line": 70
+        },
+        {
+          "name": "ERROR_PHONE",
+          "kind": "variable",
+          "line": 71
+        },
+        {
+          "name": "ERROR_ADDRESS_LINE_1",
+          "kind": "variable",
+          "line": 72
+        },
+        {
+          "name": "ERROR_CITY",
+          "kind": "variable",
+          "line": 73
+        },
+        {
+          "name": "ERROR_POSTCODE",
+          "kind": "variable",
+          "line": 74
+        },
+        {
+          "name": "ERROR_CARD",
+          "kind": "variable",
+          "line": 75
+        },
+        {
+          "name": "ERROR_TERMS",
+          "kind": "variable",
+          "line": 76
+        },
+        {
+          "name": "ERROR_NO_TYPE",
+          "kind": "variable",
+          "line": 77
+        },
+        {
+          "name": "ERROR_EMPTY_TYPE",
+          "kind": "variable",
+          "line": 78
+        },
+        {
+          "name": "ERROR_LIMITS",
+          "kind": "variable",
+          "line": 80
+        },
+        {
+          "name": "ERROR_BIWEEKLY",
+          "kind": "variable",
+          "line": 82
+        },
+        {
+          "name": "ERROR_LOCKED",
+          "kind": "variable",
+          "line": 83
+        },
+        {
+          "name": "ERROR_MAX_DELAY",
+          "kind": "variable",
+          "line": 84
+        },
+        {
+          "name": "ERROR_TOO_SOON",
+          "kind": "variable",
+          "line": 86
+        },
+        {
+          "name": "ERROR_DATE_FORMAT",
+          "kind": "variable",
+          "line": 87
+        },
+        {
+          "name": "EVENT_RESCHEDULED",
+          "kind": "variable",
+          "line": 88
+        },
+        {
+          "name": "MAX_RESCHEDULE_DAYS",
+          "kind": "variable",
+          "line": 89
+        },
+        {
+          "name": "MAX_GAP_DAYS",
+          "kind": "variable",
+          "line": 90
+        },
+        {
+          "name": "WEEK_DAYS",
+          "kind": "variable",
+          "line": 91
+        },
+        {
+          "name": "STATUS_CANCELLED",
+          "kind": "variable",
+          "line": 92
+        },
+        {
+          "name": "SKIP_REASON",
+          "kind": "variable",
+          "line": 93
+        },
+        {
+          "name": "EVENT_SKIPPED",
+          "kind": "variable",
+          "line": 94
+        },
+        {
+          "name": "MONTHLY_SKIP_LENGTHS",
+          "kind": "variable",
+          "line": 95
+        },
+        {
+          "name": "BIWEEKLY_SKIP_WEEKS",
+          "kind": "variable",
+          "line": 96
+        },
+        {
+          "name": "ERROR_MAX_SKIP",
+          "kind": "variable",
+          "line": 97
+        },
+        {
+          "name": "ERROR_NOT_EDITABLE",
+          "kind": "variable",
+          "line": 99
+        },
+        {
+          "name": "EVENT_ORDER_CHANGED",
+          "kind": "variable",
+          "line": 100
+        },
+        {
+          "name": "ERROR_TERMS_CHANGES",
+          "kind": "variable",
+          "line": 101
+        },
+        {
+          "name": "ERROR_DAY_RANGE",
+          "kind": "variable",
+          "line": 102
+        },
+        {
+          "name": "ERROR_AFTER_CURRENT",
+          "kind": "variable",
+          "line": 103
+        },
+        {
+          "name": "MAX_START_DAY",
+          "kind": "variable",
+          "line": 104
+        },
+        {
+          "name": "EVENT_FREQUENCY_CHANGED",
+          "kind": "variable",
+          "line": 105
+        },
+        {
+          "name": "EVENT_DATES_CHANGED",
+          "kind": "variable",
+          "line": 106
+        },
+        {
+          "name": "ERROR_ALREADY_SUBSCRIBED",
+          "kind": "variable",
+          "line": 107
+        },
+        {
+          "name": "MARKETING_YES",
+          "kind": "variable",
+          "line": 110
+        },
+        {
+          "name": "MARKETING_NO",
+          "kind": "variable",
+          "line": 111
+        }
+      ],
+      "functions": []
+    },
+    {
+      "id": "app/domain/mix.ts",
+      "name": "mix.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "Quantities",
+          "kind": "type",
+          "line": 22
+        },
+        {
+          "name": "PRODUCT_TYPES",
+          "kind": "variable",
+          "line": 25
+        },
+        {
+          "name": "defaultQuantities",
+          "kind": "function",
+          "line": 30,
+          "complexity": 1
+        },
+        {
+          "name": "totalCartons",
+          "kind": "function",
+          "line": 35,
+          "complexity": 1
+        },
+        {
+          "name": "normalizeTypes",
+          "kind": "function",
+          "line": 40,
+          "complexity": 1
+        },
+        {
+          "name": "validateTypes",
+          "kind": "function",
+          "line": 45,
+          "complexity": 2
+        },
+        {
+          "name": "validateMix",
+          "kind": "function",
+          "line": 53,
+          "complexity": 2
+        },
+        {
+          "name": "validateTotal",
+          "kind": "function",
+          "line": 65,
+          "complexity": 4
+        },
+        {
+          "name": "countText",
+          "kind": "function",
+          "line": 77,
+          "complexity": 2
+        },
+        {
+          "name": "pruneQuantities",
+          "kind": "function",
+          "line": 85,
+          "complexity": 1
+        },
+        {
+          "name": "parseQuantity",
+          "kind": "function",
+          "line": 91,
+          "complexity": 2
+        },
+        {
+          "name": "cartonsText",
+          "kind": "function",
+          "line": 99,
+          "complexity": 2
+        },
+        {
+          "name": "PriceLookup",
+          "kind": "type",
+          "line": 107
+        },
+        {
+          "name": "mixEstimate",
+          "kind": "function",
+          "line": 110,
+          "complexity": 3
+        },
+        {
+          "name": "mixLines",
+          "kind": "function",
+          "line": 119,
+          "complexity": 2
+        }
+      ],
+      "functions": [
+        {
+          "name": "defaultQuantities",
+          "startLine": 30,
+          "endLine": 32,
+          "complexity": 1
+        },
+        {
+          "name": "totalCartons",
+          "startLine": 35,
+          "endLine": 37,
+          "complexity": 1
+        },
+        {
+          "name": "normalizeTypes",
+          "startLine": 40,
+          "endLine": 42,
+          "complexity": 1
+        },
+        {
+          "name": "validateTypes",
+          "startLine": 45,
+          "endLine": 50,
+          "complexity": 2
+        },
+        {
+          "name": "validateMix",
+          "startLine": 53,
+          "endLine": 62,
+          "complexity": 2
+        },
+        {
+          "name": "validateTotal",
+          "startLine": 65,
+          "endLine": 74,
+          "complexity": 4
+        },
+        {
+          "name": "countText",
+          "startLine": 77,
+          "endLine": 82,
+          "complexity": 2
+        },
+        {
+          "name": "pruneQuantities",
+          "startLine": 85,
+          "endLine": 88,
+          "complexity": 1
+        },
+        {
+          "name": "parseQuantity",
+          "startLine": 91,
+          "endLine": 96,
+          "complexity": 2
+        },
+        {
+          "name": "cartonsText",
+          "startLine": 99,
+          "endLine": 104,
+          "complexity": 2
+        },
+        {
+          "name": "mixEstimate",
+          "startLine": 110,
+          "endLine": 116,
+          "complexity": 3
+        },
+        {
+          "name": "mixLines",
+          "startLine": 119,
+          "endLine": 126,
+          "complexity": 2
+        },
+        {
+          "name": "hasCartons",
+          "startLine": 128,
+          "endLine": 130,
+          "complexity": 1
+        },
+        {
+          "name": "addCartons",
+          "startLine": 132,
+          "endLine": 137,
+          "complexity": 2
+        },
+        {
+          "name": "pushLine",
+          "startLine": 139,
+          "endLine": 148,
+          "complexity": 2
+        },
+        {
+          "name": "biweeklyError",
+          "startLine": 150,
+          "endLine": 155,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "id": "app/domain/offer.ts",
+      "name": "offer.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "offeredStart",
+          "kind": "function",
+          "line": 14,
+          "complexity": 1
+        },
+        {
+          "name": "deliveryWindow",
+          "kind": "function",
+          "line": 20,
+          "complexity": 1
+        },
+        {
+          "name": "followingWindow",
+          "kind": "function",
+          "line": 25,
+          "complexity": 1
+        },
+        {
+          "name": "nextWindow",
+          "kind": "function",
+          "line": 30,
+          "complexity": 2
+        },
+        {
+          "name": "cutoffInstant",
+          "kind": "function",
+          "line": 38,
+          "complexity": 1
+        },
+        {
+          "name": "windowFromStart",
+          "kind": "function",
+          "line": 43,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "offeredStart",
+          "startLine": 14,
+          "endLine": 17,
+          "complexity": 1
+        },
+        {
+          "name": "deliveryWindow",
+          "startLine": 20,
+          "endLine": 22,
+          "complexity": 1
+        },
+        {
+          "name": "followingWindow",
+          "startLine": 25,
+          "endLine": 27,
+          "complexity": 1
+        },
+        {
+          "name": "nextWindow",
+          "startLine": 30,
+          "endLine": 35,
+          "complexity": 2
+        },
+        {
+          "name": "cutoffInstant",
+          "startLine": 38,
+          "endLine": 40,
+          "complexity": 1
+        },
+        {
+          "name": "windowFromStart",
+          "startLine": 43,
+          "endLine": 49,
+          "complexity": 1
+        },
+        {
+          "name": "firstOfMonthOnOrAfter",
+          "startLine": 51,
+          "endLine": 56,
+          "complexity": 2
+        },
+        {
+          "name": "firstOfNextMonth",
+          "startLine": 58,
+          "endLine": 63,
+          "complexity": 2
+        },
+        {
+          "name": "sameDayNextMonth",
+          "startLine": 65,
+          "endLine": 70,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "id": "app/domain/place-order.ts",
+      "name": "place-order.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "PlaceOrderCommand",
+          "kind": "type",
+          "line": 34
+        },
+        {
+          "name": "PlaceOrderDeps",
+          "kind": "type",
+          "line": 47
+        },
+        {
+          "name": "PlaceOrderResult",
+          "kind": "type",
+          "line": 59
+        },
+        {
+          "name": "placeOrder",
+          "kind": "function",
+          "line": 64,
+          "complexity": 3
+        }
+      ],
+      "functions": [
+        {
+          "name": "placeOrder",
+          "startLine": 64,
+          "endLine": 75,
+          "complexity": 3
+        },
+        {
+          "name": "alreadySubscribed",
+          "startLine": 77,
+          "endLine": 85,
+          "complexity": 2
+        },
+        {
+          "name": "rejectCommand",
+          "startLine": 87,
+          "endLine": 96,
+          "complexity": 3
+        },
+        {
+          "name": "toDetails",
+          "startLine": 98,
+          "endLine": 107,
+          "complexity": 1
+        },
+        {
+          "name": "commitOrder",
+          "startLine": 109,
+          "endLine": 120,
+          "complexity": 1
+        },
+        {
+          "name": "buildSubscription",
+          "startLine": 122,
+          "endLine": 139,
+          "complexity": 1
+        },
+        {
+          "name": "buildDelivery",
+          "startLine": 141,
+          "endLine": 162,
+          "complexity": 1
+        },
+        {
+          "name": "buildProfile",
+          "startLine": 164,
+          "endLine": 173,
+          "complexity": 1
+        },
+        {
+          "name": "copyLines",
+          "startLine": 175,
+          "endLine": 177,
+          "complexity": 1
+        },
+        {
+          "name": "copyWindow",
+          "startLine": 179,
+          "endLine": 185,
+          "complexity": 1
+        },
+        {
+          "name": "copyAddress",
+          "startLine": 187,
+          "endLine": 194,
+          "complexity": 1
+        },
+        {
+          "name": "copyToken",
+          "startLine": 196,
+          "endLine": 203,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/domain/ports.ts",
+      "name": "ports.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "ClockPort",
+          "kind": "type",
+          "line": 9
+        },
+        {
+          "name": "CataloguePort",
+          "kind": "type",
+          "line": 13
+        },
+        {
+          "name": "StockPort",
+          "kind": "type",
+          "line": 17
+        },
+        {
+          "name": "ProfilePort",
+          "kind": "type",
+          "line": 21
+        },
+        {
+          "name": "CaptureResult",
+          "kind": "type",
+          "line": 26
+        },
+        {
+          "name": "PaymentCapturePort",
+          "kind": "type",
+          "line": 30
+        },
+        {
+          "name": "DeliveryEventsPort",
+          "kind": "type",
+          "line": 35
+        },
+        {
+          "name": "OutboxPort",
+          "kind": "type",
+          "line": 40
+        },
+        {
+          "name": "SubscriptionStore",
+          "kind": "type",
+          "line": 45
+        },
+        {
+          "name": "DeliveryStore",
+          "kind": "type",
+          "line": 50
+        },
+        {
+          "name": "IdSource",
+          "kind": "type",
+          "line": 54
+        }
+      ],
+      "functions": []
+    },
+    {
+      "id": "app/domain/project.ts",
+      "name": "project.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "projectSubscription",
+          "kind": "function",
+          "line": 2,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "projectSubscription",
+          "startLine": 2,
+          "endLine": 7,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/domain/reschedule.ts",
+      "name": "reschedule.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "RescheduleResult",
+          "kind": "type",
+          "line": 14
+        },
+        {
+          "name": "rescheduleRange",
+          "kind": "function",
+          "line": 17,
+          "complexity": 1
+        },
+        {
+          "name": "rescheduleOrder",
+          "kind": "function",
+          "line": 30,
+          "complexity": 4
+        }
+      ],
+      "functions": [
+        {
+          "name": "rescheduleRange",
+          "startLine": 17,
+          "endLine": 27,
+          "complexity": 1
+        },
+        {
+          "name": "rescheduleOrder",
+          "startLine": 30,
+          "endLine": 49,
+          "complexity": 4
+        },
+        {
+          "name": "startError",
+          "startLine": 51,
+          "endLine": 65,
+          "complexity": 4
+        }
+      ]
+    },
+    {
+      "id": "app/domain/settle.ts",
+      "name": "settle.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "SettleDeps",
+          "kind": "type",
+          "line": 6
+        },
+        {
+          "name": "Settled",
+          "kind": "type",
+          "line": 12
+        },
+        {
+          "name": "settleOrder",
+          "kind": "function",
+          "line": 18,
+          "complexity": 4
+        }
+      ],
+      "functions": [
+        {
+          "name": "settleOrder",
+          "startLine": 18,
+          "endLine": 36,
+          "complexity": 4
+        },
+        {
+          "name": "snapshotOf",
+          "startLine": 38,
+          "endLine": 44,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/domain/skip.ts",
+      "name": "skip.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "SkipChoice",
+          "kind": "type",
+          "line": 18
+        },
+        {
+          "name": "SkipOptions",
+          "kind": "type",
+          "line": 19
+        },
+        {
+          "name": "SkipResult",
+          "kind": "type",
+          "line": 20
+        },
+        {
+          "name": "skipOptions",
+          "kind": "function",
+          "line": 23,
+          "complexity": 1
+        },
+        {
+          "name": "applySkip",
+          "kind": "function",
+          "line": 34,
+          "complexity": 4
+        }
+      ],
+      "functions": [
+        {
+          "name": "skipOptions",
+          "startLine": 23,
+          "endLine": 31,
+          "complexity": 1
+        },
+        {
+          "name": "applySkip",
+          "startLine": 34,
+          "endLine": 56,
+          "complexity": 4
+        },
+        {
+          "name": "candidates",
+          "startLine": 58,
+          "endLine": 71,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "id": "app/domain/subscription.ts",
+      "name": "subscription.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "hasSubscription",
+          "kind": "function",
+          "line": 17,
+          "complexity": 1
+        },
+        {
+          "name": "subscriptionStatus",
+          "kind": "function",
+          "line": 25,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "hasSubscription",
+          "startLine": 17,
+          "endLine": 22,
+          "complexity": 1
+        },
+        {
+          "name": "subscriptionStatus",
+          "startLine": 25,
+          "endLine": 27,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/domain/types.ts",
+      "name": "types.ts",
+      "component": "app/domain",
+      "symbols": [
+        {
+          "name": "Frequency",
+          "kind": "type",
+          "line": 1
+        },
+        {
+          "name": "CivilDate",
+          "kind": "type",
+          "line": 3
+        },
+        {
+          "name": "DeliveryWindow",
+          "kind": "type",
+          "line": 9
+        },
+        {
+          "name": "Address",
+          "kind": "type",
+          "line": 15
+        },
+        {
+          "name": "CardBrand",
+          "kind": "type",
+          "line": 22
+        },
+        {
+          "name": "PaymentToken",
+          "kind": "type",
+          "line": 24
+        },
+        {
+          "name": "UnitPrice",
+          "kind": "type",
+          "line": 31
+        },
+        {
+          "name": "Estimate",
+          "kind": "type",
+          "line": 36
+        },
+        {
+          "name": "OrderLine",
+          "kind": "type",
+          "line": 45
+        },
+        {
+          "name": "StandardOrder",
+          "kind": "type",
+          "line": 51
+        },
+        {
+          "name": "SubscriptionStatus",
+          "kind": "type",
+          "line": 57
+        },
+        {
+          "name": "Subscription",
+          "kind": "type",
+          "line": 59
+        },
+        {
+          "name": "PaymentState",
+          "kind": "type",
+          "line": 68
+        },
+        {
+          "name": "PriceSnapshot",
+          "kind": "type",
+          "line": 70
+        },
+        {
+          "name": "DeliveryOrder",
+          "kind": "type",
+          "line": 75
+        },
+        {
+          "name": "CustomerProfile",
+          "kind": "type",
+          "line": 95
+        },
+        {
+          "name": "DetailsInput",
+          "kind": "type",
+          "line": 104
+        },
+        {
+          "name": "DetailsErrors",
+          "kind": "type",
+          "line": 113
+        }
+      ],
+      "functions": []
+    },
+    {
+      "id": "app/entry.server.tsx",
+      "name": "entry.server.tsx",
+      "component": "app",
+      "symbols": [
+        {
+          "name": "streamTimeout",
+          "kind": "variable",
+          "line": 11
+        },
+        {
+          "name": "handleRequest",
+          "kind": "function",
+          "line": 19,
+          "complexity": 2
+        }
+      ],
+      "functions": [
+        {
+          "name": "handleRequest",
+          "startLine": 19,
+          "endLine": 29,
+          "complexity": 2
+        },
+        {
+          "name": "renderDocument",
+          "startLine": 31,
+          "endLine": 41,
+          "complexity": 1
+        },
+        {
+          "name": "beginPipeableRender",
+          "startLine": 43,
+          "endLine": 65,
+          "complexity": 1
+        },
+        {
+          "name": "beginPipeableRender.onAllReady",
+          "startLine": 55,
+          "endLine": 57,
+          "complexity": 1
+        },
+        {
+          "name": "beginPipeableRender.onError",
+          "startLine": 59,
+          "endLine": 61,
+          "complexity": 1
+        },
+        {
+          "name": "finishDocument",
+          "startLine": 67,
+          "endLine": 76,
+          "complexity": 1
+        },
+        {
+          "name": "pipedResponse",
+          "startLine": 78,
+          "endLine": 93,
+          "complexity": 1
+        },
+        {
+          "name": "pipedResponse.final",
+          "startLine": 85,
+          "endLine": 88,
+          "complexity": 1
+        },
+        {
+          "name": "noteRenderError",
+          "startLine": 95,
+          "endLine": 100,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "id": "app/root.tsx",
+      "name": "root.tsx",
+      "component": "app",
+      "symbols": [
+        {
+          "name": "Layout",
+          "kind": "component",
+          "line": 7,
+          "complexity": 1
+        },
+        {
+          "name": "App",
+          "kind": "component",
+          "line": 24,
+          "complexity": 1
+        },
+        {
+          "name": "ErrorBoundary",
+          "kind": "component",
+          "line": 29,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "Layout",
+          "startLine": 7,
+          "endLine": 22,
+          "complexity": 1
+        },
+        {
+          "name": "App",
+          "startLine": 24,
+          "endLine": 26,
+          "complexity": 1
+        },
+        {
+          "name": "ErrorBoundary",
+          "startLine": 29,
+          "endLine": 38,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes.ts",
+      "name": "routes.ts",
+      "component": "app",
+      "symbols": [
+        {
+          "name": "default",
+          "kind": "variable",
+          "line": 3
+        }
+      ],
+      "functions": []
+    },
+    {
+      "id": "app/routes/change-confirmation.tsx",
+      "name": "change-confirmation.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "loader",
+          "kind": "function",
+          "line": 6,
+          "complexity": 1
+        },
+        {
+          "name": "ChangeConfirmation",
+          "kind": "component",
+          "line": 10,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "loader",
+          "startLine": 6,
+          "endLine": 8,
+          "complexity": 1
+        },
+        {
+          "name": "ChangeConfirmation",
+          "startLine": 10,
+          "endLine": 25,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/change-date.tsx",
+      "name": "change-date.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "loader",
+          "kind": "function",
+          "line": 7,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "kind": "function",
+          "line": 11,
+          "complexity": 1
+        },
+        {
+          "name": "ChangeDate",
+          "kind": "component",
+          "line": 15,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "loader",
+          "startLine": 7,
+          "endLine": 9,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "startLine": 11,
+          "endLine": 13,
+          "complexity": 1
+        },
+        {
+          "name": "ChangeDate",
+          "startLine": 15,
+          "endLine": 33,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/change-frequency.tsx",
+      "name": "change-frequency.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "loader",
+          "kind": "function",
+          "line": 6,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "kind": "function",
+          "line": 10,
+          "complexity": 1
+        },
+        {
+          "name": "ChangeFrequency",
+          "kind": "component",
+          "line": 14,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "loader",
+          "startLine": 6,
+          "endLine": 8,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "startLine": 10,
+          "endLine": 12,
+          "complexity": 1
+        },
+        {
+          "name": "ChangeFrequency",
+          "startLine": 14,
+          "endLine": 16,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/change-items.tsx",
+      "name": "change-items.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "loader",
+          "kind": "function",
+          "line": 6,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "kind": "function",
+          "line": 10,
+          "complexity": 1
+        },
+        {
+          "name": "default",
+          "kind": "variable",
+          "line": 14
+        }
+      ],
+      "functions": [
+        {
+          "name": "loader",
+          "startLine": 6,
+          "endLine": 8,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "startLine": 10,
+          "endLine": 12,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/checkout-details.tsx",
+      "name": "checkout-details.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "loader",
+          "kind": "function",
+          "line": 14,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "kind": "function",
+          "line": 18,
+          "complexity": 1
+        },
+        {
+          "name": "CheckoutDetails",
+          "kind": "component",
+          "line": 30,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "loader",
+          "startLine": 14,
+          "endLine": 16,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "startLine": 18,
+          "endLine": 20,
+          "complexity": 1
+        },
+        {
+          "name": "CheckoutDetails",
+          "startLine": 30,
+          "endLine": 50,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/checkout-payment.tsx",
+      "name": "checkout-payment.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "loader",
+          "kind": "function",
+          "line": 7,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "kind": "function",
+          "line": 11,
+          "complexity": 1
+        },
+        {
+          "name": "CheckoutPayment",
+          "kind": "component",
+          "line": 15,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "loader",
+          "startLine": 7,
+          "endLine": 9,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "startLine": 11,
+          "endLine": 13,
+          "complexity": 1
+        },
+        {
+          "name": "CheckoutPayment",
+          "startLine": 15,
+          "endLine": 27,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/checkout-review.tsx",
+      "name": "checkout-review.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "loader",
+          "kind": "function",
+          "line": 12,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "kind": "function",
+          "line": 16,
+          "complexity": 1
+        },
+        {
+          "name": "CheckoutReview",
+          "kind": "component",
+          "line": 20,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "loader",
+          "startLine": 12,
+          "endLine": 14,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "startLine": 16,
+          "endLine": 18,
+          "complexity": 1
+        },
+        {
+          "name": "CheckoutReview",
+          "startLine": 20,
+          "endLine": 34,
+          "complexity": 1
+        },
+        {
+          "name": "ReviewSummary",
+          "startLine": 36,
+          "endLine": 49,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/configure-date.tsx",
+      "name": "configure-date.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "loader",
+          "kind": "function",
+          "line": 7,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "kind": "function",
+          "line": 11,
+          "complexity": 1
+        },
+        {
+          "name": "ConfigureDate",
+          "kind": "component",
+          "line": 15,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "loader",
+          "startLine": 7,
+          "endLine": 9,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "startLine": 11,
+          "endLine": 13,
+          "complexity": 1
+        },
+        {
+          "name": "ConfigureDate",
+          "startLine": 15,
+          "endLine": 26,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/configure-frequency.tsx",
+      "name": "configure-frequency.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "loader",
+          "kind": "function",
+          "line": 6,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "kind": "function",
+          "line": 10,
+          "complexity": 1
+        },
+        {
+          "name": "ConfigureFrequency",
+          "kind": "component",
+          "line": 14,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "loader",
+          "startLine": 6,
+          "endLine": 8,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "startLine": 10,
+          "endLine": 12,
+          "complexity": 1
+        },
+        {
+          "name": "ConfigureFrequency",
+          "startLine": 14,
+          "endLine": 16,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/configure-items.tsx",
+      "name": "configure-items.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "loader",
+          "kind": "function",
+          "line": 6,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "kind": "function",
+          "line": 10,
+          "complexity": 1
+        },
+        {
+          "name": "default",
+          "kind": "variable",
+          "line": 14
+        }
+      ],
+      "functions": [
+        {
+          "name": "loader",
+          "startLine": 6,
+          "endLine": 8,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "startLine": 10,
+          "endLine": 12,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/configure-type.tsx",
+      "name": "configure-type.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "loader",
+          "kind": "function",
+          "line": 6,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "kind": "function",
+          "line": 10,
+          "complexity": 1
+        },
+        {
+          "name": "ConfigureType",
+          "kind": "component",
+          "line": 14,
+          "complexity": 2
+        }
+      ],
+      "functions": [
+        {
+          "name": "loader",
+          "startLine": 6,
+          "endLine": 8,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "startLine": 10,
+          "endLine": 12,
+          "complexity": 1
+        },
+        {
+          "name": "ConfigureType",
+          "startLine": 14,
+          "endLine": 21,
+          "complexity": 2
+        },
+        {
+          "name": "AlreadySubscribed",
+          "startLine": 23,
+          "endLine": 30,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/confirmation.tsx",
+      "name": "confirmation.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "loader",
+          "kind": "function",
+          "line": 6,
+          "complexity": 1
+        },
+        {
+          "name": "Confirmation",
+          "kind": "component",
+          "line": 10,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "loader",
+          "startLine": 6,
+          "endLine": 8,
+          "complexity": 1
+        },
+        {
+          "name": "Confirmation",
+          "startLine": 10,
+          "endLine": 21,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/dashboard.tsx",
+      "name": "dashboard.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "loader",
+          "kind": "function",
+          "line": 7,
+          "complexity": 1
+        },
+        {
+          "name": "Dashboard",
+          "kind": "component",
+          "line": 11,
+          "complexity": 2
+        }
+      ],
+      "functions": [
+        {
+          "name": "loader",
+          "startLine": 7,
+          "endLine": 9,
+          "complexity": 1
+        },
+        {
+          "name": "Dashboard",
+          "startLine": 11,
+          "endLine": 17,
+          "complexity": 2
+        },
+        {
+          "name": "EmptyDashboard",
+          "startLine": 19,
+          "endLine": 30,
+          "complexity": 1
+        },
+        {
+          "name": "FilledDashboard",
+          "startLine": 32,
+          "endLine": 56,
+          "complexity": 1
+        },
+        {
+          "name": "OptionalLink",
+          "startLine": 58,
+          "endLine": 63,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "id": "app/routes/edit-confirmation.tsx",
+      "name": "edit-confirmation.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "loader",
+          "kind": "function",
+          "line": 6,
+          "complexity": 1
+        },
+        {
+          "name": "EditConfirmation",
+          "kind": "component",
+          "line": 10,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "loader",
+          "startLine": 6,
+          "endLine": 8,
+          "complexity": 1
+        },
+        {
+          "name": "EditConfirmation",
+          "startLine": 10,
+          "endLine": 12,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/edit-items.tsx",
+      "name": "edit-items.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "loader",
+          "kind": "function",
+          "line": 6,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "kind": "function",
+          "line": 10,
+          "complexity": 1
+        },
+        {
+          "name": "default",
+          "kind": "variable",
+          "line": 14
+        }
+      ],
+      "functions": [
+        {
+          "name": "loader",
+          "startLine": 6,
+          "endLine": 8,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "startLine": 10,
+          "endLine": 12,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/edit-type.tsx",
+      "name": "edit-type.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "loader",
+          "kind": "function",
+          "line": 6,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "kind": "function",
+          "line": 10,
+          "complexity": 1
+        },
+        {
+          "name": "EditType",
+          "kind": "component",
+          "line": 14,
+          "complexity": 2
+        }
+      ],
+      "functions": [
+        {
+          "name": "loader",
+          "startLine": 6,
+          "endLine": 8,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "startLine": 10,
+          "endLine": 12,
+          "complexity": 1
+        },
+        {
+          "name": "EditType",
+          "startLine": 14,
+          "endLine": 18,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "id": "app/routes/home.tsx",
+      "name": "home.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "loader",
+          "kind": "function",
+          "line": 20,
+          "complexity": 1
+        },
+        {
+          "name": "Home",
+          "kind": "component",
+          "line": 25,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "loader",
+          "startLine": 20,
+          "endLine": 23,
+          "complexity": 1
+        },
+        {
+          "name": "Home",
+          "startLine": 25,
+          "endLine": 35,
+          "complexity": 1
+        },
+        {
+          "name": "FixturePrompt",
+          "startLine": 37,
+          "endLine": 55,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "id": "app/routes/reschedule-confirmation.tsx",
+      "name": "reschedule-confirmation.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "loader",
+          "kind": "function",
+          "line": 6,
+          "complexity": 1
+        },
+        {
+          "name": "RescheduleConfirmation",
+          "kind": "component",
+          "line": 10,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "loader",
+          "startLine": 6,
+          "endLine": 8,
+          "complexity": 1
+        },
+        {
+          "name": "RescheduleConfirmation",
+          "startLine": 10,
+          "endLine": 12,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/reschedule.tsx",
+      "name": "reschedule.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "loader",
+          "kind": "function",
+          "line": 7,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "kind": "function",
+          "line": 11,
+          "complexity": 1
+        },
+        {
+          "name": "Reschedule",
+          "kind": "component",
+          "line": 15,
+          "complexity": 2
+        }
+      ],
+      "functions": [
+        {
+          "name": "loader",
+          "startLine": 7,
+          "endLine": 9,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "startLine": 11,
+          "endLine": 13,
+          "complexity": 1
+        },
+        {
+          "name": "Reschedule",
+          "startLine": 15,
+          "endLine": 36,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "id": "app/routes/skip-confirmation.tsx",
+      "name": "skip-confirmation.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "loader",
+          "kind": "function",
+          "line": 6,
+          "complexity": 1
+        },
+        {
+          "name": "SkipConfirmation",
+          "kind": "component",
+          "line": 10,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "loader",
+          "startLine": 6,
+          "endLine": 8,
+          "complexity": 1
+        },
+        {
+          "name": "SkipConfirmation",
+          "startLine": 10,
+          "endLine": 12,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/skip.tsx",
+      "name": "skip.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "loader",
+          "kind": "function",
+          "line": 6,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "kind": "function",
+          "line": 10,
+          "complexity": 1
+        },
+        {
+          "name": "Skip",
+          "kind": "component",
+          "line": 14,
+          "complexity": 3
+        }
+      ],
+      "functions": [
+        {
+          "name": "loader",
+          "startLine": 6,
+          "endLine": 8,
+          "complexity": 1
+        },
+        {
+          "name": "action",
+          "startLine": 10,
+          "endLine": 12,
+          "complexity": 1
+        },
+        {
+          "name": "Skip",
+          "startLine": 14,
+          "endLine": 38,
+          "complexity": 3
+        },
+        {
+          "name": "Choices",
+          "startLine": 40,
+          "endLine": 51,
+          "complexity": 1
+        },
+        {
+          "name": "SkipRadio",
+          "startLine": 53,
+          "endLine": 60,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/test-capture.tsx",
+      "name": "test-capture.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "action",
+          "kind": "function",
+          "line": 3,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "action",
+          "startLine": 3,
+          "endLine": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/test-catalogue.tsx",
+      "name": "test-catalogue.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "action",
+          "kind": "function",
+          "line": 3,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "action",
+          "startLine": 3,
+          "endLine": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/test-clock.tsx",
+      "name": "test-clock.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "action",
+          "kind": "function",
+          "line": 3,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "action",
+          "startLine": 3,
+          "endLine": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/test-delivery.tsx",
+      "name": "test-delivery.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "action",
+          "kind": "function",
+          "line": 3,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "action",
+          "startLine": 3,
+          "endLine": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/test-fixture.tsx",
+      "name": "test-fixture.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "action",
+          "kind": "function",
+          "line": 3,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "action",
+          "startLine": 3,
+          "endLine": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/test-observe.tsx",
+      "name": "test-observe.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "loader",
+          "kind": "function",
+          "line": 5,
+          "complexity": 1
+        },
+        {
+          "name": "Observe",
+          "kind": "component",
+          "line": 9,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "loader",
+          "startLine": 5,
+          "endLine": 7,
+          "complexity": 1
+        },
+        {
+          "name": "Observe",
+          "startLine": 9,
+          "endLine": 18,
+          "complexity": 1
+        },
+        {
+          "name": "ObservePair",
+          "startLine": 20,
+          "endLine": 27,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/test-reset.tsx",
+      "name": "test-reset.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "action",
+          "kind": "function",
+          "line": 3,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "action",
+          "startLine": 3,
+          "endLine": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/test-status.tsx",
+      "name": "test-status.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "action",
+          "kind": "function",
+          "line": 3,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "action",
+          "startLine": 3,
+          "endLine": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/routes/test-stock.tsx",
+      "name": "test-stock.tsx",
+      "component": "app/routes",
+      "symbols": [
+        {
+          "name": "action",
+          "kind": "function",
+          "line": 3,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "action",
+          "startLine": 3,
+          "endLine": 5,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/server/active.server.ts",
+      "name": "active.server.ts",
+      "component": "app/server",
+      "symbols": [
+        {
+          "name": "ActiveCustomer",
+          "kind": "type",
+          "line": 12
+        },
+        {
+          "name": "requireActive",
+          "kind": "function",
+          "line": 20,
+          "complexity": 4
+        },
+        {
+          "name": "standardMix",
+          "kind": "function",
+          "line": 32,
+          "complexity": 2
+        }
+      ],
+      "functions": [
+        {
+          "name": "requireActive",
+          "startLine": 20,
+          "endLine": 29,
+          "complexity": 4
+        },
+        {
+          "name": "standardMix",
+          "startLine": 32,
+          "endLine": 36,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "id": "app/server/adapters.server.ts",
+      "name": "adapters.server.ts",
+      "component": "app/server",
+      "symbols": [
+        {
+          "name": "ShopClock",
+          "kind": "type",
+          "line": 22
+        },
+        {
+          "name": "createClock",
+          "kind": "function",
+          "line": 28,
+          "complexity": 1
+        },
+        {
+          "name": "createCatalogue",
+          "kind": "function",
+          "line": 40,
+          "complexity": 1
+        },
+        {
+          "name": "createStock",
+          "kind": "function",
+          "line": 49,
+          "complexity": 1
+        },
+        {
+          "name": "createProfiles",
+          "kind": "function",
+          "line": 58,
+          "complexity": 1
+        },
+        {
+          "name": "createCapture",
+          "kind": "function",
+          "line": 70,
+          "complexity": 1
+        },
+        {
+          "name": "createDeliveryEvents",
+          "kind": "function",
+          "line": 87,
+          "complexity": 1
+        },
+        {
+          "name": "createOutbox",
+          "kind": "function",
+          "line": 99,
+          "complexity": 1
+        },
+        {
+          "name": "createSubscriptions",
+          "kind": "function",
+          "line": 111,
+          "complexity": 1
+        },
+        {
+          "name": "createDeliveries",
+          "kind": "function",
+          "line": 123,
+          "complexity": 1
+        },
+        {
+          "name": "createIds",
+          "kind": "function",
+          "line": 132,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "createClock",
+          "startLine": 28,
+          "endLine": 37,
+          "complexity": 1
+        },
+        {
+          "name": "createClock.now",
+          "startLine": 30,
+          "endLine": 32,
+          "complexity": 1
+        },
+        {
+          "name": "createClock.set",
+          "startLine": 33,
+          "endLine": 35,
+          "complexity": 1
+        },
+        {
+          "name": "createCatalogue",
+          "startLine": 40,
+          "endLine": 46,
+          "complexity": 1
+        },
+        {
+          "name": "createCatalogue.price",
+          "startLine": 42,
+          "endLine": 44,
+          "complexity": 2
+        },
+        {
+          "name": "createStock",
+          "startLine": 49,
+          "endLine": 55,
+          "complexity": 1
+        },
+        {
+          "name": "createStock.available",
+          "startLine": 51,
+          "endLine": 53,
+          "complexity": 2
+        },
+        {
+          "name": "createProfiles",
+          "startLine": 58,
+          "endLine": 67,
+          "complexity": 1
+        },
+        {
+          "name": "createProfiles.save",
+          "startLine": 60,
+          "endLine": 62,
+          "complexity": 1
+        },
+        {
+          "name": "createProfiles.find",
+          "startLine": 63,
+          "endLine": 65,
+          "complexity": 1
+        },
+        {
+          "name": "createCapture",
+          "startLine": 70,
+          "endLine": 84,
+          "complexity": 1
+        },
+        {
+          "name": "createCapture.count",
+          "startLine": 72,
+          "endLine": 74,
+          "complexity": 1
+        },
+        {
+          "name": "createCapture.take",
+          "startLine": 75,
+          "endLine": 82,
+          "complexity": 2
+        },
+        {
+          "name": "createDeliveryEvents",
+          "startLine": 87,
+          "endLine": 96,
+          "complexity": 1
+        },
+        {
+          "name": "createDeliveryEvents.enqueue",
+          "startLine": 89,
+          "endLine": 91,
+          "complexity": 1
+        },
+        {
+          "name": "createDeliveryEvents.pending",
+          "startLine": 92,
+          "endLine": 94,
+          "complexity": 1
+        },
+        {
+          "name": "createOutbox",
+          "startLine": 99,
+          "endLine": 108,
+          "complexity": 1
+        },
+        {
+          "name": "createOutbox.append",
+          "startLine": 101,
+          "endLine": 103,
+          "complexity": 1
+        },
+        {
+          "name": "createOutbox.names",
+          "startLine": 104,
+          "endLine": 106,
+          "complexity": 1
+        },
+        {
+          "name": "createSubscriptions",
+          "startLine": 111,
+          "endLine": 120,
+          "complexity": 1
+        },
+        {
+          "name": "createSubscriptions.save",
+          "startLine": 113,
+          "endLine": 115,
+          "complexity": 1
+        },
+        {
+          "name": "createSubscriptions.list",
+          "startLine": 116,
+          "endLine": 118,
+          "complexity": 1
+        },
+        {
+          "name": "createDeliveries",
+          "startLine": 123,
+          "endLine": 129,
+          "complexity": 1
+        },
+        {
+          "name": "createDeliveries.save",
+          "startLine": 125,
+          "endLine": 127,
+          "complexity": 1
+        },
+        {
+          "name": "createIds",
+          "startLine": 132,
+          "endLine": 141,
+          "complexity": 1
+        },
+        {
+          "name": "createIds.nextSubscription",
+          "startLine": 134,
+          "endLine": 136,
+          "complexity": 1
+        },
+        {
+          "name": "createIds.nextDelivery",
+          "startLine": 137,
+          "endLine": 139,
+          "complexity": 1
+        },
+        {
+          "name": "nextId",
+          "startLine": 143,
+          "endLine": 152,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "id": "app/server/change.server.ts",
+      "name": "change.server.ts",
+      "component": "app/server",
+      "symbols": [
+        {
+          "name": "changeFrequencyPage",
+          "kind": "function",
+          "line": 29,
+          "complexity": 1
+        },
+        {
+          "name": "saveChangeFrequency",
+          "kind": "function",
+          "line": 35,
+          "complexity": 3
+        },
+        {
+          "name": "changeItemsPage",
+          "kind": "function",
+          "line": 47,
+          "complexity": 1
+        },
+        {
+          "name": "saveChangeItems",
+          "kind": "function",
+          "line": 55,
+          "complexity": 3
+        },
+        {
+          "name": "changeDatePage",
+          "kind": "function",
+          "line": 71,
+          "complexity": 1
+        },
+        {
+          "name": "saveChangeDate",
+          "kind": "function",
+          "line": 77,
+          "complexity": 2
+        },
+        {
+          "name": "changedPage",
+          "kind": "function",
+          "line": 97,
+          "complexity": 5
+        }
+      ],
+      "functions": [
+        {
+          "name": "changeFrequencyPage",
+          "startLine": 29,
+          "endLine": 32,
+          "complexity": 1
+        },
+        {
+          "name": "saveChangeFrequency",
+          "startLine": 35,
+          "endLine": 44,
+          "complexity": 3
+        },
+        {
+          "name": "changeItemsPage",
+          "startLine": 47,
+          "endLine": 52,
+          "complexity": 1
+        },
+        {
+          "name": "saveChangeItems",
+          "startLine": 55,
+          "endLine": 68,
+          "complexity": 3
+        },
+        {
+          "name": "changeDatePage",
+          "startLine": 71,
+          "endLine": 74,
+          "complexity": 1
+        },
+        {
+          "name": "saveChangeDate",
+          "startLine": 77,
+          "endLine": 94,
+          "complexity": 2
+        },
+        {
+          "name": "changedPage",
+          "startLine": 97,
+          "endLine": 104,
+          "complexity": 5
+        },
+        {
+          "name": "itemsNotice",
+          "startLine": 106,
+          "endLine": 112,
+          "complexity": 3
+        },
+        {
+          "name": "requireChanging",
+          "startLine": 114,
+          "endLine": 116,
+          "complexity": 1
+        },
+        {
+          "name": "seedDraft",
+          "startLine": 118,
+          "endLine": 127,
+          "complexity": 1
+        },
+        {
+          "name": "draftFor",
+          "startLine": 129,
+          "endLine": 131,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "id": "app/server/checkout.server.ts",
+      "name": "checkout.server.ts",
+      "component": "app/server",
+      "symbols": [
+        {
+          "name": "DetailsResult",
+          "kind": "type",
+          "line": 24
+        },
+        {
+          "name": "PaymentResult",
+          "kind": "type",
+          "line": 25
+        },
+        {
+          "name": "saveDetails",
+          "kind": "function",
+          "line": 28,
+          "complexity": 3
+        },
+        {
+          "name": "savePayment",
+          "kind": "function",
+          "line": 48,
+          "complexity": 3
+        },
+        {
+          "name": "openReview",
+          "kind": "function",
+          "line": 65,
+          "complexity": 2
+        },
+        {
+          "name": "reviewPage",
+          "kind": "function",
+          "line": 74,
+          "complexity": 1
+        },
+        {
+          "name": "submitOrder",
+          "kind": "function",
+          "line": 89,
+          "complexity": 3
+        }
+      ],
+      "functions": [
+        {
+          "name": "saveDetails",
+          "startLine": 28,
+          "endLine": 45,
+          "complexity": 3
+        },
+        {
+          "name": "savePayment",
+          "startLine": 48,
+          "endLine": 62,
+          "complexity": 3
+        },
+        {
+          "name": "openReview",
+          "startLine": 65,
+          "endLine": 71,
+          "complexity": 2
+        },
+        {
+          "name": "reviewPage",
+          "startLine": 74,
+          "endLine": 86,
+          "complexity": 1
+        },
+        {
+          "name": "submitOrder",
+          "startLine": 89,
+          "endLine": 106,
+          "complexity": 3
+        },
+        {
+          "name": "detailsFrom",
+          "startLine": 108,
+          "endLine": 117,
+          "complexity": 1
+        },
+        {
+          "name": "addressFrom",
+          "startLine": 119,
+          "endLine": 126,
+          "complexity": 1
+        },
+        {
+          "name": "cardFrom",
+          "startLine": 128,
+          "endLine": 134,
+          "complexity": 1
+        },
+        {
+          "name": "requireComplete",
+          "startLine": 147,
+          "endLine": 153,
+          "complexity": 3
+        },
+        {
+          "name": "missingStep",
+          "startLine": 155,
+          "endLine": 163,
+          "complexity": 5
+        },
+        {
+          "name": "completeDraft",
+          "startLine": 165,
+          "endLine": 179,
+          "complexity": 6
+        },
+        {
+          "name": "commandFrom",
+          "startLine": 181,
+          "endLine": 194,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/server/composition.server.ts",
+      "name": "composition.server.ts",
+      "component": "app/server",
+      "symbols": [
+        {
+          "name": "Shop",
+          "kind": "type",
+          "line": 35
+        },
+        {
+          "name": "getShop",
+          "kind": "function",
+          "line": 52,
+          "complexity": 2
+        },
+        {
+          "name": "projectNow",
+          "kind": "function",
+          "line": 64,
+          "complexity": 3
+        },
+        {
+          "name": "deliveryDeps",
+          "kind": "function",
+          "line": 87,
+          "complexity": 1
+        },
+        {
+          "name": "placeOrderDeps",
+          "kind": "function",
+          "line": 99,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "getShop",
+          "startLine": 52,
+          "endLine": 61,
+          "complexity": 2
+        },
+        {
+          "name": "projectNow",
+          "startLine": 64,
+          "endLine": 73,
+          "complexity": 3
+        },
+        {
+          "name": "settleDelivery",
+          "startLine": 75,
+          "endLine": 84,
+          "complexity": 2
+        },
+        {
+          "name": "deliveryDeps",
+          "startLine": 87,
+          "endLine": 96,
+          "complexity": 1
+        },
+        {
+          "name": "placeOrderDeps",
+          "startLine": 99,
+          "endLine": 113,
+          "complexity": 1
+        },
+        {
+          "name": "placeOrderDeps.project",
+          "startLine": 102,
+          "endLine": 104,
+          "complexity": 1
+        },
+        {
+          "name": "createShop",
+          "startLine": 115,
+          "endLine": 130,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/server/configure.server.ts",
+      "name": "configure.server.ts",
+      "component": "app/server",
+      "symbols": [
+        {
+          "name": "prepare",
+          "kind": "function",
+          "line": 29,
+          "complexity": 1
+        },
+        {
+          "name": "prepareStep",
+          "kind": "function",
+          "line": 35,
+          "complexity": 2
+        },
+        {
+          "name": "typePage",
+          "kind": "function",
+          "line": 44,
+          "complexity": 2
+        },
+        {
+          "name": "saveTypes",
+          "kind": "function",
+          "line": 54,
+          "complexity": 2
+        },
+        {
+          "name": "frequencyPage",
+          "kind": "function",
+          "line": 63,
+          "complexity": 1
+        },
+        {
+          "name": "saveFrequency",
+          "kind": "function",
+          "line": 69,
+          "complexity": 2
+        },
+        {
+          "name": "itemsPage",
+          "kind": "function",
+          "line": 78,
+          "complexity": 1
+        },
+        {
+          "name": "saveItems",
+          "kind": "function",
+          "line": 86,
+          "complexity": 2
+        },
+        {
+          "name": "openDate",
+          "kind": "function",
+          "line": 95,
+          "complexity": 2
+        },
+        {
+          "name": "saveDate",
+          "kind": "function",
+          "line": 104,
+          "complexity": 2
+        }
+      ],
+      "functions": [
+        {
+          "name": "prepare",
+          "startLine": 29,
+          "endLine": 32,
+          "complexity": 1
+        },
+        {
+          "name": "prepareStep",
+          "startLine": 35,
+          "endLine": 41,
+          "complexity": 2
+        },
+        {
+          "name": "typePage",
+          "startLine": 44,
+          "endLine": 51,
+          "complexity": 2
+        },
+        {
+          "name": "saveTypes",
+          "startLine": 54,
+          "endLine": 60,
+          "complexity": 2
+        },
+        {
+          "name": "frequencyPage",
+          "startLine": 63,
+          "endLine": 66,
+          "complexity": 1
+        },
+        {
+          "name": "saveFrequency",
+          "startLine": 69,
+          "endLine": 75,
+          "complexity": 2
+        },
+        {
+          "name": "itemsPage",
+          "startLine": 78,
+          "endLine": 83,
+          "complexity": 1
+        },
+        {
+          "name": "saveItems",
+          "startLine": 86,
+          "endLine": 92,
+          "complexity": 2
+        },
+        {
+          "name": "openDate",
+          "startLine": 95,
+          "endLine": 101,
+          "complexity": 2
+        },
+        {
+          "name": "saveDate",
+          "startLine": 104,
+          "endLine": 110,
+          "complexity": 2
+        },
+        {
+          "name": "writeTypes",
+          "startLine": 112,
+          "endLine": 124,
+          "complexity": 2
+        },
+        {
+          "name": "writeFrequency",
+          "startLine": 126,
+          "endLine": 134,
+          "complexity": 3
+        },
+        {
+          "name": "writeItems",
+          "startLine": 136,
+          "endLine": 152,
+          "complexity": 3
+        },
+        {
+          "name": "draftOf",
+          "startLine": 154,
+          "endLine": 160,
+          "complexity": 2
+        },
+        {
+          "name": "datePage",
+          "startLine": 162,
+          "endLine": 166,
+          "complexity": 1
+        },
+        {
+          "name": "storeDate",
+          "startLine": 168,
+          "endLine": 174,
+          "complexity": 1
+        },
+        {
+          "name": "draftFor",
+          "startLine": 176,
+          "endLine": 180,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/server/edit.server.ts",
+      "name": "edit.server.ts",
+      "component": "app/server",
+      "symbols": [
+        {
+          "name": "editTypePage",
+          "kind": "function",
+          "line": 18,
+          "complexity": 1
+        },
+        {
+          "name": "saveEditTypes",
+          "kind": "function",
+          "line": 24,
+          "complexity": 2
+        },
+        {
+          "name": "editItemsPage",
+          "kind": "function",
+          "line": 38,
+          "complexity": 1
+        },
+        {
+          "name": "saveEditItems",
+          "kind": "function",
+          "line": 46,
+          "complexity": 3
+        },
+        {
+          "name": "editedPage",
+          "kind": "function",
+          "line": 62,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "editTypePage",
+          "startLine": 18,
+          "endLine": 21,
+          "complexity": 1
+        },
+        {
+          "name": "saveEditTypes",
+          "startLine": 24,
+          "endLine": 35,
+          "complexity": 2
+        },
+        {
+          "name": "editItemsPage",
+          "startLine": 38,
+          "endLine": 43,
+          "complexity": 1
+        },
+        {
+          "name": "saveEditItems",
+          "startLine": 46,
+          "endLine": 59,
+          "complexity": 3
+        },
+        {
+          "name": "editedPage",
+          "startLine": 62,
+          "endLine": 65,
+          "complexity": 1
+        },
+        {
+          "name": "requireEditing",
+          "startLine": 67,
+          "endLine": 69,
+          "complexity": 1
+        },
+        {
+          "name": "seedDraft",
+          "startLine": 71,
+          "endLine": 75,
+          "complexity": 1
+        },
+        {
+          "name": "draftFor",
+          "startLine": 77,
+          "endLine": 79,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "id": "app/server/form.server.ts",
+      "name": "form.server.ts",
+      "component": "app/server",
+      "symbols": [
+        {
+          "name": "typesFrom",
+          "kind": "function",
+          "line": 9,
+          "complexity": 1
+        },
+        {
+          "name": "quantitiesFrom",
+          "kind": "function",
+          "line": 14,
+          "complexity": 2
+        }
+      ],
+      "functions": [
+        {
+          "name": "typesFrom",
+          "startLine": 9,
+          "endLine": 11,
+          "complexity": 1
+        },
+        {
+          "name": "quantitiesFrom",
+          "startLine": 14,
+          "endLine": 20,
+          "complexity": 2
+        },
+        {
+          "name": "postedQuantity",
+          "startLine": 22,
+          "endLine": 27,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "id": "app/server/format.server.ts",
+      "name": "format.server.ts",
+      "component": "app/server",
+      "symbols": [
+        {
+          "name": "formatGbp",
+          "kind": "function",
+          "line": 28,
+          "complexity": 2
+        },
+        {
+          "name": "formatShipping",
+          "kind": "function",
+          "line": 41,
+          "complexity": 1
+        },
+        {
+          "name": "formatFreeAmount",
+          "kind": "function",
+          "line": 46,
+          "complexity": 2
+        },
+        {
+          "name": "formatCivilDate",
+          "kind": "function",
+          "line": 54,
+          "complexity": 2
+        },
+        {
+          "name": "formatIsoDate",
+          "kind": "function",
+          "line": 60,
+          "complexity": 1
+        },
+        {
+          "name": "formatWindow",
+          "kind": "function",
+          "line": 67,
+          "complexity": 1
+        },
+        {
+          "name": "formatCutoff",
+          "kind": "function",
+          "line": 72,
+          "complexity": 1
+        },
+        {
+          "name": "priceView",
+          "kind": "function",
+          "line": 77,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "formatGbp",
+          "startLine": 28,
+          "endLine": 38,
+          "complexity": 2
+        },
+        {
+          "name": "formatShipping",
+          "startLine": 41,
+          "endLine": 43,
+          "complexity": 1
+        },
+        {
+          "name": "formatFreeAmount",
+          "startLine": 46,
+          "endLine": 51,
+          "complexity": 2
+        },
+        {
+          "name": "formatCivilDate",
+          "startLine": 54,
+          "endLine": 57,
+          "complexity": 2
+        },
+        {
+          "name": "formatIsoDate",
+          "startLine": 60,
+          "endLine": 64,
+          "complexity": 1
+        },
+        {
+          "name": "formatWindow",
+          "startLine": 67,
+          "endLine": 69,
+          "complexity": 1
+        },
+        {
+          "name": "formatCutoff",
+          "startLine": 72,
+          "endLine": 74,
+          "complexity": 1
+        },
+        {
+          "name": "priceView",
+          "startLine": 77,
+          "endLine": 86,
+          "complexity": 1
+        },
+        {
+          "name": "padded",
+          "startLine": 88,
+          "endLine": 90,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/server/guard.server.ts",
+      "name": "guard.server.ts",
+      "component": "app/server",
+      "symbols": [
+        {
+          "name": "refuseSecond",
+          "kind": "function",
+          "line": 8,
+          "complexity": 2
+        }
+      ],
+      "functions": [
+        {
+          "name": "refuseSecond",
+          "startLine": 8,
+          "endLine": 15,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "id": "app/server/http.server.ts",
+      "name": "http.server.ts",
+      "component": "app/server",
+      "symbols": [
+        {
+          "name": "readCustomerId",
+          "kind": "function",
+          "line": 14,
+          "complexity": 2
+        },
+        {
+          "name": "requireCustomer",
+          "kind": "function",
+          "line": 23,
+          "complexity": 2
+        },
+        {
+          "name": "showFixturePrompt",
+          "kind": "function",
+          "line": 32,
+          "complexity": 2
+        },
+        {
+          "name": "customerCookie",
+          "kind": "function",
+          "line": 37,
+          "complexity": 1
+        },
+        {
+          "name": "formText",
+          "kind": "function",
+          "line": 43,
+          "complexity": 2
+        },
+        {
+          "name": "redirectSeeOther",
+          "kind": "function",
+          "line": 52,
+          "complexity": 2
+        },
+        {
+          "name": "noContent",
+          "kind": "function",
+          "line": 61,
+          "complexity": 1
+        },
+        {
+          "name": "badRequest",
+          "kind": "function",
+          "line": 66,
+          "complexity": 1
+        },
+        {
+          "name": "conflict",
+          "kind": "function",
+          "line": 71,
+          "complexity": 1
+        },
+        {
+          "name": "testSeamsEnabled",
+          "kind": "function",
+          "line": 76,
+          "complexity": 1
+        },
+        {
+          "name": "seamsClosed",
+          "kind": "function",
+          "line": 81,
+          "complexity": 2
+        },
+        {
+          "name": "safeNext",
+          "kind": "function",
+          "line": 89,
+          "complexity": 3
+        },
+        {
+          "name": "parseInstant",
+          "kind": "function",
+          "line": 97,
+          "complexity": 2
+        }
+      ],
+      "functions": [
+        {
+          "name": "readCustomerId",
+          "startLine": 14,
+          "endLine": 20,
+          "complexity": 2
+        },
+        {
+          "name": "requireCustomer",
+          "startLine": 23,
+          "endLine": 29,
+          "complexity": 2
+        },
+        {
+          "name": "showFixturePrompt",
+          "startLine": 32,
+          "endLine": 34,
+          "complexity": 2
+        },
+        {
+          "name": "customerCookie",
+          "startLine": 37,
+          "endLine": 40,
+          "complexity": 1
+        },
+        {
+          "name": "formText",
+          "startLine": 43,
+          "endLine": 49,
+          "complexity": 2
+        },
+        {
+          "name": "redirectSeeOther",
+          "startLine": 52,
+          "endLine": 58,
+          "complexity": 2
+        },
+        {
+          "name": "noContent",
+          "startLine": 61,
+          "endLine": 63,
+          "complexity": 1
+        },
+        {
+          "name": "badRequest",
+          "startLine": 66,
+          "endLine": 68,
+          "complexity": 1
+        },
+        {
+          "name": "conflict",
+          "startLine": 71,
+          "endLine": 73,
+          "complexity": 1
+        },
+        {
+          "name": "testSeamsEnabled",
+          "startLine": 76,
+          "endLine": 78,
+          "complexity": 1
+        },
+        {
+          "name": "seamsClosed",
+          "startLine": 81,
+          "endLine": 86,
+          "complexity": 2
+        },
+        {
+          "name": "safeNext",
+          "startLine": 89,
+          "endLine": 94,
+          "complexity": 3
+        },
+        {
+          "name": "parseInstant",
+          "startLine": 97,
+          "endLine": 103,
+          "complexity": 2
+        },
+        {
+          "name": "cookieValue",
+          "startLine": 105,
+          "endLine": 114,
+          "complexity": 3
+        }
+      ]
+    },
+    {
+      "id": "app/server/log.server.ts",
+      "name": "log.server.ts",
+      "component": "app/server",
+      "symbols": [
+        {
+          "name": "logConfirmed",
+          "kind": "function",
+          "line": 5,
+          "complexity": 1
+        },
+        {
+          "name": "logError",
+          "kind": "function",
+          "line": 16,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "logConfirmed",
+          "startLine": 5,
+          "endLine": 13,
+          "complexity": 1
+        },
+        {
+          "name": "logError",
+          "startLine": 16,
+          "endLine": 18,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/server/present.server.ts",
+      "name": "present.server.ts",
+      "component": "app/server",
+      "symbols": [
+        {
+          "name": "presentTypes",
+          "kind": "function",
+          "line": 122,
+          "complexity": 1
+        },
+        {
+          "name": "presentItems",
+          "kind": "function",
+          "line": 130,
+          "complexity": 1
+        },
+        {
+          "name": "presentDate",
+          "kind": "function",
+          "line": 159,
+          "complexity": 1
+        },
+        {
+          "name": "presentFrequencies",
+          "kind": "function",
+          "line": 169,
+          "complexity": 1
+        },
+        {
+          "name": "presentFollowing",
+          "kind": "function",
+          "line": 179,
+          "complexity": 2
+        },
+        {
+          "name": "presentReview",
+          "kind": "function",
+          "line": 217,
+          "complexity": 1
+        },
+        {
+          "name": "presentEmptyDashboard",
+          "kind": "function",
+          "line": 234,
+          "complexity": 1
+        },
+        {
+          "name": "presentBlockedConfigurator",
+          "kind": "function",
+          "line": 246,
+          "complexity": 1
+        },
+        {
+          "name": "presentDashboard",
+          "kind": "function",
+          "line": 256,
+          "complexity": 2
+        },
+        {
+          "name": "presentChangeDate",
+          "kind": "function",
+          "line": 279,
+          "complexity": 1
+        },
+        {
+          "name": "presentChanged",
+          "kind": "function",
+          "line": 291,
+          "complexity": 1
+        },
+        {
+          "name": "presentEdited",
+          "kind": "function",
+          "line": 324,
+          "complexity": 1
+        },
+        {
+          "name": "presentReschedule",
+          "kind": "function",
+          "line": 343,
+          "complexity": 2
+        },
+        {
+          "name": "presentRescheduled",
+          "kind": "function",
+          "line": 358,
+          "complexity": 1
+        },
+        {
+          "name": "presentSkipped",
+          "kind": "function",
+          "line": 363,
+          "complexity": 1
+        },
+        {
+          "name": "presentSkip",
+          "kind": "function",
+          "line": 368,
+          "complexity": 4
+        },
+        {
+          "name": "presentConfirmation",
+          "kind": "function",
+          "line": 425,
+          "complexity": 1
+        },
+        {
+          "name": "presentObserve",
+          "kind": "function",
+          "line": 440,
+          "complexity": 2
+        }
+      ],
+      "functions": [
+        {
+          "name": "presentTypes",
+          "startLine": 122,
+          "endLine": 127,
+          "complexity": 1
+        },
+        {
+          "name": "presentItems",
+          "startLine": 130,
+          "endLine": 142,
+          "complexity": 1
+        },
+        {
+          "name": "itemRow",
+          "startLine": 144,
+          "endLine": 156,
+          "complexity": 2
+        },
+        {
+          "name": "presentDate",
+          "startLine": 159,
+          "endLine": 166,
+          "complexity": 1
+        },
+        {
+          "name": "presentFrequencies",
+          "startLine": 169,
+          "endLine": 176,
+          "complexity": 1
+        },
+        {
+          "name": "presentFollowing",
+          "startLine": 179,
+          "endLine": 191,
+          "complexity": 2
+        },
+        {
+          "name": "frequencyOption",
+          "startLine": 193,
+          "endLine": 200,
+          "complexity": 1
+        },
+        {
+          "name": "presentReview",
+          "startLine": 217,
+          "endLine": 231,
+          "complexity": 1
+        },
+        {
+          "name": "presentEmptyDashboard",
+          "startLine": 234,
+          "endLine": 243,
+          "complexity": 1
+        },
+        {
+          "name": "presentBlockedConfigurator",
+          "startLine": 246,
+          "endLine": 253,
+          "complexity": 1
+        },
+        {
+          "name": "presentDashboard",
+          "startLine": 256,
+          "endLine": 276,
+          "complexity": 2
+        },
+        {
+          "name": "presentChangeDate",
+          "startLine": 279,
+          "endLine": 288,
+          "complexity": 1
+        },
+        {
+          "name": "presentChanged",
+          "startLine": 291,
+          "endLine": 307,
+          "complexity": 1
+        },
+        {
+          "name": "changeSentences",
+          "startLine": 309,
+          "endLine": 321,
+          "complexity": 4
+        },
+        {
+          "name": "presentEdited",
+          "startLine": 324,
+          "endLine": 333,
+          "complexity": 1
+        },
+        {
+          "name": "hrefWhen",
+          "startLine": 335,
+          "endLine": 340,
+          "complexity": 2
+        },
+        {
+          "name": "presentReschedule",
+          "startLine": 343,
+          "endLine": 355,
+          "complexity": 2
+        },
+        {
+          "name": "presentRescheduled",
+          "startLine": 358,
+          "endLine": 360,
+          "complexity": 1
+        },
+        {
+          "name": "presentSkipped",
+          "startLine": 363,
+          "endLine": 365,
+          "complexity": 1
+        },
+        {
+          "name": "presentSkip",
+          "startLine": 368,
+          "endLine": 385,
+          "complexity": 4
+        },
+        {
+          "name": "presentRevised",
+          "startLine": 387,
+          "endLine": 395,
+          "complexity": 1
+        },
+        {
+          "name": "priced",
+          "startLine": 397,
+          "endLine": 402,
+          "complexity": 3
+        },
+        {
+          "name": "paymentLines",
+          "startLine": 404,
+          "endLine": 412,
+          "complexity": 3
+        },
+        {
+          "name": "orderNotices",
+          "startLine": 414,
+          "endLine": 422,
+          "complexity": 3
+        },
+        {
+          "name": "presentConfirmation",
+          "startLine": 425,
+          "endLine": 437,
+          "complexity": 1
+        },
+        {
+          "name": "presentObserve",
+          "startLine": 440,
+          "endLine": 450,
+          "complexity": 2
+        },
+        {
+          "name": "orderRows",
+          "startLine": 452,
+          "endLine": 461,
+          "complexity": 3
+        },
+        {
+          "name": "standardStart",
+          "startLine": 463,
+          "endLine": 468,
+          "complexity": 2
+        },
+        {
+          "name": "historyRows",
+          "startLine": 470,
+          "endLine": 478,
+          "complexity": 4
+        },
+        {
+          "name": "standardRows",
+          "startLine": 480,
+          "endLine": 486,
+          "complexity": 3
+        },
+        {
+          "name": "addressCopied",
+          "startLine": 488,
+          "endLine": 494,
+          "complexity": 5
+        },
+        {
+          "name": "draftRows",
+          "startLine": 496,
+          "endLine": 502,
+          "complexity": 3
+        },
+        {
+          "name": "countRow",
+          "startLine": 504,
+          "endLine": 506,
+          "complexity": 1
+        },
+        {
+          "name": "countFor",
+          "startLine": 508,
+          "endLine": 513,
+          "complexity": 2
+        },
+        {
+          "name": "baseRows",
+          "startLine": 515,
+          "endLine": 525,
+          "complexity": 4
+        },
+        {
+          "name": "marketingValue",
+          "startLine": 527,
+          "endLine": 535,
+          "complexity": 3
+        },
+        {
+          "name": "lineViews",
+          "startLine": 537,
+          "endLine": 539,
+          "complexity": 1
+        },
+        {
+          "name": "lineView",
+          "startLine": 541,
+          "endLine": 546,
+          "complexity": 2
+        },
+        {
+          "name": "flavourView",
+          "startLine": 548,
+          "endLine": 553,
+          "complexity": 2
+        },
+        {
+          "name": "sticksView",
+          "startLine": 555,
+          "endLine": 561,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/server/read.server.ts",
+      "name": "read.server.ts",
+      "component": "app/server",
+      "symbols": [
+        {
+          "name": "confirmationPage",
+          "kind": "function",
+          "line": 15,
+          "complexity": 4
+        },
+        {
+          "name": "dashboardPage",
+          "kind": "function",
+          "line": 27,
+          "complexity": 4
+        },
+        {
+          "name": "observePage",
+          "kind": "function",
+          "line": 39,
+          "complexity": 2
+        }
+      ],
+      "functions": [
+        {
+          "name": "confirmationPage",
+          "startLine": 15,
+          "endLine": 24,
+          "complexity": 4
+        },
+        {
+          "name": "dashboardPage",
+          "startLine": 27,
+          "endLine": 36,
+          "complexity": 4
+        },
+        {
+          "name": "observePage",
+          "startLine": 39,
+          "endLine": 47,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "id": "app/server/reschedule.server.ts",
+      "name": "reschedule.server.ts",
+      "component": "app/server",
+      "symbols": [
+        {
+          "name": "reschedulePage",
+          "kind": "function",
+          "line": 16,
+          "complexity": 1
+        },
+        {
+          "name": "saveReschedule",
+          "kind": "function",
+          "line": 22,
+          "complexity": 2
+        },
+        {
+          "name": "rescheduledPage",
+          "kind": "function",
+          "line": 36,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "reschedulePage",
+          "startLine": 16,
+          "endLine": 19,
+          "complexity": 1
+        },
+        {
+          "name": "saveReschedule",
+          "startLine": 22,
+          "endLine": 33,
+          "complexity": 2
+        },
+        {
+          "name": "rescheduledPage",
+          "startLine": 36,
+          "endLine": 38,
+          "complexity": 1
+        },
+        {
+          "name": "requireOpenOrder",
+          "startLine": 40,
+          "endLine": 49,
+          "complexity": 4
+        }
+      ]
+    },
+    {
+      "id": "app/server/seams.server.ts",
+      "name": "seams.server.ts",
+      "component": "app/server",
+      "symbols": [
+        {
+          "name": "resetSimulator",
+          "kind": "function",
+          "line": 23,
+          "complexity": 2
+        },
+        {
+          "name": "setFixture",
+          "kind": "function",
+          "line": 35,
+          "complexity": 2
+        },
+        {
+          "name": "setClock",
+          "kind": "function",
+          "line": 47,
+          "complexity": 3
+        },
+        {
+          "name": "setStatus",
+          "kind": "function",
+          "line": 63,
+          "complexity": 4
+        },
+        {
+          "name": "setStockSeam",
+          "kind": "function",
+          "line": 80,
+          "complexity": 4
+        },
+        {
+          "name": "setCaptureSeam",
+          "kind": "function",
+          "line": 96,
+          "complexity": 3
+        },
+        {
+          "name": "setCatalogueSeam",
+          "kind": "function",
+          "line": 111,
+          "complexity": 4
+        },
+        {
+          "name": "deliveryEventSeam",
+          "kind": "function",
+          "line": 136,
+          "complexity": 7
+        }
+      ],
+      "functions": [
+        {
+          "name": "resetSimulator",
+          "startLine": 23,
+          "endLine": 32,
+          "complexity": 2
+        },
+        {
+          "name": "setFixture",
+          "startLine": 35,
+          "endLine": 44,
+          "complexity": 2
+        },
+        {
+          "name": "setClock",
+          "startLine": 47,
+          "endLine": 60,
+          "complexity": 3
+        },
+        {
+          "name": "setStatus",
+          "startLine": 63,
+          "endLine": 77,
+          "complexity": 4
+        },
+        {
+          "name": "setStockSeam",
+          "startLine": 80,
+          "endLine": 93,
+          "complexity": 4
+        },
+        {
+          "name": "setCaptureSeam",
+          "startLine": 96,
+          "endLine": 108,
+          "complexity": 3
+        },
+        {
+          "name": "setCatalogueSeam",
+          "startLine": 111,
+          "endLine": 124,
+          "complexity": 4
+        },
+        {
+          "name": "priceFrom",
+          "startLine": 126,
+          "endLine": 133,
+          "complexity": 3
+        },
+        {
+          "name": "deliveryEventSeam",
+          "startLine": 136,
+          "endLine": 153,
+          "complexity": 7
+        }
+      ]
+    },
+    {
+      "id": "app/server/skip.server.ts",
+      "name": "skip.server.ts",
+      "component": "app/server",
+      "symbols": [
+        {
+          "name": "skipPage",
+          "kind": "function",
+          "line": 17,
+          "complexity": 1
+        },
+        {
+          "name": "saveSkip",
+          "kind": "function",
+          "line": 24,
+          "complexity": 2
+        },
+        {
+          "name": "skippedPage",
+          "kind": "function",
+          "line": 37,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "skipPage",
+          "startLine": 17,
+          "endLine": 21,
+          "complexity": 1
+        },
+        {
+          "name": "saveSkip",
+          "startLine": 24,
+          "endLine": 34,
+          "complexity": 2
+        },
+        {
+          "name": "skippedPage",
+          "startLine": 37,
+          "endLine": 39,
+          "complexity": 1
+        },
+        {
+          "name": "requireOpen",
+          "startLine": 41,
+          "endLine": 50,
+          "complexity": 4
+        }
+      ]
+    },
+    {
+      "id": "app/server/state.server.ts",
+      "name": "state.server.ts",
+      "component": "app/server",
+      "symbols": [
+        {
+          "name": "MODE_APPROVE",
+          "kind": "variable",
+          "line": 18
+        },
+        {
+          "name": "MODE_DECLINE",
+          "kind": "variable",
+          "line": 19
+        },
+        {
+          "name": "CaptureMode",
+          "kind": "type",
+          "line": 20
+        },
+        {
+          "name": "Draft",
+          "kind": "type",
+          "line": 22
+        },
+        {
+          "name": "EditDraft",
+          "kind": "type",
+          "line": 34
+        },
+        {
+          "name": "ChangeDraft",
+          "kind": "type",
+          "line": 39
+        },
+        {
+          "name": "ShopState",
+          "kind": "type",
+          "line": 46
+        },
+        {
+          "name": "createState",
+          "kind": "function",
+          "line": 68,
+          "complexity": 1
+        },
+        {
+          "name": "resetState",
+          "kind": "function",
+          "line": 92,
+          "complexity": 1
+        },
+        {
+          "name": "ensureDraft",
+          "kind": "function",
+          "line": 115,
+          "complexity": 2
+        },
+        {
+          "name": "findSubscription",
+          "kind": "function",
+          "line": 126,
+          "complexity": 4
+        },
+        {
+          "name": "findSubscriptionById",
+          "kind": "function",
+          "line": 142,
+          "complexity": 1
+        },
+        {
+          "name": "findDelivery",
+          "kind": "function",
+          "line": 147,
+          "complexity": 1
+        },
+        {
+          "name": "listOrders",
+          "kind": "function",
+          "line": 152,
+          "complexity": 1
+        },
+        {
+          "name": "draftTypes",
+          "kind": "function",
+          "line": 157,
+          "complexity": 2
+        },
+        {
+          "name": "draftQuantities",
+          "kind": "function",
+          "line": 162,
+          "complexity": 2
+        },
+        {
+          "name": "setStock",
+          "kind": "function",
+          "line": 167,
+          "complexity": 1
+        },
+        {
+          "name": "draftFrequency",
+          "kind": "function",
+          "line": 172,
+          "complexity": 2
+        },
+        {
+          "name": "setCaptureMode",
+          "kind": "function",
+          "line": 177,
+          "complexity": 3
+        },
+        {
+          "name": "setPrice",
+          "kind": "function",
+          "line": 186,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "createState",
+          "startLine": 68,
+          "endLine": 89,
+          "complexity": 1
+        },
+        {
+          "name": "resetState",
+          "startLine": 92,
+          "endLine": 112,
+          "complexity": 1
+        },
+        {
+          "name": "ensureDraft",
+          "startLine": 115,
+          "endLine": 123,
+          "complexity": 2
+        },
+        {
+          "name": "findSubscription",
+          "startLine": 126,
+          "endLine": 139,
+          "complexity": 4
+        },
+        {
+          "name": "findSubscriptionById",
+          "startLine": 142,
+          "endLine": 144,
+          "complexity": 1
+        },
+        {
+          "name": "findDelivery",
+          "startLine": 147,
+          "endLine": 149,
+          "complexity": 1
+        },
+        {
+          "name": "listOrders",
+          "startLine": 152,
+          "endLine": 154,
+          "complexity": 1
+        },
+        {
+          "name": "draftTypes",
+          "startLine": 157,
+          "endLine": 159,
+          "complexity": 2
+        },
+        {
+          "name": "draftQuantities",
+          "startLine": 162,
+          "endLine": 164,
+          "complexity": 2
+        },
+        {
+          "name": "setStock",
+          "startLine": 167,
+          "endLine": 169,
+          "complexity": 1
+        },
+        {
+          "name": "draftFrequency",
+          "startLine": 172,
+          "endLine": 174,
+          "complexity": 2
+        },
+        {
+          "name": "setCaptureMode",
+          "startLine": 177,
+          "endLine": 183,
+          "complexity": 3
+        },
+        {
+          "name": "setPrice",
+          "startLine": 186,
+          "endLine": 188,
+          "complexity": 1
+        },
+        {
+          "name": "setForSku",
+          "startLine": 190,
+          "endLine": 196,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "id": "app/ui/forms.tsx",
+      "name": "forms.tsx",
+      "component": "app/ui",
+      "symbols": [
+        {
+          "name": "ContinueForm",
+          "kind": "component",
+          "line": 5,
+          "complexity": 1
+        },
+        {
+          "name": "TextField",
+          "kind": "component",
+          "line": 15,
+          "complexity": 1
+        },
+        {
+          "name": "CheckField",
+          "kind": "component",
+          "line": 25,
+          "complexity": 1
+        },
+        {
+          "name": "FieldError",
+          "kind": "component",
+          "line": 35,
+          "complexity": 2
+        }
+      ],
+      "functions": [
+        {
+          "name": "ContinueForm",
+          "startLine": 5,
+          "endLine": 12,
+          "complexity": 1
+        },
+        {
+          "name": "TextField",
+          "startLine": 15,
+          "endLine": 22,
+          "complexity": 1
+        },
+        {
+          "name": "CheckField",
+          "startLine": 25,
+          "endLine": 32,
+          "complexity": 1
+        },
+        {
+          "name": "FieldError",
+          "startLine": 35,
+          "endLine": 40,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "id": "app/ui/items.tsx",
+      "name": "items.tsx",
+      "component": "app/ui",
+      "symbols": [
+        {
+          "name": "ItemsForm",
+          "kind": "component",
+          "line": 8,
+          "complexity": 1
+        },
+        {
+          "name": "FrequencyForm",
+          "kind": "component",
+          "line": 40,
+          "complexity": 1
+        },
+        {
+          "name": "itemsRoute",
+          "kind": "function",
+          "line": 72,
+          "complexity": 1
+        },
+        {
+          "name": "TypeForm",
+          "kind": "component",
+          "line": 80,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "ItemsForm",
+          "startLine": 8,
+          "endLine": 37,
+          "complexity": 1
+        },
+        {
+          "name": "FrequencyForm",
+          "startLine": 40,
+          "endLine": 48,
+          "complexity": 1
+        },
+        {
+          "name": "FrequencyRadios",
+          "startLine": 50,
+          "endLine": 58,
+          "complexity": 1
+        },
+        {
+          "name": "FrequencyRadio",
+          "startLine": 60,
+          "endLine": 69,
+          "complexity": 1
+        },
+        {
+          "name": "itemsRoute",
+          "startLine": 72,
+          "endLine": 77,
+          "complexity": 1
+        },
+        {
+          "name": "TypeForm",
+          "startLine": 80,
+          "endLine": 91,
+          "complexity": 1
+        },
+        {
+          "name": "TypeBox",
+          "startLine": 93,
+          "endLine": 100,
+          "complexity": 1
+        },
+        {
+          "name": "ItemField",
+          "startLine": 102,
+          "endLine": 110,
+          "complexity": 1
+        },
+        {
+          "name": "StockNote",
+          "startLine": 112,
+          "endLine": 117,
+          "complexity": 2
+        }
+      ]
+    },
+    {
+      "id": "app/ui/shell.tsx",
+      "name": "shell.tsx",
+      "component": "app/ui",
+      "symbols": [
+        {
+          "name": "Shell",
+          "kind": "component",
+          "line": 5,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "Shell",
+          "startLine": 5,
+          "endLine": 17,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/ui/summary.tsx",
+      "name": "summary.tsx",
+      "component": "app/ui",
+      "symbols": [
+        {
+          "name": "OrderLines",
+          "kind": "component",
+          "line": 13,
+          "complexity": 1
+        },
+        {
+          "name": "PriceBreakdown",
+          "kind": "component",
+          "line": 24,
+          "complexity": 2
+        },
+        {
+          "name": "Following",
+          "kind": "component",
+          "line": 69,
+          "complexity": 2
+        },
+        {
+          "name": "RevisedDates",
+          "kind": "component",
+          "line": 82,
+          "complexity": 1
+        },
+        {
+          "name": "EditedSummary",
+          "kind": "component",
+          "line": 94,
+          "complexity": 1
+        }
+      ],
+      "functions": [
+        {
+          "name": "OrderLines",
+          "startLine": 13,
+          "endLine": 21,
+          "complexity": 1
+        },
+        {
+          "name": "PriceBreakdown",
+          "startLine": 24,
+          "endLine": 41,
+          "complexity": 2
+        },
+        {
+          "name": "LineItem",
+          "startLine": 43,
+          "endLine": 50,
+          "complexity": 1
+        },
+        {
+          "name": "LinePrice",
+          "startLine": 52,
+          "endLine": 57,
+          "complexity": 2
+        },
+        {
+          "name": "PriceRow",
+          "startLine": 59,
+          "endLine": 66,
+          "complexity": 1
+        },
+        {
+          "name": "Following",
+          "startLine": 69,
+          "endLine": 79,
+          "complexity": 2
+        },
+        {
+          "name": "RevisedDates",
+          "startLine": 82,
+          "endLine": 91,
+          "complexity": 1
+        },
+        {
+          "name": "EditedSummary",
+          "startLine": 94,
+          "endLine": 103,
+          "complexity": 1
+        }
+      ]
+    },
+    {
+      "id": "app/view-models.ts",
+      "name": "view-models.ts",
+      "component": "app",
+      "symbols": [
+        {
+          "name": "PriceView",
+          "kind": "type",
+          "line": 1
+        },
+        {
+          "name": "LineView",
+          "kind": "type",
+          "line": 10
+        },
+        {
+          "name": "TypeOption",
+          "kind": "type",
+          "line": 16
+        },
+        {
+          "name": "ItemRow",
+          "kind": "type",
+          "line": 21
+        },
+        {
+          "name": "ItemsView",
+          "kind": "type",
+          "line": 29
+        },
+        {
+          "name": "FollowingView",
+          "kind": "type",
+          "line": 37
+        },
+        {
+          "name": "DateView",
+          "kind": "type",
+          "line": 42
+        },
+        {
+          "name": "FrequencyOption",
+          "kind": "type",
+          "line": 49
+        },
+        {
+          "name": "FrequencyView",
+          "kind": "type",
+          "line": 56
+        },
+        {
+          "name": "ReviewView",
+          "kind": "type",
+          "line": 60
+        },
+        {
+          "name": "TypeView",
+          "kind": "type",
+          "line": 74
+        },
+        {
+          "name": "DashboardView",
+          "kind": "type",
+          "line": 83
+        },
+        {
+          "name": "RescheduleView",
+          "kind": "type",
+          "line": 112
+        },
+        {
+          "name": "SkipOption",
+          "kind": "type",
+          "line": 116
+        },
+        {
+          "name": "SkipView",
+          "kind": "type",
+          "line": 121
+        },
+        {
+          "name": "ChangeDateView",
+          "kind": "type",
+          "line": 126
+        },
+        {
+          "name": "ChangedView",
+          "kind": "type",
+          "line": 135
+        },
+        {
+          "name": "EditedView",
+          "kind": "type",
+          "line": 146
+        },
+        {
+          "name": "RescheduledView",
+          "kind": "type",
+          "line": 154
+        },
+        {
+          "name": "HomeView",
+          "kind": "type",
+          "line": 162
+        },
+        {
+          "name": "ConfirmationView",
+          "kind": "type",
+          "line": 166
+        },
+        {
+          "name": "ObserveRow",
+          "kind": "type",
+          "line": 175
+        },
+        {
+          "name": "ObserveView",
+          "kind": "type",
+          "line": 180
+        }
+      ],
+      "functions": []
+    },
+    {
+      "id": "playwright.config.ts",
+      "name": "playwright.config.ts",
+      "component": "",
+      "symbols": [
+        {
+          "name": "default",
+          "kind": "variable",
+          "line": 28
+        }
+      ],
+      "functions": []
+    },
+    {
+      "id": "react-router.config.ts",
+      "name": "react-router.config.ts",
+      "component": "",
+      "symbols": [
+        {
+          "name": "default",
+          "kind": "variable",
+          "line": 3
+        }
+      ],
+      "functions": []
+    },
+    {
+      "id": "vite.config.ts",
+      "name": "vite.config.ts",
+      "component": "",
+      "symbols": [
+        {
+          "name": "default",
+          "kind": "variable",
+          "line": 4
+        }
+      ],
+      "functions": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "app/domain/address.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/card.ts",
+      "to": "app/domain/civil-date.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/card.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/card.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/change-items.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/change-items.ts",
+      "to": "app/domain/mix.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/change-items.ts",
+      "to": "app/domain/ports.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/change-items.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/change-schedule.ts",
+      "to": "app/domain/change-items.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/change-schedule.ts",
+      "to": "app/domain/civil-date.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/change-schedule.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/change-schedule.ts",
+      "to": "app/domain/mix.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/change-schedule.ts",
+      "to": "app/domain/offer.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/change-schedule.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/civil-date.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/civil-date.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/delivery.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/delivery.ts",
+      "to": "app/domain/mix.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/delivery.ts",
+      "to": "app/domain/offer.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/delivery.ts",
+      "to": "app/domain/ports.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/delivery.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/details.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/details.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/estimate.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/estimate.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/flavours.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/flavours.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/frequency.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/frequency.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/gap.ts",
+      "to": "app/domain/civil-date.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/gap.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/gap.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/ids.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/lock.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/lock.ts",
+      "to": "app/domain/offer.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/lock.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/mix.ts",
+      "to": "app/domain/estimate.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/mix.ts",
+      "to": "app/domain/flavours.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/mix.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/mix.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/offer.ts",
+      "to": "app/domain/civil-date.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/offer.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/offer.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/place-order.ts",
+      "to": "app/domain/details.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/place-order.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/place-order.ts",
+      "to": "app/domain/mix.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/place-order.ts",
+      "to": "app/domain/ports.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/place-order.ts",
+      "to": "app/domain/subscription.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/place-order.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/ports.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/reschedule.ts",
+      "to": "app/domain/civil-date.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/reschedule.ts",
+      "to": "app/domain/gap.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/reschedule.ts",
+      "to": "app/domain/lock.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/reschedule.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/reschedule.ts",
+      "to": "app/domain/offer.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/reschedule.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/settle.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/settle.ts",
+      "to": "app/domain/mix.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/settle.ts",
+      "to": "app/domain/ports.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/settle.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/skip.ts",
+      "to": "app/domain/civil-date.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/skip.ts",
+      "to": "app/domain/delivery.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/skip.ts",
+      "to": "app/domain/gap.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/skip.ts",
+      "to": "app/domain/lock.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/skip.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/skip.ts",
+      "to": "app/domain/offer.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/skip.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/domain/subscription.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/domain/subscription.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/root.tsx",
+      "to": "app/copy.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/root.tsx",
+      "to": "app/ui/shell.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/change-confirmation.tsx",
+      "to": "app/server/change.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/change-confirmation.tsx",
+      "to": "app/ui/summary.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/change-confirmation.tsx",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/routes/change-date.tsx",
+      "to": "app/copy.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/change-date.tsx",
+      "to": "app/server/change.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/change-date.tsx",
+      "to": "app/ui/forms.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/change-date.tsx",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/routes/change-frequency.tsx",
+      "to": "app/server/change.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/change-frequency.tsx",
+      "to": "app/ui/items.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/change-frequency.tsx",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/routes/change-items.tsx",
+      "to": "app/copy.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/change-items.tsx",
+      "to": "app/server/change.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/change-items.tsx",
+      "to": "app/ui/items.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/change-items.tsx",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/routes/checkout-details.tsx",
+      "to": "app/copy.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/checkout-details.tsx",
+      "to": "app/server/checkout.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/checkout-details.tsx",
+      "to": "app/server/configure.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/checkout-details.tsx",
+      "to": "app/ui/forms.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/checkout-payment.tsx",
+      "to": "app/copy.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/checkout-payment.tsx",
+      "to": "app/server/checkout.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/checkout-payment.tsx",
+      "to": "app/server/configure.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/checkout-payment.tsx",
+      "to": "app/ui/forms.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/checkout-review.tsx",
+      "to": "app/copy.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/checkout-review.tsx",
+      "to": "app/server/checkout.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/checkout-review.tsx",
+      "to": "app/ui/forms.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/checkout-review.tsx",
+      "to": "app/ui/summary.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/checkout-review.tsx",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/routes/configure-date.tsx",
+      "to": "app/server/configure.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/configure-date.tsx",
+      "to": "app/ui/forms.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/configure-date.tsx",
+      "to": "app/ui/summary.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/configure-date.tsx",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/routes/configure-frequency.tsx",
+      "to": "app/server/configure.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/configure-frequency.tsx",
+      "to": "app/ui/items.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/configure-frequency.tsx",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/routes/configure-items.tsx",
+      "to": "app/copy.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/configure-items.tsx",
+      "to": "app/server/configure.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/configure-items.tsx",
+      "to": "app/ui/items.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/configure-items.tsx",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/routes/configure-type.tsx",
+      "to": "app/server/configure.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/configure-type.tsx",
+      "to": "app/ui/items.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/configure-type.tsx",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/routes/confirmation.tsx",
+      "to": "app/server/read.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/confirmation.tsx",
+      "to": "app/ui/summary.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/confirmation.tsx",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/routes/dashboard.tsx",
+      "to": "app/copy.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/dashboard.tsx",
+      "to": "app/server/read.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/dashboard.tsx",
+      "to": "app/ui/summary.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/dashboard.tsx",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/routes/edit-confirmation.tsx",
+      "to": "app/server/edit.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/edit-confirmation.tsx",
+      "to": "app/ui/summary.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/edit-confirmation.tsx",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/routes/edit-items.tsx",
+      "to": "app/copy.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/edit-items.tsx",
+      "to": "app/server/edit.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/edit-items.tsx",
+      "to": "app/ui/items.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/edit-items.tsx",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/routes/edit-type.tsx",
+      "to": "app/server/edit.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/edit-type.tsx",
+      "to": "app/ui/items.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/edit-type.tsx",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/routes/home.tsx",
+      "to": "app/copy.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/home.tsx",
+      "to": "app/server/configure.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/home.tsx",
+      "to": "app/server/http.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/home.tsx",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/routes/reschedule-confirmation.tsx",
+      "to": "app/server/reschedule.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/reschedule-confirmation.tsx",
+      "to": "app/ui/summary.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/reschedule-confirmation.tsx",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/routes/reschedule.tsx",
+      "to": "app/copy.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/reschedule.tsx",
+      "to": "app/server/reschedule.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/reschedule.tsx",
+      "to": "app/ui/forms.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/reschedule.tsx",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/routes/skip-confirmation.tsx",
+      "to": "app/server/skip.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/skip-confirmation.tsx",
+      "to": "app/ui/summary.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/skip-confirmation.tsx",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/routes/skip.tsx",
+      "to": "app/server/skip.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/skip.tsx",
+      "to": "app/ui/forms.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/skip.tsx",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/routes/test-capture.tsx",
+      "to": "app/server/seams.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/test-catalogue.tsx",
+      "to": "app/server/seams.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/test-clock.tsx",
+      "to": "app/server/seams.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/test-delivery.tsx",
+      "to": "app/server/seams.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/test-fixture.tsx",
+      "to": "app/server/seams.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/test-observe.tsx",
+      "to": "app/server/read.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/test-observe.tsx",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/routes/test-reset.tsx",
+      "to": "app/server/seams.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/test-status.tsx",
+      "to": "app/server/seams.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/routes/test-stock.tsx",
+      "to": "app/server/seams.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/active.server.ts",
+      "to": "app/domain/change-items.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/active.server.ts",
+      "to": "app/domain/flavours.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/active.server.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/active.server.ts",
+      "to": "app/domain/mix.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/active.server.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/active.server.ts",
+      "to": "app/server/composition.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/active.server.ts",
+      "to": "app/server/http.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/active.server.ts",
+      "to": "app/server/state.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/adapters.server.ts",
+      "to": "app/domain/flavours.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/adapters.server.ts",
+      "to": "app/domain/ids.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/adapters.server.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/adapters.server.ts",
+      "to": "app/domain/ports.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/adapters.server.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/adapters.server.ts",
+      "to": "app/server/state.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/change.server.ts",
+      "to": "app/copy.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/change.server.ts",
+      "to": "app/domain/change-schedule.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/change.server.ts",
+      "to": "app/domain/frequency.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/change.server.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/change.server.ts",
+      "to": "app/domain/mix.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/change.server.ts",
+      "to": "app/server/active.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/change.server.ts",
+      "to": "app/server/form.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/change.server.ts",
+      "to": "app/server/format.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/change.server.ts",
+      "to": "app/server/http.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/change.server.ts",
+      "to": "app/server/present.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/change.server.ts",
+      "to": "app/server/state.server.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/change.server.ts",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/checkout.server.ts",
+      "to": "app/domain/card.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/checkout.server.ts",
+      "to": "app/domain/details.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/checkout.server.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/checkout.server.ts",
+      "to": "app/domain/mix.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/checkout.server.ts",
+      "to": "app/domain/place-order.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/checkout.server.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/checkout.server.ts",
+      "to": "app/server/composition.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/checkout.server.ts",
+      "to": "app/server/guard.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/checkout.server.ts",
+      "to": "app/server/http.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/checkout.server.ts",
+      "to": "app/server/log.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/checkout.server.ts",
+      "to": "app/server/present.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/checkout.server.ts",
+      "to": "app/server/state.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/checkout.server.ts",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/composition.server.ts",
+      "to": "app/domain/delivery.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/composition.server.ts",
+      "to": "app/domain/lock.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/composition.server.ts",
+      "to": "app/domain/place-order.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/composition.server.ts",
+      "to": "app/domain/ports.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/composition.server.ts",
+      "to": "app/domain/project.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/composition.server.ts",
+      "to": "app/domain/settle.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/composition.server.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/composition.server.ts",
+      "to": "app/server/adapters.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/composition.server.ts",
+      "to": "app/server/state.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/configure.server.ts",
+      "to": "app/domain/frequency.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/configure.server.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/configure.server.ts",
+      "to": "app/domain/mix.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/configure.server.ts",
+      "to": "app/domain/offer.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/configure.server.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/configure.server.ts",
+      "to": "app/server/composition.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/configure.server.ts",
+      "to": "app/server/form.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/configure.server.ts",
+      "to": "app/server/guard.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/configure.server.ts",
+      "to": "app/server/http.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/configure.server.ts",
+      "to": "app/server/present.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/configure.server.ts",
+      "to": "app/server/state.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/configure.server.ts",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/edit.server.ts",
+      "to": "app/domain/change-items.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/edit.server.ts",
+      "to": "app/domain/mix.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/edit.server.ts",
+      "to": "app/server/active.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/edit.server.ts",
+      "to": "app/server/form.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/edit.server.ts",
+      "to": "app/server/http.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/edit.server.ts",
+      "to": "app/server/present.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/edit.server.ts",
+      "to": "app/server/state.server.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/edit.server.ts",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/form.server.ts",
+      "to": "app/domain/flavours.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/form.server.ts",
+      "to": "app/domain/mix.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/form.server.ts",
+      "to": "app/domain/ports.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/form.server.ts",
+      "to": "app/server/http.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/format.server.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/format.server.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/format.server.ts",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/guard.server.ts",
+      "to": "app/server/composition.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/guard.server.ts",
+      "to": "app/server/http.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/guard.server.ts",
+      "to": "app/server/state.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/log.server.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/log.server.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/present.server.ts",
+      "to": "app/copy.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/present.server.ts",
+      "to": "app/domain/address.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/present.server.ts",
+      "to": "app/domain/change-items.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/present.server.ts",
+      "to": "app/domain/change-schedule.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/present.server.ts",
+      "to": "app/domain/flavours.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/present.server.ts",
+      "to": "app/domain/lock.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/present.server.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/present.server.ts",
+      "to": "app/domain/mix.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/present.server.ts",
+      "to": "app/domain/offer.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/present.server.ts",
+      "to": "app/domain/ports.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/present.server.ts",
+      "to": "app/domain/reschedule.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/present.server.ts",
+      "to": "app/domain/skip.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/present.server.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/present.server.ts",
+      "to": "app/server/format.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/present.server.ts",
+      "to": "app/server/state.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/present.server.ts",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/read.server.ts",
+      "to": "app/server/composition.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/read.server.ts",
+      "to": "app/server/http.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/read.server.ts",
+      "to": "app/server/present.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/read.server.ts",
+      "to": "app/server/state.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/read.server.ts",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/reschedule.server.ts",
+      "to": "app/domain/gap.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/reschedule.server.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/reschedule.server.ts",
+      "to": "app/domain/reschedule.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/reschedule.server.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/reschedule.server.ts",
+      "to": "app/server/composition.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/reschedule.server.ts",
+      "to": "app/server/http.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/reschedule.server.ts",
+      "to": "app/server/present.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/reschedule.server.ts",
+      "to": "app/server/state.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/reschedule.server.ts",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/seams.server.ts",
+      "to": "app/domain/delivery.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/seams.server.ts",
+      "to": "app/domain/mix.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/seams.server.ts",
+      "to": "app/domain/subscription.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/seams.server.ts",
+      "to": "app/server/composition.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/seams.server.ts",
+      "to": "app/server/http.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/seams.server.ts",
+      "to": "app/server/state.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/skip.server.ts",
+      "to": "app/domain/gap.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/skip.server.ts",
+      "to": "app/domain/skip.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/skip.server.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/skip.server.ts",
+      "to": "app/server/composition.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/skip.server.ts",
+      "to": "app/server/http.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/skip.server.ts",
+      "to": "app/server/present.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/skip.server.ts",
+      "to": "app/server/state.server.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/skip.server.ts",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/state.server.ts",
+      "to": "app/domain/change-schedule.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/server/state.server.ts",
+      "to": "app/domain/flavours.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/state.server.ts",
+      "to": "app/domain/market.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/state.server.ts",
+      "to": "app/domain/mix.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/server/state.server.ts",
+      "to": "app/domain/types.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/ui/forms.tsx",
+      "to": "app/copy.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/ui/items.tsx",
+      "to": "app/copy.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/ui/items.tsx",
+      "to": "app/ui/forms.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/ui/items.tsx",
+      "to": "app/ui/summary.tsx",
+      "kind": "value"
+    },
+    {
+      "from": "app/ui/items.tsx",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    },
+    {
+      "from": "app/ui/shell.tsx",
+      "to": "app/copy.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/ui/summary.tsx",
+      "to": "app/copy.ts",
+      "kind": "value"
+    },
+    {
+      "from": "app/ui/summary.tsx",
+      "to": "app/view-models.ts",
+      "kind": "type"
+    }
+  ]
+}

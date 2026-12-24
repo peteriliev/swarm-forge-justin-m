@@ -94,6 +94,21 @@ describe("apply a delivery event", () => {
     expect(run.saved[1]?.standardWindow).toEqual(run.saved[1]?.window);
   });
 
+  it("starts the next order at the window the customer chose after the cut-off", () => {
+    const run = harness();
+    const chosen = { start: { year: 2021, month: 2, day: 10 }, end: { year: 2021, month: 2, day: 13 }, cutoff: { year: 2021, month: 2, day: 3 } };
+    const locked = { ...order("Dispatched", "Paid"), nextWindow: chosen };
+    applyDeliveryEvent("delivered", locked, subscription("biweekly"), run.deps);
+    expect(run.saved[1]?.window).toEqual(chosen);
+    expect(run.saved[1]?.standardWindow).toEqual(chosen);
+  });
+
+  it("gives the next order the subscription's current frequency", () => {
+    const run = harness();
+    applyDeliveryEvent("delivered", order("Dispatched", "Paid"), subscription("biweekly"), run.deps);
+    expect(run.saved[1]?.frequency).toBe("biweekly");
+  });
+
   it("schedules the next bi-weekly order fourteen days later", () => {
     const run = harness();
     const every = subscription("biweekly");
@@ -205,6 +220,7 @@ function order(
     estimate,
     shipTo: address,
     phone: "07700900123",
+    frequency: "monthly",
     billingAddress: address,
     token: { brand: "Visa", last4: "4242", expiryMonth: 12, expiryYear: 2028 },
     payment,

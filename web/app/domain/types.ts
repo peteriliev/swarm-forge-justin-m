@@ -80,6 +80,8 @@ export type DeliveryOrder = {
   lines: OrderLine[];
   window: DeliveryWindow;
   standardWindow: DeliveryWindow;
+  nextWindow?: DeliveryWindow;
+  frequency: Frequency;
   estimate: Estimate;
   shipTo: Address;
   phone: string;

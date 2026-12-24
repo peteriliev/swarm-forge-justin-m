@@ -153,6 +153,7 @@ function order(status: DeliveryOrder["status"]): DeliveryOrder {
     },
     shipTo: address,
     phone: "07700900123",
+    frequency: "monthly",
     billingAddress: address,
     token: { brand: "Visa", last4: "4242", expiryMonth: 12, expiryYear: 2028 },
   };

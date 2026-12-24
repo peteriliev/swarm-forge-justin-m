@@ -98,6 +98,12 @@ export const ERROR_MAX_SKIP =
   "You've delayed delivery for the maximum of 90 days. Your service needs to resume for a minimum of one delivery before you can skip or reschedule again.";
 export const ERROR_NOT_EDITABLE = "This subscription cannot be changed right now.";
 export const EVENT_ORDER_CHANGED = "order_changed";
+export const ERROR_TERMS_CHANGES = "Accept the terms to save your changes.";
+export const ERROR_DAY_RANGE = "Choose a day between 1 and 28 of the month.";
+export const ERROR_AFTER_CURRENT = "Choose a date after your current delivery.";
+export const MAX_START_DAY = 28;
+export const EVENT_FREQUENCY_CHANGED = "frequency_changed";
+export const EVENT_DATES_CHANGED = "dates_changed";
 export const ERROR_ALREADY_SUBSCRIBED =
   "It looks like you already have a subscription set up. However, if you'd like a change, you can change your order.";
 

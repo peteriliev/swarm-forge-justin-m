@@ -117,3 +117,7 @@ export const OBSERVE_CANCELLED_REASON = "Cancelled order reason";
 
 export const EDIT_PATH = "/edit/type";
 export const SAVE_CHANGES_BUTTON = "Save changes";
+
+export const CHANGE_PATH = "/change/frequency";
+export const LABEL_REGULAR_START_DATE = "Regular start date";
+export const SAVE_SCHEDULE_BUTTON = "Save schedule";

@@ -52,6 +52,7 @@ describe("place order", () => {
     expect(result.delivery.lines).toEqual(result.subscription.standardOrder.lines);
     expect(result.delivery.estimate.totalPence).toBe(18_250);
     expect(result.delivery.standardWindow).toEqual(result.delivery.window);
+    expect(result.delivery.frequency).toBe("monthly");
   });
 
   it("stores the chosen frequency", () => {

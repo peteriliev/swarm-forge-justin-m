@@ -1,6 +1,9 @@
 import {
   CARTONS_FIELD_SUFFIX,
+  ADJUST_LABEL,
   CHANGE_ORDER_LINK,
+  CHANGED_DATES_SENTENCE,
+  CHANGED_FREQUENCY_SENTENCE,
   CONFIRMED_SENTENCE,
   DASHBOARD_HEADING,
   AMOUNT_CHARGED_PREFIX,
@@ -42,6 +45,7 @@ import {
 import { FLAVOURS, flavourBySku, flavoursOfTypes } from "../domain/flavours";
 import { lockedError } from "../domain/lock";
 import { rescheduleRange } from "../domain/reschedule";
+import type { ScheduleChanges } from "../domain/change-schedule";
 import type { SkipOptions } from "../domain/skip";
 import { standardQuantities } from "../domain/change-items";
 import { sameAddress } from "../domain/address";
@@ -67,6 +71,8 @@ import type { CivilDate, DeliveryOrder, DeliveryWindow, Estimate, Frequency, Ord
 import type {
   ConfirmationView,
   DashboardView,
+  ChangeDateView,
+  ChangedView,
   DateView,
   EditedView,
   FollowingView,
@@ -108,6 +114,8 @@ const DASHBOARD_HREF = "/dashboard";
 const RESCHEDULE_HREF = "/reschedule";
 const SKIP_HREF = "/skip";
 const EDIT_HREF = "/edit/type";
+const CHANGE_HREF = "/change/frequency";
+const CHANGE_ITEMS_HREF = "/change/items";
 const LANDING_HREF = "/";
 
 /** Formats the product type checkboxes. */
@@ -251,19 +259,65 @@ export function presentDashboard(subscription: Subscription, delivery: DeliveryO
     heading: DASHBOARD_HEADING,
     status: subscription.status,
     reference: subscription.id,
-    frequencyLabel: CADENCE_COPY[subscription.standardOrder.frequency].label,
+    frequencyLabel: CADENCE_COPY[delivery.frequency].label,
     windowLabel: formatWindow(delivery.window),
     cutoffLabel: formatCutoff(delivery.window.cutoff),
     rescheduleHref: hrefWhen(delivery.status === STATUS_SCHEDULED, RESCHEDULE_HREF),
     editHref: hrefWhen(subscription.status === STATUS_ACTIVE, EDIT_HREF),
+    changeHref: hrefWhen(subscription.status === STATUS_ACTIVE, CHANGE_HREF),
     orderStatusLabel: `${ORDER_STATUS_PREFIX}${delivery.status}`,
     paymentLines: paymentLines(delivery),
     showTotal: !delivery.snapshot || delivery.payment !== PAID,
     notices: orderNotices(delivery),
-    following: presentFollowing(delivery.standardWindow, subscription.standardOrder.frequency),
+    following: presentFollowing(delivery.standardWindow, delivery.frequency),
     lines: lineViews(priced(delivery).lines),
     prices: priceView(priced(delivery).estimate),
   };
+}
+
+/** Formats the date step of the change flow. */
+export function presentChangeDate(frequency: Frequency, start: string): ChangeDateView {
+  return {
+    startValue: start,
+    laterLabel: CADENCE_COPY[frequency].later,
+    adjustHref: CHANGE_ITEMS_HREF,
+    adjustLabel: ADJUST_LABEL,
+    termsLabel: TERMS_CHECKBOX,
+    termsValue: TERMS_VERSION,
+  };
+}
+
+/** Formats the saved schedule: the sentences for what changed, the new window, lines and estimate. */
+export function presentChanged(
+  subscription: Subscription,
+  changes: ScheduleChanges,
+  price: PriceLookup,
+): ChangedView {
+  const standard = subscription.standardOrder;
+  return {
+    sentences: changeSentences(changes),
+    cadenceLabel: CADENCE_COPY[standard.frequency].label,
+    windowLabel: formatWindow(standard.window),
+    cutoffLabel: formatCutoff(standard.window.cutoff),
+    lines: lineViews(standard.lines),
+    prices: priceView(mixEstimate(standardQuantities(standard.lines), price)),
+    dashboardLabel: DASHBOARD_LINK,
+    dashboardHref: DASHBOARD_HREF,
+  };
+}
+
+function changeSentences(changes: ScheduleChanges): string[] {
+  const sentences: string[] = [];
+  if (changes.frequency) {
+    sentences.push(CHANGED_FREQUENCY_SENTENCE);
+  }
+  if (changes.dates) {
+    sentences.push(CHANGED_DATES_SENTENCE);
+  }
+  if (sentences.length === 0) {
+    sentences.push(EDITED_SENTENCE);
+  }
+  return sentences;
 }
 
 /** Formats the standard order after an edit: its lines and today's estimate. */

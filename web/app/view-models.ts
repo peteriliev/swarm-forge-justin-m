@@ -27,6 +27,7 @@ export type ItemRow = {
 };
 
 export type ItemsView = {
+  notice?: string;
   rows: ItemRow[];
   countLabel: string;
   lines: LineView[];
@@ -98,6 +99,7 @@ export type DashboardView =
       cutoffLabel: string;
       rescheduleHref?: string;
       editHref?: string;
+      changeHref?: string;
       orderStatusLabel: string;
       paymentLines: string[];
       showTotal: boolean;
@@ -120,6 +122,26 @@ export type SkipView =
   | { kind: "locked"; message: string }
   | { kind: "exhausted"; notes: string[] }
   | { kind: "choices"; warning?: string; options: SkipOption[]; buttonLabel: string };
+
+export type ChangeDateView = {
+  startValue: string;
+  laterLabel: string;
+  adjustHref: string;
+  adjustLabel: string;
+  termsLabel: string;
+  termsValue: string;
+};
+
+export type ChangedView = {
+  sentences: string[];
+  cadenceLabel: string;
+  windowLabel: string;
+  cutoffLabel: string;
+  lines: LineView[];
+  prices: PriceView;
+  dashboardLabel: string;
+  dashboardHref: string;
+};
 
 export type EditedView = {
   sentence: string;

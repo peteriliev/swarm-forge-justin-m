@@ -1,27 +1,18 @@
-import { changeItems, standardQuantities } from "../domain/change-items";
-import { flavourBySku } from "../domain/flavours";
-import { STATUS_ACTIVE } from "../domain/market";
+import { changeItems } from "../domain/change-items";
 import { normalizeTypes, pruneQuantities, validateTypes } from "../domain/mix";
-import type { DeliveryOrder, Subscription } from "../domain/types";
 import type { EditedView, ItemsView, TypeView } from "../view-models";
-import { getShop, projectNow, type Shop } from "./composition.server";
+import { requireActive, standardMix, type ActiveCustomer } from "./active.server";
 import { quantitiesFrom, typesFrom } from "./form.server";
-import { formText, readCustomerId, redirectSeeOther } from "./http.server";
+import { formText, redirectSeeOther } from "./http.server";
 import { presentEdited, presentItems, presentTypes } from "./present.server";
-import { findDelivery, findSubscription, type EditDraft } from "./state.server";
+import { type EditDraft } from "./state.server";
 
-const DASHBOARD_PATH = "/dashboard";
 const ITEMS_PATH = "/edit/items";
 const CONFIRMATION_PATH = "/edit/confirmation";
 const INTENT_FIELD = "intent";
 const INTENT_UPDATE = "update";
 
-type Editing = {
-  shop: Shop;
-  customerId: string;
-  subscription: Subscription;
-  open: DeliveryOrder | undefined;
-};
+type Editing = ActiveCustomer;
 
 /** Starts an edit: seeds the edit draft from the standard order and shows the types. */
 export function editTypePage(request: Request): TypeView {
@@ -74,20 +65,11 @@ export function editedPage(request: Request): EditedView {
 }
 
 function requireEditing(request: Request): Editing {
-  const shop = getShop();
-  projectNow(shop);
-  const customerId = readCustomerId(request);
-  const subscription = findSubscription(shop.state, customerId);
-  if (!customerId || !subscription || subscription.status !== STATUS_ACTIVE) {
-    throw redirectSeeOther(DASHBOARD_PATH);
-  }
-  return { shop, customerId, subscription, open: findDelivery(shop.state, subscription.id) };
+  return requireActive(request);
 }
 
 function seedDraft(editing: Editing): EditDraft {
-  const quantities = standardQuantities(editing.subscription.standardOrder.lines);
-  const types = Object.keys(quantities).map((sku) => flavourBySku(sku)?.type ?? "");
-  const draft = { types: normalizeTypes(types), quantities };
+  const draft = standardMix(editing.subscription);
   editing.shop.state.editDrafts.set(editing.customerId, draft);
   return draft;
 }

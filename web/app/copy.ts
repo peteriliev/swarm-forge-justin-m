@@ -65,6 +65,16 @@ export const EDIT_LINK = "Edit order";
 export const SAVE_CHANGES = "Save changes";
 export const EDITED_SENTENCE =
   "You have successfully changed your next and all future orders. Please see below for details.";
+export const CHANGE_LINK = "Edit frequency and dates";
+export const START_DATE_LABEL = "Regular start date";
+export const ADJUST_LABEL = "Adjust quantities";
+export const SAVE_SCHEDULE = "Save schedule";
+export const BIWEEKLY_BLOCKED =
+  "To proceed with a delivery frequency of every two weeks, you must reduce your order to a total of two cartons.";
+export const CHANGED_DATES_SENTENCE =
+  "You have successfully changed the dates of your regular delivery. Please see below for details.";
+export const CHANGED_FREQUENCY_SENTENCE =
+  "You have successfully changed the frequency of your regular delivery.";
 export const LABEL_FULL_NAME = "Full name";
 export const LABEL_PHONE = "Phone";
 export const LABEL_ADDRESS_LINE_1 = "Address line 1";
