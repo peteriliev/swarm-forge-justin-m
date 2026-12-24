@@ -30,6 +30,7 @@ export type Draft = {
   phone?: string;
   address?: Address;
   token?: CardToken;
+  reactivating?: boolean;
 };
 
 export type EditDraft = {
@@ -62,6 +63,7 @@ export type ShopState = {
   captureAmounts: number[];
   captureTokens: PaymentToken[];
   detailsChanges: Map<string, DetailsChange>;
+  reactivated: Set<string>;
   captureMode: CaptureMode;
   prices: Map<string, UnitPrice>;
   deliveryQueue: string[];
@@ -87,6 +89,7 @@ export function createState(): ShopState {
     captureAmounts: [],
     captureTokens: [],
     detailsChanges: new Map(),
+    reactivated: new Set(),
     captureMode: MODE_APPROVE,
     prices: new Map(FLAVOURS.map((flavour) => [flavour.sku, listPrice(flavour.sku)])),
     deliveryQueue: [],
@@ -113,6 +116,7 @@ export function resetState(state: ShopState): void {
   state.captureAmounts = fresh.captureAmounts;
   state.captureTokens = fresh.captureTokens;
   state.detailsChanges = fresh.detailsChanges;
+  state.reactivated = fresh.reactivated;
   state.captureMode = fresh.captureMode;
   state.prices = fresh.prices;
   state.deliveryQueue = fresh.deliveryQueue;

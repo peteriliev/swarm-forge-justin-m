@@ -1,5 +1,6 @@
 import { useLoaderData } from "react-router";
 import { confirmationPage } from "../server/read.server";
+import { FieldError } from "../ui/forms";
 import { Confirmed, PriceBreakdown } from "../ui/summary";
 import type { ConfirmationView } from "../view-models";
 
@@ -16,6 +17,7 @@ export default function Confirmation() {
       dashboardHref={page.dashboardHref}
       dashboardLabel={page.dashboardLabel}
     >
+      <FieldError message={page.note} />
       <p>{page.reference}</p>
       <PriceBreakdown prices={page.prices} />
     </Confirmed>

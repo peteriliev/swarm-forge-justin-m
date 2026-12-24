@@ -94,7 +94,7 @@ export type DeliveryOrder = {
   phone: string;
   billingAddress: Address;
   token: PaymentToken;
-  reason?: "skip" | "pause" | "cancel";
+  reason?: "skip" | "pause" | "cancel" | "reactivate";
   payment?: PaymentState;
   snapshot?: PriceSnapshot;
 };

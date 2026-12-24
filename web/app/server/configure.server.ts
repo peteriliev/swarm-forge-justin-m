@@ -5,7 +5,7 @@ import { defaultQuantities, normalizeTypes, pruneQuantities, validateMix, valida
 import type { Frequency } from "../domain/types";
 import type { DateView, FrequencyView, ItemsView, TypeView } from "../view-models";
 import { getShop, projectNow } from "./composition.server";
-import { refuseSecond } from "./guard.server";
+import { reactivating, refuseSecond } from "./guard.server";
 import { quantitiesFrom, typesFrom } from "./form.server";
 import { formText, readCustomerId, redirectSeeOther, requireCustomer } from "./http.server";
 import {
@@ -44,7 +44,8 @@ export function prepareStep(request: Request): Response | Record<string, never> 
 export function typePage(request: Request): TypeView {
   const shop = getShop();
   projectNow(shop);
-  if (findSubscription(shop.state, readCustomerId(request))) {
+  const customerId = readCustomerId(request);
+  if (findSubscription(shop.state, customerId) && !reactivating(shop, customerId)) {
     return presentBlockedConfigurator();
   }
   return presentTypes(draftTypes(draftOf(request)));

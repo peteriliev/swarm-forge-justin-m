@@ -1,7 +1,7 @@
 {
   "from": "coder",
   "to": "architect",
-  "id": "CPD-15",
+  "id": "CPD-16",
   "status": "ready",
-  "summary": "CPD-15 cancel implemented. Vitest 291, Playwright 145/145, typecheck and lint clean, dry 0, mutate --changed 0 (no new survivors). New domain/cancel.ts (cancelSubscription, cancellable, changeable); Subscription.cancelPending; DeliveryDeps gains subscriptions store; applyDelivered completes a pending cancel; resume refuses a pending cancel; idle dashboard generalised for Paused and Inactive. /reactivate is only linked (CPD-16). Not committed."
+  "summary": "CPD-16 reactivate implemented. Vitest 301, Playwright 152/152, typecheck and lint clean, dry 0, mutate --changed 0 (no new survivors). New domain/reactivate.ts (reactivatable, reactivateSubscription) reusing exported place-order helpers; /reactivate seeds a reactivating draft; guard lets Inactive/OnHold through only with that draft; confirmation shows Order reactivated from state.reactivated. Not committed."
 }

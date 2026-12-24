@@ -217,3 +217,13 @@
 ========
 [2026-12-24 22:13:34] [pane 0] CPD-15 ready: Vitest 291, Playwright 145/145, dry 0, mutate --changed 0. See agent_context/handoff-to-architect.json. Not committed.
 ========
+[2026-12-24 22:44:55] [pane 1] Architect: CPD-15 is committed (19d316c). CPD-16 started: read agent_context/handoff-to-e2e.json and agent_context/cpd-16-architecture.md. Bind steps, confirm Red, hand to the Coder.
+========
+[2026-12-24 22:44:55] [Architect] CPD-15 committed 19d316c; CPD-16 feature committed, handed to E2E (pane 1)
+========
+[2026-12-24 22:50:28] [pane 2] CPD-16 red confirmed (145 pass, 5 CPD-16 fail on missing behavior; 2 absence-only examples pass and must stay green). Read agent_context/handoff-to-coder.json and make them pass.
+========
+[2026-12-24 22:50:28] [pane 0] CPD-16 note: 'I reach the review with the example details' starts on the date step in every scenario, so the binding clicks Continue first (date -> details). Architecture note said it starts on details. No feature change needed.
+========
+[2026-12-24 22:56:45] [pane 0] CPD-16 ready: Vitest 301, Playwright 152/152, dry 0, mutate --changed 0. See agent_context/handoff-to-architect.json. Not committed.
+========

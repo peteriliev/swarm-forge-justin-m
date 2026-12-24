@@ -2,11 +2,11 @@ import { EVENT_CONFIRMED } from "../domain/market";
 import type { Subscription } from "../domain/types";
 
 /** Writes the allow-listed confirmation line. It has no address, phone, or card field. */
-export function logConfirmed(subscription: Subscription): void {
+export function logConfirmed(subscription: Subscription, event: string = EVENT_CONFIRMED): void {
   const line = {
     customerId: subscription.customerId,
     subscriptionId: subscription.id,
-    event: EVENT_CONFIRMED,
+    event,
     status: subscription.status,
   };
   console.log(JSON.stringify(line));

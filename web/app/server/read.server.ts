@@ -26,7 +26,7 @@ export function confirmationPage(reference: string): ConfirmationView {
   if (!subscription || !delivery) {
     throw redirectSeeOther(DASHBOARD_PATH);
   }
-  return presentConfirmation(subscription, delivery);
+  return presentConfirmation(subscription, delivery, shop.state.reactivated.has(subscription.id));
 }
 
 /** Shows this customer's subscription, or the promo when they have none. */

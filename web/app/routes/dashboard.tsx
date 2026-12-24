@@ -1,5 +1,5 @@
 import { Link, useLoaderData } from "react-router";
-import { CHANGE_LINK, DETAILS_LINK, EDIT_LINK, REACTIVATE_LINK, RESUME_BUTTON, RESCHEDULE_LINK } from "../copy";
+import { CHANGE_LINK, DETAILS_LINK, EDIT_LINK, REACTIVATE_LINK, REACTIVATE_ONHOLD_LINK, RESUME_BUTTON, RESCHEDULE_LINK } from "../copy";
 import { FieldError, OptionalLink } from "../ui/forms";
 import { dashboardPage } from "../server/read.server";
 import { Following, OrderLines, PriceBreakdown } from "../ui/summary";
@@ -43,6 +43,7 @@ function FilledDashboard({ page }: { page: FilledDashboardView }) {
       <OptionalLink href={page.changeHref} label={CHANGE_LINK} />
       <OptionalLink href={page.detailsHref} label={DETAILS_LINK} />
       <ResumeForm href={page.resumeHref} />
+      <OptionalLink href={page.reactivateHref} label={REACTIVATE_ONHOLD_LINK} />
       <p>{page.orderStatusLabel}</p>
       <FieldError message={page.cardWarning} />
       {page.paymentLines.map((line) => (

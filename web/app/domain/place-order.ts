@@ -84,7 +84,8 @@ function alreadySubscribed(
   return { ok: false, error: ERROR_ALREADY_SUBSCRIBED };
 }
 
-function rejectCommand(command: PlaceOrderCommand): string | undefined {
+/** Shared with reactivation. */
+export function rejectCommand(command: PlaceOrderCommand): string | undefined {
   const detailsError = firstDetailsError(toDetails(command));
   if (detailsError) {
     return detailsError;
@@ -119,7 +120,8 @@ function commitOrder(command: PlaceOrderCommand, deps: PlaceOrderDeps): PlaceOrd
   return { ok: true, subscription, delivery, profile };
 }
 
-function buildSubscription(
+/** Shared with reactivation. */
+export function buildSubscription(
   command: PlaceOrderCommand,
   id: string,
   lines: OrderLine[],
@@ -138,7 +140,8 @@ function buildSubscription(
   };
 }
 
-function buildDelivery(
+/** Shared with reactivation. */
+export function buildDelivery(
   command: PlaceOrderCommand,
   subscription: Subscription,
   id: string,
@@ -161,7 +164,8 @@ function buildDelivery(
   };
 }
 
-function buildProfile(command: PlaceOrderCommand): CustomerProfile {
+/** Shared with reactivation. */
+export function buildProfile(command: PlaceOrderCommand): CustomerProfile {
   return {
     customerId: command.customerId,
     fullName: command.fullName,

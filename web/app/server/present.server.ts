@@ -1,6 +1,8 @@
 import {
   CARTONS_FIELD_SUFFIX,
   ADJUST_LABEL,
+  REACTIVATED_HEADING,
+  REACTIVATED_SENTENCE,
   PAUSED_IDLE_MESSAGE,
   CANCELLED_MESSAGE,
   CANCEL_PENDING_NOTICE,
@@ -68,6 +70,7 @@ import {
   METHOD_NONE,
   STATUS_NONE,
   STATUS_INACTIVE,
+  STATUS_ON_HOLD,
   STATUS_PAUSED,
   STATUS_DELIVERED,
   STATUS_DISPATCHED,
@@ -309,6 +312,7 @@ export function presentDashboard(
     changeHref: valueWhen(changeable(subscription), CHANGE_HREF),
     detailsHref: DETAILS_HREF,
     resumeHref: valueWhen(resumable(subscription), RESUME_HREF),
+    reactivateHref: valueWhen(subscription.status === STATUS_ON_HOLD, REACTIVATE_HREF),
     cardWarning: valueWhen(cardDue, CARD_EXPIRY_WARNING),
     orderStatusLabel: `${ORDER_STATUS_PREFIX}${delivery.status}`,
     paymentLines: paymentLines(delivery),
@@ -481,10 +485,12 @@ function orderNotices(delivery: DeliveryOrder): string[] {
 export function presentConfirmation(
   subscription: Subscription,
   delivery: DeliveryOrder,
+  reactivated: boolean,
 ): ConfirmationView {
   return {
-    heading: ORDER_CONFIRMED,
-    sentence: CONFIRMED_SENTENCE,
+    heading: reactivated ? REACTIVATED_HEADING : ORDER_CONFIRMED,
+    sentence: reactivated ? REACTIVATED_SENTENCE : CONFIRMED_SENTENCE,
+    note: valueWhen(reactivated, `A confirmation would be sent to ${subscription.customerId}@example.com.`),
     reference: subscription.id,
     prices: priceView(delivery.estimate),
     dashboardLabel: DASHBOARD_LINK,

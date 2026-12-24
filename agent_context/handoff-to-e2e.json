@@ -2,8 +2,8 @@
   "from": "architect",
   "to": "e2e-interpreter",
   "status": "pending",
-  "id": "CPD-15",
-  "feature": "features/cpd-15-cancel.feature",
-  "summary": "CPD-15 cancel without a fee. Bind the new steps and confirm the CPD-15 scenarios fail for missing behavior.",
-  "instructions": "Read agent_context/cpd-15-architecture.md and features/cpd-15-cancel.feature. Add cpd-15 to web/playwright.config.ts and bind the new phrases (I open the cancel page, I confirm the cancellation, the cancellation pending flag is, the outbox count of ... is ...) in web/tests/steps only. Do not edit any feature file or web/app. CPD-01..14 and CPD-10 (136 scenarios) must stay green. Run cd web && mise exec -- npm run test:e2e and confirm CPD-15 scenarios fail because behavior is missing, not because a step is unbound. 'the outbox count of' must count whole entries of the Outbox observe row (split on whitespace), so 'cancelled' does not match another word. Reuse existing steps; if one asserts something that contradicts the feature, report it to pane 0 instead of editing the feature. Then write agent_context/handoff-to-coder.json (status pending, id CPD-15, red summary, page_contract with exact labels, button names, texts and routes) and run ./swarmforge notify 2."
+  "id": "CPD-16",
+  "feature": "features/cpd-16-reactivate.feature",
+  "summary": "CPD-16 reactivate by configuring again. Bind the new steps and confirm the CPD-16 scenarios fail for missing behavior.",
+  "instructions": "Read agent_context/cpd-16-architecture.md and features/cpd-16-reactivate.feature. Add cpd-16 to web/playwright.config.ts and bind the two new phrases (I open the reactivate page, I reach the review with the example details) in web/tests/steps only. Do not edit any feature file or web/app. CPD-01..15 (145 scenarios) must stay green. Run cd web && mise exec -- npm run test:e2e and confirm CPD-16 scenarios fail because behavior is missing, not because a step is unbound. 'I reach the review with the example details' starts on the checkout details page (after the date step's Continue) and ends on /checkout/review; reuse fillDelivery and fillCard and keep the 'entered' bookkeeping so the observe-page secrets guard still works. If an existing step asserts something that contradicts the feature (for example a URL), report it to pane 0 instead of editing the feature. Then write agent_context/handoff-to-coder.json (status pending, id CPD-16, red summary, page_contract with exact labels, link names, texts and routes) and run ./swarmforge notify 2."
 }

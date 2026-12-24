@@ -115,6 +115,7 @@ export type FilledDashboardView = {
   changeHref?: string;
   detailsHref: string;
   resumeHref?: string;
+  reactivateHref?: string;
   cardWarning?: string;
   orderStatusLabel: string;
   paymentLines: string[];
@@ -184,6 +185,7 @@ export type HomeView = {
 export type ConfirmationView = {
   heading: string;
   sentence: string;
+  note?: string;
   reference: string;
   prices: PriceView;
   dashboardLabel: string;

@@ -148,3 +148,5 @@ export const CANCEL_PATH = "/cancel";
 export const CONFIRM_CANCEL_BUTTON = "Yes, please cancel";
 export const OBSERVE_CANCELLATION_PENDING = "Cancellation pending";
 export const OUTBOX_ENTRY_SEPARATOR = /[\s,]+/;
+
+export const REACTIVATE_PATH = "/reactivate";

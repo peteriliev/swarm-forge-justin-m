@@ -1,19 +1,20 @@
-import { placeOrder } from "../domain/place-order";
+import { placeOrder, type PlaceOrderCommand, type PlaceOrderResult } from "../domain/place-order";
+import { reactivateSubscription } from "../domain/reactivate";
 import type { Address, DeliveryWindow, Frequency, CardToken } from "../domain/types";
 import { validateDetails } from "../domain/details";
 import { mixEstimate, mixLines, type Quantities } from "../domain/mix";
 import { tokeniseCard } from "../domain/card";
-import { ERROR_CARD, MARKETING_YES } from "../domain/market";
+import { ERROR_CARD, EVENT_CONFIRMED, EVENT_REACTIVATED, MARKETING_YES } from "../domain/market";
 import type { DetailsErrors } from "../domain/types";
 import type { ReviewView } from "../view-models";
-import { getShop, placeOrderDeps, projectNow } from "./composition.server";
+import { getShop, placeOrderDeps, projectNow, type Shop } from "./composition.server";
 import { refuseSecond } from "./guard.server";
 import { formText, redirectSeeOther, requireCustomer } from "./http.server";
 import { textFields } from "./form.server";
 import { logConfirmed } from "./log.server";
 import { presentReview } from "./present.server";
 import type { Draft } from "./state.server";
-import { draftFrequency, draftQuantities, ensureDraft } from "./state.server";
+import { draftFrequency, draftQuantities, ensureDraft, findSubscription, listOrders } from "./state.server";
 
 const DATE_PATH = "/configure/date";
 const DETAILS_PATH = "/checkout/details";
@@ -97,13 +98,26 @@ export async function submitOrder(request: Request): Promise<PaymentResult> {
   const customerId = requireCustomer(request);
   const draft = requireComplete(shop.state.drafts.get(customerId));
   const form = await request.formData();
-  const result = placeOrder(commandFrom(draft, form), placeOrderDeps(shop));
+  const result = runOrder(shop, commandFrom(draft, form), shop.state.drafts.get(customerId));
   if (!result.ok) {
     return { error: result.error };
   }
-  logConfirmed(result.subscription);
+  logConfirmed(result.subscription, shop.state.reactivated.has(result.subscription.id) ? EVENT_REACTIVATED : EVENT_CONFIRMED);
   shop.state.drafts.delete(customerId);
   return redirectSeeOther(`/confirmation/${result.subscription.id}`);
+}
+
+function runOrder(shop: Shop, command: PlaceOrderCommand, draft: Draft | undefined): PlaceOrderResult {
+  const existing = findSubscription(shop.state, command.customerId);
+  if (existing && draft?.reactivating) {
+    const orders = listOrders(shop.state, existing.id);
+    const result = reactivateSubscription(existing, orders, command, placeOrderDeps(shop));
+    if (result.ok) {
+      shop.state.reactivated.add(existing.id);
+    }
+    return result;
+  }
+  return placeOrder(command, placeOrderDeps(shop));
 }
 
 const DETAIL_FIELDS = ["fullName", "phone", "addressLine1", "addressLine2", "city", "postcode"] as const;

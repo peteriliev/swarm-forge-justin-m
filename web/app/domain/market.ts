@@ -122,6 +122,8 @@ export const METHOD_NONE = "None" as const;
 export const WARNING_DAYS = 30;
 export const LAST_DAY_OFFSET = -1;
 
+export const REACTIVATE_REASON = "reactivate" as const;
+export const EVENT_REACTIVATED = "reactivated";
 export const CANCEL_REASON = "cancel" as const;
 export const EVENT_CANCELLED = "cancelled";
 export const PAUSE_REASON = "pause" as const;
