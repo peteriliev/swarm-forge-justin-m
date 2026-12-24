@@ -106,3 +106,10 @@ export const SAVE_BILLING = "Save billing address";
 export const PAYMENT_CHANGED_SENTENCE = "You have successfully changed your payment details.";
 export const CARD_EXPIRY_WARNING =
   "Your payment card is due to expire soon. Please update your payment details.";
+export const PAUSE_LINK = "Pause subscription";
+export const PAUSE_WARNING =
+  "Your next delivery will be cancelled and no new delivery will be scheduled until you resume.";
+export const PAUSE_BUTTON = "Confirm pause";
+export const PAUSED_SENTENCE = "Your subscription is paused.";
+export const RESUME_BUTTON = "Resume subscription";
+export const PAUSED_IDLE_MESSAGE = "No delivery is scheduled while your subscription is paused.";

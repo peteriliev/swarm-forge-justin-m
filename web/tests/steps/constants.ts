@@ -139,3 +139,7 @@ export const OBSERVE_OPEN_ORDER_PAYMENT = "Open order payment method";
 export const OBSERVE_LAST_CAPTURED_PAYMENT = "Last captured payment method";
 export const OBSERVE_PROFILE_BILLING = "Profile billing address";
 export const OBSERVE_OPEN_ORDER_BILLING = "Open order billing address";
+
+export const PAUSE_PATH = "/pause";
+export const CONFIRM_PAUSE_BUTTON = "Confirm pause";
+export const RESUME_BUTTON = "Resume subscription";

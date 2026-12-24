@@ -80,36 +80,51 @@ export type TypeView =
       changeHref: string;
     };
 
-export type DashboardView =
-  | {
-      empty: true;
-      heading: string;
-      message: string;
-      promoHeading: string;
-      promoLabel: string;
-      promoHref: string;
-    }
-  | {
-      empty: false;
-      heading: string;
-      status: string;
-      reference: string;
-      frequencyLabel: string;
-      windowLabel: string;
-      cutoffLabel: string;
-      rescheduleHref?: string;
-      editHref?: string;
-      changeHref?: string;
-      detailsHref: string;
-      cardWarning?: string;
-      orderStatusLabel: string;
-      paymentLines: string[];
-      showTotal: boolean;
-      notices: string[];
-      following?: FollowingView;
-      lines: LineView[];
-      prices: PriceView;
-    };
+export type EmptyDashboardView = {
+  empty: true;
+  heading: string;
+  message: string;
+  promoHeading: string;
+  promoLabel: string;
+  promoHref: string;
+};
+
+export type IdleDashboardView = {
+  empty: false;
+  idle: true;
+  heading: string;
+  status: string;
+  frequencyLabel: string;
+  message: string;
+  detailsHref: string;
+  resumeHref: string;
+};
+
+export type FilledDashboardView = {
+  empty: false;
+  idle?: false;
+  heading: string;
+  status: string;
+  reference: string;
+  frequencyLabel: string;
+  windowLabel: string;
+  cutoffLabel: string;
+  rescheduleHref?: string;
+  editHref?: string;
+  changeHref?: string;
+  detailsHref: string;
+  resumeHref?: string;
+  cardWarning?: string;
+  orderStatusLabel: string;
+  paymentLines: string[];
+  showTotal: boolean;
+  notices: string[];
+  following?: FollowingView;
+  lines: LineView[];
+  prices: PriceView;
+};
+
+export type DashboardView = EmptyDashboardView | IdleDashboardView | FilledDashboardView;
 
 export type RescheduleView =
   | { form: true; rangeLabel: string; skipHref: string; skipLabel: string }
@@ -201,6 +216,7 @@ export type DetailsView = {
   billingLines: string[];
   paymentHref: string;
   billingHref: string;
+  pauseHref?: string;
 };
 
 export type DetailsFormView = {
@@ -219,6 +235,17 @@ export type PaymentFormView = {
 export type DetailsDoneView = {
   sentence: string;
   lines: string[];
+  dashboardLabel: string;
+  dashboardHref: string;
+};
+
+export type PauseView = {
+  sentence: string;
+  buttonLabel: string;
+};
+
+export type PausedView = {
+  sentence: string;
   dashboardLabel: string;
   dashboardHref: string;
 };

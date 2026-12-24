@@ -3,6 +3,7 @@ import { lockIfDue } from "../domain/lock";
 import { settleOrder } from "../domain/settle";
 import type { DeliveryOrder } from "../domain/types";
 import { projectSubscription } from "../domain/project";
+import type { PauseDeps } from "../domain/pause";
 import type { PlaceOrderDeps } from "../domain/place-order";
 import {
   createCapture,
@@ -96,6 +97,11 @@ export function deliveryDeps(shop: Shop): DeliveryDeps {
     events: shop.deliveryEvents,
     ids: shop.ids,
   };
+}
+
+/** Adapts the composition root to the pause and resume use cases. */
+export function pauseDeps(shop: Shop): PauseDeps {
+  return { ...deliveryDeps(shop), subscriptions: shop.subscriptions };
 }
 
 /** Adapts the composition root to the place-order use case. */

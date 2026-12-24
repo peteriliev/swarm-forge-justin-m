@@ -4,6 +4,7 @@ import {
   CHANGE_BILLING_LINK,
   CHANGE_PAYMENT_LINK,
   DETAILS_CHANGE_LINK,
+  PAUSE_LINK,
   PAYMENT_METHOD_HEADING,
 } from "../copy";
 import { detailsPage } from "../server/details.server";
@@ -23,9 +24,17 @@ export default function Details() {
       <h2>{PAYMENT_METHOD_HEADING}</h2>
       <TextLines lines={[page.paymentLine]} />
       <Link to={page.paymentHref}>{CHANGE_PAYMENT_LINK}</Link>
+      <OptionalPause href={page.pauseHref} />
       <h2>{BILLING_HEADING}</h2>
       <TextLines lines={page.billingLines} />
       <Link to={page.billingHref}>{CHANGE_BILLING_LINK}</Link>
     </main>
   );
+}
+
+function OptionalPause({ href }: { href?: string }) {
+  if (!href) {
+    return null;
+  }
+  return <Link to={href}>{PAUSE_LINK}</Link>;
 }

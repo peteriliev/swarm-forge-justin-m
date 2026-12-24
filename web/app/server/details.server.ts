@@ -1,5 +1,6 @@
 import { changeAddress, lookupAddress, type AddressInput } from "../domain/change-address";
 import type { DetailsDoneView, DetailsFormView, DetailsValues, DetailsView } from "../view-models";
+import { STATUS_ACTIVE } from "../domain/market";
 import type { Shop } from "./composition.server";
 import { textFields } from "./form.server";
 import { formText, redirectSeeOther } from "./http.server";
@@ -18,7 +19,8 @@ export type DetailsPosted = { values: DetailsValues; error?: string };
 
 /** Shows the stored ship-to and phone. */
 export function detailsPage(request: Request): DetailsView {
-  return presentDetails(requireSubscriber(request).profile);
+  const subscriber = requireSubscriber(request);
+  return presentDetails(subscriber.profile, subscriber.subscription.status === STATUS_ACTIVE);
 }
 
 /** Shows the change form prefilled from the profile. */

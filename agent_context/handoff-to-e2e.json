@@ -2,8 +2,8 @@
   "from": "architect",
   "to": "e2e-interpreter",
   "status": "pending",
-  "id": "CPD-14",
-  "feature": "features/cpd-14-change-payment.feature",
-  "summary": "CPD-14 replace the payment token and billing address. Bind the new steps and confirm the CPD-14 scenarios fail for missing behavior.",
-  "instructions": "Read agent_context/cpd-14-architecture.md and features/cpd-14-change-payment.feature. Add cpd-14 to web/playwright.config.ts and bind the new phrases in web/tests/steps only. Do not edit any feature file or web/app. CPD-01..13 (103 scenarios) must stay green. Run cd web && mise exec -- npm run test:e2e and confirm CPD-14 scenarios fail because behavior is missing, not because a step is unbound. Radios are found by role radio with exact name. The step 'the observe page does not show the name, the phone, the postcode, or the card number' must keep passing; observe rows never include a postcode or a card number. If a contradiction with the feature appears, report it to pane 0 instead of editing the feature. Then write agent_context/handoff-to-coder.json (status pending, id CPD-14, red summary, page_contract with exact labels, button names, error strings and observe rows) and run ./swarmforge notify 2."
+  "id": "CPD-10",
+  "feature": "features/cpd-10-pause-resume.feature",
+  "summary": "CPD-10 pause and resume. Bind the new steps and confirm the CPD-10 scenarios fail for missing behavior.",
+  "instructions": "Read agent_context/cpd-10-architecture.md and features/cpd-10-pause-resume.feature. Add cpd-10 to web/playwright.config.ts and bind the three new phrases (I open the pause page, I confirm the pause, I resume the subscription) in web/tests/steps only. Do not edit any feature file or web/app. CPD-01..14 (121 scenarios) must stay green. Run cd web && mise exec -- npm run test:e2e and confirm CPD-10 scenarios fail because behavior is missing, not because a step is unbound. 'I resume the subscription' clicks the button named exactly 'Resume subscription' and must not assert a URL. Reuse existing steps; if one asserts something that contradicts the feature (for example a URL), report it to pane 0 instead of editing the feature. Then write agent_context/handoff-to-coder.json (status pending, id CPD-10, red summary, page_contract with exact labels, button names, texts and routes) and run ./swarmforge notify 2."
 }

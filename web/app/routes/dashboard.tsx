@@ -1,9 +1,9 @@
 import { Link, useLoaderData } from "react-router";
-import { CHANGE_LINK, DETAILS_LINK, EDIT_LINK, RESCHEDULE_LINK } from "../copy";
+import { CHANGE_LINK, DETAILS_LINK, EDIT_LINK, RESUME_BUTTON, RESCHEDULE_LINK } from "../copy";
 import { FieldError } from "../ui/forms";
 import { dashboardPage } from "../server/read.server";
 import { Following, OrderLines, PriceBreakdown } from "../ui/summary";
-import type { DashboardView } from "../view-models";
+import type { DashboardView, EmptyDashboardView, FilledDashboardView, IdleDashboardView } from "../view-models";
 
 export function loader({ request }: { request: Request }): DashboardView {
   return dashboardPage(request);
@@ -14,10 +14,13 @@ export default function Dashboard() {
   if (page.empty) {
     return <EmptyDashboard page={page} />;
   }
+  if (page.idle) {
+    return <IdleDashboard page={page} />;
+  }
   return <FilledDashboard page={page} />;
 }
 
-function EmptyDashboard({ page }: { page: DashboardView & { empty: true } }) {
+function EmptyDashboard({ page }: { page: EmptyDashboardView }) {
   return (
     <main>
       <h1>{page.heading}</h1>
@@ -30,7 +33,7 @@ function EmptyDashboard({ page }: { page: DashboardView & { empty: true } }) {
   );
 }
 
-function FilledDashboard({ page }: { page: DashboardView & { empty: false } }) {
+function FilledDashboard({ page }: { page: FilledDashboardView }) {
   return (
     <main>
       <h1>{page.heading}</h1>
@@ -39,6 +42,7 @@ function FilledDashboard({ page }: { page: DashboardView & { empty: false } }) {
       <OptionalLink href={page.editHref} label={EDIT_LINK} />
       <OptionalLink href={page.changeHref} label={CHANGE_LINK} />
       <OptionalLink href={page.detailsHref} label={DETAILS_LINK} />
+      <ResumeForm href={page.resumeHref} />
       <p>{page.orderStatusLabel}</p>
       <FieldError message={page.cardWarning} />
       {page.paymentLines.map((line) => (
@@ -55,6 +59,30 @@ function FilledDashboard({ page }: { page: DashboardView & { empty: false } }) {
       <OrderLines lines={page.lines} />
       <PriceBreakdown prices={page.prices} showTotal={page.showTotal} />
     </main>
+  );
+}
+
+function IdleDashboard({ page }: { page: IdleDashboardView }) {
+  return (
+    <main>
+      <h1>{page.heading}</h1>
+      <p>{page.status}</p>
+      <Link to={page.detailsHref}>{DETAILS_LINK}</Link>
+      <ResumeForm href={page.resumeHref} />
+      <p>{page.frequencyLabel}</p>
+      <p>{page.message}</p>
+    </main>
+  );
+}
+
+function ResumeForm({ href }: { href?: string }) {
+  if (!href) {
+    return null;
+  }
+  return (
+    <form method="post" action={href}>
+      <button type="submit">{RESUME_BUTTON}</button>
+    </form>
   );
 }
 

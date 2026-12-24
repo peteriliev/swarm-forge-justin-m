@@ -133,6 +133,13 @@ describe("apply a delivery event", () => {
     expect(next?.subscriptionId).toBe("SUB-00000001");
   });
 
+  it("marks the order Delivered but creates no next order while Paused", () => {
+    const run = harness();
+    const paused = { ...subscription(), status: "Paused" as const };
+    expect(applyDeliveryEvent("delivered", order("Dispatched", "Paid"), paused, run.deps)).toBe(true);
+    expect(run.saved.map((item) => item.status)).toEqual(["Delivered"]);
+  });
+
   it("refuses to deliver when the customer has no profile", () => {
     const run = harness(listPrice, false);
     expect(applyDeliveryEvent("delivered", order("Dispatched", "Paid"), subscription(), run.deps)).toBe(false);

@@ -1,7 +1,7 @@
 {
   "from": "coder",
   "to": "architect",
-  "id": "CPD-14",
+  "id": "CPD-10",
   "status": "ready",
-  "summary": "CPD-14 payment method and billing address implemented. Vitest 250, Playwright 121/121, typecheck and lint clean, dry 0, mutate --changed 0 (no new survivors). PaymentToken is now CardToken | OtherToken; tokeniseCard accepts 15-digit American Express. Not committed."
+  "summary": "CPD-10 pause and resume implemented. Vitest 274, Playwright 136/136, typecheck and lint clean, dry 0, mutate --changed 0 (no new survivors). New domain/pause.ts (pauseSubscription, resumeSubscription, resumeWindow); applyDelivered creates no next order while Paused; gapBase ignores orders before the last pause. Not committed."
 }

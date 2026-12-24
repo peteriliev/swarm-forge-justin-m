@@ -122,5 +122,9 @@ export const METHOD_NONE = "None" as const;
 export const WARNING_DAYS = 30;
 export const LAST_DAY_OFFSET = -1;
 
+export const PAUSE_REASON = "pause" as const;
+export const EVENT_PAUSED = "paused";
+export const EVENT_RESUMED = "resumed";
+
 export const MARKETING_YES = "yes";
 export const MARKETING_NO = "no";

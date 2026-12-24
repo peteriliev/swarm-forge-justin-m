@@ -93,7 +93,7 @@ export type DeliveryOrder = {
   phone: string;
   billingAddress: Address;
   token: PaymentToken;
-  reason?: "skip";
+  reason?: "skip" | "pause";
   payment?: PaymentState;
   snapshot?: PriceSnapshot;
 };

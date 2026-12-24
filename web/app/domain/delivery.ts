@@ -4,6 +4,7 @@ import {
   EVENT_DISPATCHED_MESSAGE,
   STATUS_DELIVERED,
   STATUS_DISPATCHED,
+  STATUS_PAUSED,
   STATUS_PROCESSING,
   STATUS_SCHEDULED,
 } from "./market";
@@ -86,7 +87,9 @@ function applyDelivered(
     return false;
   }
   deps.deliveries.save(delivered);
-  deps.deliveries.save(nextOrder(delivered, subscription, profile, deps));
+  if (subscription.status !== STATUS_PAUSED) {
+    deps.deliveries.save(nextOrder(delivered, subscription, profile, deps));
+  }
   return true;
 }
 

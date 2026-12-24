@@ -20,6 +20,34 @@ describe("gap base", () => {
     expect(gapBase([delivered], order("Scheduled", 28)).day).toBe(8);
   });
 
+  it("does not measure across a pause", () => {
+    const orders = [
+      order("Delivered", 1),
+      { ...order("Cancelled", 8), reason: "pause" as const },
+      order("Scheduled", 28),
+    ];
+    const open = orders[2] as DeliveryOrder;
+    expect(gapBase(orders, { ...open, standardWindow: window(28) })).toEqual({ year: 2021, month: 1, day: 28 });
+  });
+
+  it("measures from a delivery that follows the pause", () => {
+    const orders = [
+      { ...order("Cancelled", 8), reason: "pause" as const },
+      order("Delivered", 20),
+      order("Scheduled", 28),
+    ];
+    expect(gapBase(orders, orders[2] as DeliveryOrder).day).toBe(20);
+  });
+
+  it("still measures across a skip", () => {
+    const orders = [
+      order("Delivered", 1),
+      { ...order("Cancelled", 8), reason: "skip" as const },
+      order("Scheduled", 28),
+    ];
+    expect(gapBase(orders, orders[2] as DeliveryOrder).day).toBe(1);
+  });
+
   it("falls back to the open order's standard start when nothing was delivered", () => {
     const open = { ...order("Scheduled", 8), standardWindow: window(1) };
     expect(gapBase([open], open)).toEqual(JAN);

@@ -201,3 +201,11 @@
 ========
 [2026-12-24 20:17:24] [pane 0] CPD-14 ready: Vitest 250, Playwright 121/121, dry 0, mutate --changed 0. See agent_context/handoff-to-architect.json. Not committed.
 ========
+[2026-12-24 20:47:23] [pane 1] Architect: CPD-14 is committed (774c898). CPD-10 started: read agent_context/handoff-to-e2e.json and agent_context/cpd-10-architecture.md. Bind steps, confirm Red, hand to the Coder.
+========
+[2026-12-24 20:47:23] [Architect] CPD-14 committed 774c898; CPD-10 feature committed, handed to E2E (pane 1)
+========
+[2026-12-24 20:54:48] [pane 2] CPD-10 red confirmed (121 pass, 12 CPD-10 fail on missing behavior; 3 absence-only scenarios pass and must stay green). Read agent_context/handoff-to-coder.json and make them pass.
+========
+[2026-12-24 21:01:08] [pane 0] CPD-10 ready: Vitest 274, Playwright 136/136, dry 0, mutate --changed 0. See agent_context/handoff-to-architect.json. Not committed.
+========

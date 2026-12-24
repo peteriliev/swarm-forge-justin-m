@@ -19,6 +19,7 @@ const DASHBOARD_HREF = "/dashboard";
 const CHANGE_HREF = "/details/change";
 const PAYMENT_HREF = "/details/payment";
 const BILLING_HREF = "/details/billing";
+const PAUSE_HREF = "/pause";
 const METHODS = [METHOD_CARD, METHOD_PAYPAL, METHOD_DIRECT_DEBIT] as const;
 
 function addressLines(address: Address): string[] {
@@ -26,7 +27,7 @@ function addressLines(address: Address): string[] {
 }
 
 /** Formats the My Details page. */
-export function presentDetails(profile: CustomerProfile): DetailsView {
+export function presentDetails(profile: CustomerProfile, canPause: boolean): DetailsView {
   return {
     addressLines: addressLines(profile.shipTo),
     country: COUNTRY_UK,
@@ -36,6 +37,7 @@ export function presentDetails(profile: CustomerProfile): DetailsView {
     billingLines: addressLines(profile.billingAddress),
     paymentHref: PAYMENT_HREF,
     billingHref: BILLING_HREF,
+    pauseHref: canPause ? PAUSE_HREF : undefined,
   };
 }
 

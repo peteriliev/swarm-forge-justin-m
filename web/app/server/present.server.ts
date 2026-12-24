@@ -1,6 +1,7 @@
 import {
   CARTONS_FIELD_SUFFIX,
   ADJUST_LABEL,
+  PAUSED_IDLE_MESSAGE,
   CARD_EXPIRY_WARNING,
   CHANGE_ORDER_LINK,
   CHANGED_DATES_SENTENCE,
@@ -64,6 +65,7 @@ import {
   METHOD_NONE,
   STATUS_ACTIVE,
   STATUS_NONE,
+  STATUS_PAUSED,
   STATUS_DELIVERED,
   STATUS_DISPATCHED,
   STATUS_SCHEDULED,
@@ -128,6 +130,7 @@ const CHANGE_HREF = "/change/frequency";
 const CHANGE_ITEMS_HREF = "/change/items";
 const LANDING_HREF = "/";
 const DETAILS_HREF = "/details";
+const RESUME_HREF = "/resume";
 
 /** Formats the product type checkboxes. */
 export function presentTypes(selected: readonly string[]): TypeView {
@@ -253,6 +256,20 @@ export function presentEmptyDashboard(): DashboardView {
   };
 }
 
+/** Formats the dashboard of a Paused subscription that has no open order. */
+export function presentPausedIdle(subscription: Subscription): DashboardView {
+  return {
+    empty: false,
+    idle: true,
+    heading: DASHBOARD_HEADING,
+    status: subscription.status,
+    frequencyLabel: CADENCE_COPY[subscription.standardOrder.frequency].label,
+    message: PAUSED_IDLE_MESSAGE,
+    detailsHref: DETAILS_HREF,
+    resumeHref: RESUME_HREF,
+  };
+}
+
 /** Formats the notice that this customer already has one subscription. */
 export function presentBlockedConfigurator(): TypeView {
   return {
@@ -281,6 +298,7 @@ export function presentDashboard(
     editHref: valueWhen(subscription.status === STATUS_ACTIVE, EDIT_HREF),
     changeHref: valueWhen(subscription.status === STATUS_ACTIVE, CHANGE_HREF),
     detailsHref: DETAILS_HREF,
+    resumeHref: valueWhen(subscription.status === STATUS_PAUSED, RESUME_HREF),
     cardWarning: valueWhen(cardDue, CARD_EXPIRY_WARNING),
     orderStatusLabel: `${ORDER_STATUS_PREFIX}${delivery.status}`,
     paymentLines: paymentLines(delivery),
