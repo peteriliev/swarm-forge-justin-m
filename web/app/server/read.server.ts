@@ -1,8 +1,8 @@
 import type { ConfirmationView, DashboardView, ObserveView } from "../view-models";
 import { londonCivilDate } from "../domain/civil-date";
 import { expiryWarning } from "../domain/payment";
-import { STATUS_INACTIVE, STATUS_PAUSED } from "../domain/market";
-import type { Subscription } from "../domain/types";
+import { STATUS_INACTIVE, STATUS_PAUSED, STATUS_UNDELIVERED } from "../domain/market";
+import type { DeliveryOrder, Subscription } from "../domain/types";
 import { getShop, projectNow, type Shop } from "./composition.server";
 import { readCustomerId, redirectSeeOther, seamsClosed } from "./http.server";
 import {
@@ -12,7 +12,7 @@ import {
   presentIdle,
   presentObserve,
 } from "./present.server";
-import { findDelivery, findSubscription, findSubscriptionById } from "./state.server";
+import { findDelivery, findSubscription, findSubscriptionById, listOrders } from "./state.server";
 
 const DASHBOARD_PATH = "/dashboard";
 const IDLE_STATUSES: readonly string[] = [STATUS_PAUSED, STATUS_INACTIVE];
@@ -35,13 +35,22 @@ export function dashboardPage(request: Request): DashboardView {
   projectNow(shop);
   const subscription = findSubscription(shop.state, readCustomerId(request));
   const delivery = subscription ? findDelivery(shop.state, subscription.id) : undefined;
-  if (subscription && !delivery && IDLE_STATUSES.includes(subscription.status)) {
-    return presentIdle(subscription);
+  const undelivered = subscription ? latestUndelivered(shop, subscription) : undefined;
+  if (subscription && !delivery && (IDLE_STATUSES.includes(subscription.status) || undelivered)) {
+    return presentIdle(subscription, undelivered);
   }
   if (!subscription || !delivery) {
     return presentEmptyDashboard();
   }
   return presentDashboard(subscription, delivery, cardDue(shop, subscription));
+}
+
+function latestUndelivered(shop: Shop, subscription: Subscription): DeliveryOrder | undefined {
+  const latest = listOrders(shop.state, subscription.id).at(-1);
+  if (latest?.status === STATUS_UNDELIVERED) {
+    return latest;
+  }
+  return undefined;
 }
 
 function cardDue(shop: Shop, subscription: Subscription): boolean {

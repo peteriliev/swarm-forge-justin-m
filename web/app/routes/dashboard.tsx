@@ -1,5 +1,6 @@
 import { Link, useLoaderData } from "react-router";
-import { CHANGE_LINK, DETAILS_LINK, EDIT_LINK, REACTIVATE_LINK, REACTIVATE_ONHOLD_LINK, RESUME_BUTTON, RESCHEDULE_LINK } from "../copy";
+import { CHANGE_LINK, DETAILS_LINK, EDIT_LINK, REACTIVATE_ONHOLD_LINK, RESUME_BUTTON, RESCHEDULE_LINK } from "../copy";
+import { TextLines } from "../ui/address";
 import { FieldError, OptionalLink } from "../ui/forms";
 import { dashboardPage } from "../server/read.server";
 import { Following, OrderLines, PriceBreakdown } from "../ui/summary";
@@ -46,12 +47,8 @@ function FilledDashboard({ page }: { page: FilledDashboardView }) {
       <OptionalLink href={page.reactivateHref} label={REACTIVATE_ONHOLD_LINK} />
       <p>{page.orderStatusLabel}</p>
       <FieldError message={page.cardWarning} />
-      {page.paymentLines.map((line) => (
-        <p key={line}>{line}</p>
-      ))}
-      {page.notices.map((notice) => (
-        <p key={notice}>{notice}</p>
-      ))}
+      <TextLines lines={page.paymentLines} />
+      <TextLines lines={page.notices} />
       <p>{page.reference}</p>
       <p>{page.frequencyLabel}</p>
       <p>{page.windowLabel}</p>
@@ -70,8 +67,9 @@ function IdleDashboard({ page }: { page: IdleDashboardView }) {
       <p>{page.status}</p>
       <Link to={page.detailsHref}>{DETAILS_LINK}</Link>
       <ResumeForm href={page.resumeHref} />
-      <OptionalLink href={page.reactivateHref} label={REACTIVATE_LINK} />
+      <OptionalLink href={page.reactivateHref} label={page.reactivateLabel} />
       <p>{page.frequencyLabel}</p>
+      <TextLines lines={page.orderLines} />
       <p>{page.message}</p>
     </main>
   );

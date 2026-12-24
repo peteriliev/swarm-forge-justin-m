@@ -155,3 +155,8 @@ export const AMBER_YELLOW_EXTRA_FLAVOUR = "Yellow";
 export const AMBER_YELLOW_EXTRA_CARTONS = "1";
 export const EDIT_SAVED_TEXT =
   "You have successfully changed your next and all future orders. Please see below for details.";
+
+export const CUTOFF_PASSED_INSTANT = "2020-12-25T00:01:00.000Z";
+export const DISPATCHED_STATUS_TEXT = "Order status: Dispatched";
+export const OBSERVE_REFUND_CALLS = "Refund calls";
+export const OBSERVE_LAST_REFUNDED = "Last refunded amount";

@@ -252,6 +252,7 @@ function outboxPort(outbox: string[]): OutboxPort {
 function capturePort(options: HarnessOptions): PaymentCapturePort {
   return {
     count: () => 0,
+    refund: () => undefined,
     take: () => {
       options.onCapture?.();
       return { approved: true };

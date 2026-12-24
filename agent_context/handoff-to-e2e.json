@@ -2,8 +2,8 @@
   "from": "architect",
   "to": "e2e-interpreter",
   "status": "pending",
-  "id": "CPD-17",
-  "feature": "features/cpd-17-out-of-stock-hold.feature",
-  "summary": "CPD-17 hold when a chosen flavour is out of stock. Bind the new step and confirm the CPD-17 scenarios fail for missing behavior.",
-  "instructions": "Read agent_context/cpd-17-architecture.md and features/cpd-17-out-of-stock-hold.feature. Add cpd-17 to web/playwright.config.ts and bind the one new phrase (I have an active subscription with Amber and Yellow) in web/tests/steps only. Do not edit any feature file or web/app. CPD-01..16 (152 scenarios) must stay green. Run cd web && mise exec -- npm run test:e2e and confirm CPD-17 scenarios fail because behavior is missing, not because a step is unbound. Note the feature text uses the typographic apostrophe in can’t; assert it exactly. If an existing step contradicts the feature (for example an exact-name link or a URL assertion), report it to pane 0 instead of editing the feature. Then write agent_context/handoff-to-coder.json (status pending, id CPD-17, red summary, page_contract with exact texts, link names and routes) and run ./swarmforge notify 2."
+  "id": "CPD-18",
+  "feature": "features/cpd-18-failed-delivery.feature",
+  "summary": "CPD-18 failed delivery, refund and recovery. Bind the new steps and confirm the CPD-18 scenarios fail for missing behavior.",
+  "instructions": "Read agent_context/cpd-18-architecture.md and features/cpd-18-failed-delivery.feature. Add cpd-18 to web/playwright.config.ts and bind the three new phrases (I have a dispatched order, the refund count is, the last refunded amount is) in web/tests/steps only; add the observe labels to constants. Do not edit any feature file or web/app. CPD-01..17 (159 scenarios) must stay green. Run cd web && mise exec -- npm run test:e2e and confirm CPD-18 scenarios fail because behavior is missing, not because a step is unbound. The existing step 'the delivery event {string} is sent' posts the name to the seam, so 'failed' needs no step change; confirm it does not whitelist names itself. If an existing step contradicts the feature, report it to pane 0 instead of editing the feature. Then write agent_context/handoff-to-coder.json (status pending, id CPD-18, red summary, page_contract with exact texts, link names, observe rows and the seam name) and run ./swarmforge notify 2."
 }

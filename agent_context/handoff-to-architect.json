@@ -1,7 +1,7 @@
 {
   "from": "coder",
   "to": "architect",
-  "id": "CPD-17",
+  "id": "CPD-18",
   "status": "ready",
-  "summary": "CPD-17 out-of-stock hold implemented. Vitest 335, Playwright 159/159, typecheck and lint clean, dry 0, mutate --changed 0 (no new survivors). New domain/stock-hold.ts (guardStock, isHeld, editable, heldFlavourNotices, outOfStockSkus); DeliveryOrder.heldSkus; projectNow guards stock before lock; /__test/stock projects after setting; edit flow open to OnHold with a held order via requireEditable; changeItems releases the hold and checks stock (ChangeDeps gains stock). Not committed."
+  "summary": "CPD-18 failed delivery and refund implemented. Vitest 355, Playwright 165/165, typecheck and lint clean, dry 0, mutate --changed 0 (no new survivors). New domain/failed-delivery.ts (failDelivery), isOpenOrder (Undelivered is closed), PaymentCapturePort.refund, DeliveryDeps.capture, observe rows Refund calls and Last refunded amount, idle dashboard shows Undelivered/refund lines. Also added openWindow: a reactivating customer is offered a window whose cut-off is still ahead (the existing deliveryWindow is unchanged and still offers 1 Jan on 25 Dec; a first-time customer at that clock has the same latent edge). Not committed."
 }

@@ -1,3 +1,4 @@
+import { isOpenOrder } from "./delivery";
 import {
   buildDelivery,
   buildProfile,
@@ -12,7 +13,6 @@ import {
   EVENT_REACTIVATED,
   REACTIVATE_REASON,
   STATUS_CANCELLED,
-  STATUS_DELIVERED,
   STATUS_INACTIVE,
   STATUS_ON_HOLD,
 } from "./market";
@@ -38,7 +38,7 @@ export function reactivateSubscription(
   if (error) {
     return { ok: false, error };
   }
-  for (const order of orders.filter(isOpen)) {
+  for (const order of orders.filter(isOpenOrder)) {
     deps.deliveries.save({ ...order, status: STATUS_CANCELLED, reason: REACTIVATE_REASON });
   }
   const lines = mixLines(command.quantities, deps.catalogue.price);
@@ -51,8 +51,4 @@ export function reactivateSubscription(
   deps.deliveries.save(delivery);
   deps.outbox.append(EVENT_REACTIVATED);
   return { ok: true, subscription, delivery, profile };
-}
-
-function isOpen(order: DeliveryOrder): boolean {
-  return order.status !== STATUS_DELIVERED && order.status !== STATUS_CANCELLED;
 }

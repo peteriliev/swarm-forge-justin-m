@@ -3,6 +3,7 @@ import {
   DECEMBER,
   FOLLOWING_DAYS,
   FREQUENCY_BIWEEKLY,
+  FREQUENCY_MONTHLY,
   FIRST_OF_MONTH,
   JANUARY,
   LEAD_DAYS,
@@ -19,6 +20,15 @@ export function offeredStart(instant: Date): CivilDate {
 /** Returns the offered window and the civil cut-off for an instant. */
 export function deliveryWindow(instant: Date): DeliveryWindow {
   return windowFromStart(offeredStart(instant));
+}
+
+/** The offered window, moved on while its cut-off has already passed or is exactly now. */
+export function openWindow(instant: Date): DeliveryWindow {
+  const offered = deliveryWindow(instant);
+  if (cutoffInstant(offered.start).getTime() > instant.getTime()) {
+    return offered;
+  }
+  return nextWindow(offered, FREQUENCY_MONTHLY);
 }
 
 /** Returns the window one cadence step (14 days) after the given window. */

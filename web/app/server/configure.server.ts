@@ -1,10 +1,10 @@
-import { deliveryWindow } from "../domain/offer";
+import { deliveryWindow, openWindow } from "../domain/offer";
 import { parseFrequency } from "../domain/frequency";
 import { FREQUENCY_BIWEEKLY } from "../domain/market";
 import { defaultQuantities, normalizeTypes, pruneQuantities, validateMix, validateTypes } from "../domain/mix";
-import type { Frequency } from "../domain/types";
+import type { DeliveryWindow, Frequency } from "../domain/types";
 import type { DateView, FrequencyView, ItemsView, TypeView } from "../view-models";
-import { getShop, projectNow } from "./composition.server";
+import { getShop, projectNow, type Shop } from "./composition.server";
 import { reactivating, refuseSecond } from "./guard.server";
 import { quantitiesFrom, typesFrom } from "./form.server";
 import { formText, readCustomerId, redirectSeeOther, requireCustomer } from "./http.server";
@@ -98,7 +98,7 @@ export function openDate(request: Request): DateView | Response {
   if (refused) {
     return refused;
   }
-  return datePage(draftFrequency(draftOf(request)));
+  return datePage(draftFrequency(draftOf(request)), readCustomerId(request));
 }
 
 /** Stores the offered window and moves to delivery details. */
@@ -160,17 +160,26 @@ function draftOf(request: Request) {
   return getShop().state.drafts.get(customerId);
 }
 
-function datePage(frequency: Frequency): DateView {
+function datePage(frequency: Frequency, customerId: string | undefined): DateView {
   const shop = getShop();
   projectNow(shop);
-  return presentDate(deliveryWindow(shop.clock.now()), frequency);
+  return presentDate(windowFor(shop, customerId), frequency);
+}
+
+/** A reactivating customer is offered a window whose cut-off is still ahead. */
+function windowFor(shop: Shop, customerId: string | undefined): DeliveryWindow {
+  const now = shop.clock.now();
+  if (reactivating(shop, customerId)) {
+    return openWindow(now);
+  }
+  return deliveryWindow(now);
 }
 
 function storeDate(request: Request): Response {
   const shop = getShop();
   projectNow(shop);
   const draft = ensureDraft(shop.state, requireCustomer(request));
-  draft.window = deliveryWindow(shop.clock.now());
+  draft.window = windowFor(shop, draft.customerId);
   return redirectSeeOther(DETAILS_PATH);
 }
 

@@ -59,6 +59,7 @@ function harness() {
     outbox: { append: (name: string) => saved.outbox.push(name), names: () => saved.outbox },
     events: { enqueue: () => undefined, pending: () => [] },
     ids: { nextSubscription: () => "SUB-00000002", nextDelivery: () => "ORD-00000002" },
+    capture: { refund: () => undefined },
     subscriptions: { save: (item: Subscription) => saved.subscriptions.push(item), list: () => [] },
   };
   return { deps, saved };

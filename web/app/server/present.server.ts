@@ -4,6 +4,10 @@ import {
   REACTIVATED_HEADING,
   REACTIVATED_SENTENCE,
   PAUSED_IDLE_MESSAGE,
+  AMOUNT_REFUNDED_PREFIX,
+  DELIVERY_FAILED_NOTICE,
+  REACTIVATE_LINK,
+  REACTIVATE_ONHOLD_LINK,
   CANCELLED_MESSAGE,
   CANCEL_PENDING_NOTICE,
   CARD_EXPIRY_WARNING,
@@ -56,6 +60,7 @@ import type { SkipOptions } from "../domain/skip";
 import { standardQuantities } from "../domain/change-items";
 import { changeable } from "../domain/cancel";
 import { editable, heldFlavourNotices, isHeld } from "../domain/stock-hold";
+import { reactivatable } from "../domain/reactivate";
 import { observeToken } from "../domain/payment";
 import { sameAddress, shipToSummary } from "../domain/address";
 import { followingWindow } from "../domain/offer";
@@ -70,7 +75,6 @@ import {
   MARKETING_YES,
   METHOD_NONE,
   STATUS_NONE,
-  STATUS_INACTIVE,
   STATUS_ON_HOLD,
   STATUS_PAUSED,
   STATUS_DELIVERED,
@@ -106,6 +110,8 @@ import { findDelivery, findSubscription, listOrders, type ShopState } from "./st
 const OBSERVE_DRAFT_QUANTITY = "Draft quantity ";
 const PAID = "Paid";
 const DECLINED = "Declined";
+const OBSERVE_REFUNDS = "Refund calls";
+const OBSERVE_LAST_REFUND = "Last refunded amount";
 const OBSERVE_LAST_CAPTURED = "Last captured amount";
 const OBSERVE_SHIPMENTS = "Shipment events";
 const OBSERVE_STANDARD_START = "Standard window start";
@@ -143,6 +149,11 @@ const REACTIVATE_HREF = "/reactivate";
 const IDLE_MESSAGE: Partial<Record<string, string>> = {
   Paused: PAUSED_IDLE_MESSAGE,
   Inactive: CANCELLED_MESSAGE,
+  OnHold: DELIVERY_FAILED_NOTICE,
+};
+const REACTIVATE_LABEL: Partial<Record<string, string>> = {
+  Inactive: REACTIVATE_LINK,
+  OnHold: REACTIVATE_ONHOLD_LINK,
 };
 
 /** Formats the product type checkboxes. */
@@ -269,8 +280,18 @@ export function presentEmptyDashboard(): DashboardView {
   };
 }
 
+function refundLines(order: DeliveryOrder | undefined): string[] {
+  if (!order) {
+    return [];
+  }
+  return [
+    `${ORDER_STATUS_PREFIX}${order.status}`,
+    `${AMOUNT_REFUNDED_PREFIX}${formatGbp(priced(order).estimate.totalPence)}`,
+  ];
+}
+
 /** Formats the dashboard of a Paused or Inactive subscription that has no open order. */
-export function presentIdle(subscription: Subscription): DashboardView {
+export function presentIdle(subscription: Subscription, undelivered?: DeliveryOrder): DashboardView {
   return {
     empty: false,
     idle: true,
@@ -278,9 +299,11 @@ export function presentIdle(subscription: Subscription): DashboardView {
     status: subscription.status,
     frequencyLabel: CADENCE_COPY[subscription.standardOrder.frequency].label,
     message: IDLE_MESSAGE[subscription.status] ?? PAUSED_IDLE_MESSAGE,
+    orderLines: refundLines(undelivered),
     detailsHref: DETAILS_HREF,
     resumeHref: valueWhen(subscription.status === STATUS_PAUSED, RESUME_HREF),
-    reactivateHref: valueWhen(subscription.status === STATUS_INACTIVE, REACTIVATE_HREF),
+    reactivateHref: valueWhen(reactivatable(subscription), REACTIVATE_HREF),
+    reactivateLabel: REACTIVATE_LABEL[subscription.status] ?? REACTIVATE_ONHOLD_LINK,
   };
 }
 
@@ -624,6 +647,8 @@ function baseRows(state: ShopState, subscription: Subscription | undefined): Obs
   return [
     { label: OBSERVE_CAPTURE, value: String(state.captureLog.length) },
     { label: OBSERVE_LAST_CAPTURED, value: String(state.captureAmounts.at(-1) ?? 0) },
+    { label: OBSERVE_REFUNDS, value: String(state.refundLog.length) },
+    { label: OBSERVE_LAST_REFUND, value: String(state.refundLog.at(-1)?.amountPence ?? 0) },
     { label: OBSERVE_SHIPMENTS, value: String(state.deliveryQueue.length) },
     { label: OBSERVE_OUTBOX, value: state.outbox.join(" ") },
     { label: OBSERVE_STATUS, value: subscription?.status ?? STATUS_NONE },

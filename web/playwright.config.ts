@@ -27,6 +27,7 @@ const testDir = defineBddConfig({
     "../features/cpd-15-cancel.feature",
     "../features/cpd-16-reactivate.feature",
     "../features/cpd-17-out-of-stock-hold.feature",
+    "../features/cpd-18-failed-delivery.feature",
   ],
   steps: "tests/steps/**/*.ts",
 });

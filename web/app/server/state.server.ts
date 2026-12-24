@@ -1,6 +1,7 @@
 import type { ScheduleChanges } from "../domain/change-schedule";
 import { FLAVOURS, flavourBySku, listPrice } from "../domain/flavours";
-import { FREQUENCY_MONTHLY, INITIAL_SEQUENCE, STATUS_CANCELLED, STATUS_DELIVERED, PRODUCT_HEETS, RESET_INSTANT } from "../domain/market";
+import { isOpenOrder } from "../domain/delivery";
+import { FREQUENCY_MONTHLY, INITIAL_SEQUENCE, PRODUCT_HEETS, RESET_INSTANT } from "../domain/market";
 import { defaultQuantities, pruneQuantities, type Quantities } from "../domain/mix";
 import type {
   Address,
@@ -14,7 +15,6 @@ import type {
   UnitPrice,
 } from "../domain/types";
 
-const CLOSED: readonly string[] = [STATUS_DELIVERED, STATUS_CANCELLED];
 
 export const MODE_APPROVE = "approve";
 export const MODE_DECLINE = "decline";
@@ -62,6 +62,7 @@ export type ShopState = {
   captureLog: string[];
   captureAmounts: number[];
   captureTokens: PaymentToken[];
+  refundLog: { orderId: string; amountPence: number }[];
   detailsChanges: Map<string, DetailsChange>;
   reactivated: Set<string>;
   captureMode: CaptureMode;
@@ -88,6 +89,7 @@ export function createState(): ShopState {
     captureLog: [],
     captureAmounts: [],
     captureTokens: [],
+    refundLog: [],
     detailsChanges: new Map(),
     reactivated: new Set(),
     captureMode: MODE_APPROVE,
@@ -115,6 +117,7 @@ export function resetState(state: ShopState): void {
   state.captureLog = fresh.captureLog;
   state.captureAmounts = fresh.captureAmounts;
   state.captureTokens = fresh.captureTokens;
+  state.refundLog = fresh.refundLog;
   state.detailsChanges = fresh.detailsChanges;
   state.reactivated = fresh.reactivated;
   state.captureMode = fresh.captureMode;
@@ -158,7 +161,7 @@ export function findSubscriptionById(state: ShopState, id: string): Subscription
 
 /** Finds the open delivery order of a subscription: not Delivered and not Cancelled. */
 export function findDelivery(state: ShopState, subscriptionId: string): DeliveryOrder | undefined {
-  return listOrders(state, subscriptionId).find((order) => !CLOSED.includes(order.status));
+  return listOrders(state, subscriptionId).find(isOpenOrder);
 }
 
 /** Lists a subscription's delivery orders in creation order. */

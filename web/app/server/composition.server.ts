@@ -105,6 +105,7 @@ export function deliveryDeps(shop: Shop): DeliveryDeps {
     events: shop.deliveryEvents,
     ids: shop.ids,
     subscriptions: shop.subscriptions,
+    capture: shop.capture,
   };
 }
 

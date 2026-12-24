@@ -70,6 +70,7 @@ function harness() {
     outbox: { append: (name: string) => saved.outbox.push(name), names: () => saved.outbox },
     capture: {
       count: () => saved.captures,
+      refund: () => undefined,
       take: () => {
         saved.captures += 1;
         return { approved: true };
@@ -124,8 +125,10 @@ describe("reactivateSubscription", () => {
       order("C", "Processing"),
       order("D", "Scheduled"),
       order("E", "Dispatched"),
+      order("F", "Undelivered"),
     ];
     reactivateSubscription(existing("OnHold"), orders, command(), deps);
+    expect(saved.orders).toHaveLength(4);
     expect(saved.orders.slice(0, 3).map((item) => [item.id, item.status, item.reason])).toEqual([
       ["C", "Cancelled", "reactivate"],
       ["D", "Cancelled", "reactivate"],

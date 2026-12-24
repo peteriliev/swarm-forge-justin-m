@@ -96,9 +96,11 @@ export type IdleDashboardView = {
   status: string;
   frequencyLabel: string;
   message: string;
+  orderLines: string[];
   detailsHref: string;
   resumeHref?: string;
   reactivateHref?: string;
+  reactivateLabel: string;
 };
 
 export type FilledDashboardView = {

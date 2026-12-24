@@ -2,13 +2,17 @@ import {
   EVENT_DELIVERED,
   EVENT_DISPATCH,
   EVENT_DISPATCHED_MESSAGE,
+  EVENT_FAILED,
   STATUS_DELIVERED,
+  STATUS_CANCELLED,
   STATUS_DISPATCHED,
+  STATUS_UNDELIVERED,
   STATUS_INACTIVE,
   STATUS_PAUSED,
   STATUS_PROCESSING,
   STATUS_SCHEDULED,
 } from "./market";
+import { failDelivery } from "./failed-delivery";
 import { mixEstimate, mixLines } from "./mix";
 import { nextWindow } from "./offer";
 import type {
@@ -17,12 +21,13 @@ import type {
   DeliveryStore,
   IdSource,
   OutboxPort,
+  PaymentCapturePort,
   ProfilePort,
   SubscriptionStore,
 } from "./ports";
 import type { CustomerProfile, DeliveryOrder, DeliveryWindow, Subscription } from "./types";
 
-export type DeliveryEvent = typeof EVENT_DISPATCH | typeof EVENT_DELIVERED;
+export type DeliveryEvent = typeof EVENT_DISPATCH | typeof EVENT_DELIVERED | typeof EVENT_FAILED;
 
 export type DeliveryDeps = {
   catalogue: CataloguePort;
@@ -32,11 +37,12 @@ export type DeliveryDeps = {
   events: DeliveryEventsPort;
   ids: IdSource;
   subscriptions: SubscriptionStore;
+  capture: Pick<PaymentCapturePort, "refund">;
 };
 
 /** Reads a delivery event name, or undefined when it is not one. */
 export function parseDeliveryEvent(value: string): DeliveryEvent | undefined {
-  return [EVENT_DISPATCH, EVENT_DELIVERED].find((event) => event === value);
+  return [EVENT_DISPATCH, EVENT_DELIVERED, EVENT_FAILED].find((event) => event === value);
 }
 
 /** Dispatches a paid, processing order. Any other order is refused with undefined. */
@@ -64,6 +70,9 @@ export function applyDeliveryEvent(
 ): boolean {
   if (event === EVENT_DISPATCH) {
     return applyDispatch(order, deps);
+  }
+  if (event === EVENT_FAILED) {
+    return failDelivery(order, subscription, deps);
   }
   return applyDelivered(order, subscription, deps);
 }
@@ -151,4 +160,9 @@ export function buildScheduled(
     billingAddress: { ...profile.billingAddress },
     token: { ...profile.token },
   };
+}
+
+/** True for an order that is not yet closed: not Delivered, Cancelled or Undelivered. */
+export function isOpenOrder(order: DeliveryOrder): boolean {
+  return ![STATUS_DELIVERED, STATUS_CANCELLED, STATUS_UNDELIVERED].some((closed) => closed === order.status);
 }

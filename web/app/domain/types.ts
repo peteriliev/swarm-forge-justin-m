@@ -72,7 +72,7 @@ export type Subscription = {
   standardOrder: StandardOrder;
 };
 
-export type PaymentState = "Paid" | "Declined";
+export type PaymentState = "Paid" | "Declined" | "Refunded";
 
 export type PriceSnapshot = {
   lines: OrderLine[];
@@ -83,7 +83,7 @@ export type DeliveryOrder = {
   id: string;
   subscriptionId: string;
   customerId: string;
-  status: "Scheduled" | "Processing" | "Dispatched" | "Delivered" | "Cancelled";
+  status: "Scheduled" | "Processing" | "Dispatched" | "Delivered" | "Cancelled" | "Undelivered";
   lines: OrderLine[];
   window: DeliveryWindow;
   standardWindow: DeliveryWindow;

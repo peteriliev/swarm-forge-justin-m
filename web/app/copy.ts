@@ -126,3 +126,6 @@ export const CANCEL_STILL_DELIVERED = "Your current order will still be delivere
 export const CANCEL_PENDING_NOTICE = "Cancellation pending: your subscription ends after this delivery.";
 export const ACCOUNT_LINK = "My account";
 export const REACTIVATE_LINK = "Cancelled in error? Reactivate";
+export const AMOUNT_REFUNDED_PREFIX = "Amount refunded: ";
+export const DELIVERY_FAILED_NOTICE =
+  "Your delivery was unsuccessful. It has been cancelled and refunded. To resume service, please review and update your delivery information below.";

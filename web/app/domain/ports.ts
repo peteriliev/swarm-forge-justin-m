@@ -31,6 +31,7 @@ export type CaptureResult = {
 export type PaymentCapturePort = {
   count(): number;
   take(orderId: string, amountPence: number, token: PaymentToken): CaptureResult;
+  refund(orderId: string, amountPence: number, token: PaymentToken): void;
 };
 
 export type DeliveryEventsPort = {

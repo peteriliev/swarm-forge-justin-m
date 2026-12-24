@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cutoffInstant, deliveryWindow, followingWindow, nextWindow, offeredStart } from "../../app/domain/offer";
+import { cutoffInstant, deliveryWindow, followingWindow, nextWindow, offeredStart, openWindow } from "../../app/domain/offer";
 
 const FIRST_DECEMBER = new Date("2020-12-01T00:00:00.000Z");
 const TWENTY_FIFTH_DECEMBER = new Date("2020-12-25T00:00:00.000Z");
@@ -95,5 +95,17 @@ describe("next window keeps the day of the month", () => {
   it("rolls over the year on the same day", () => {
     const december = { ...tenth, start: { year: 2021, month: 12, day: 28 } };
     expect(nextWindow(december, "monthly").start).toEqual({ year: 2022, month: 1, day: 28 });
+  });
+});
+
+describe("open window", () => {
+  it("is the offered window while its cut-off is still ahead", () => {
+    expect(openWindow(new Date("2020-12-24T23:59:00.000Z"))).toEqual(deliveryWindow(FIRST_DECEMBER));
+    expect(openWindow(FIRST_DECEMBER).start).toEqual(JANUARY_START);
+  });
+
+  it("moves to the next month once the cut-off is not ahead", () => {
+    expect(openWindow(TWENTY_FIFTH_DECEMBER).start).toEqual(FEBRUARY_START);
+    expect(openWindow(new Date("2020-12-25T00:01:00.000Z")).cutoff).toEqual({ year: 2021, month: 1, day: 25 });
   });
 });

@@ -77,6 +77,7 @@ function settle(target: DeliveryOrder, options: Options = {}) {
   const calls: Calls = { orderIds: [], amounts: [], outbox: [] };
   const capture: PaymentCapturePort = {
     count: () => calls.orderIds.length,
+    refund: () => undefined,
     take: (orderId, amount, token) => {
       calls.orderIds.push(orderId);
       calls.amounts.push(amount);

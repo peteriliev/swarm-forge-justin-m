@@ -13,6 +13,7 @@ describe("delivery event names", () => {
   it("reads dispatch and delivered only", () => {
     expect(parseDeliveryEvent("dispatch")).toBe("dispatch");
     expect(parseDeliveryEvent("delivered")).toBe("delivered");
+    expect(parseDeliveryEvent("failed")).toBe("failed");
     expect(parseDeliveryEvent("Dispatch")).toBeUndefined();
     expect(parseDeliveryEvent("")).toBeUndefined();
   });
@@ -173,6 +174,7 @@ function harness(price: (sku: string) => UnitPrice = listPrice, hasProfile = tru
     outbox: { append: (name) => outbox.push(name), names: () => outbox },
     events: { enqueue: (name) => events.push(name), pending: () => events },
     ids: { nextSubscription: () => "SUB-00000002", nextDelivery: () => "ORD-00000002" },
+    capture: { refund: () => undefined },
     subscriptions: { save: (item) => subscriptions.push(item), list: () => [] },
   };
   return { deps, saved, events, outbox, subscriptions };
