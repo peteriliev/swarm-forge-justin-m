@@ -87,6 +87,15 @@ export const ERROR_TOO_SOON = "Choose a start date at least 7 days from now.";
 export const ERROR_DATE_FORMAT = "Enter the date as yyyy-mm-dd.";
 export const EVENT_RESCHEDULED = "reschedule_confirmed";
 export const MAX_RESCHEDULE_DAYS = 7;
+export const MAX_GAP_DAYS = 90;
+export const WEEK_DAYS = 7;
+export const STATUS_CANCELLED = "Cancelled" as const;
+export const SKIP_REASON = "skip" as const;
+export const EVENT_SKIPPED = "skip_confirmed";
+export const MONTHLY_SKIP_LENGTHS = ["1 month", "2 months"] as const;
+export const BIWEEKLY_SKIP_WEEKS = [2, 4, 6, 8] as const;
+export const ERROR_MAX_SKIP =
+  "You've delayed delivery for the maximum of 90 days. Your service needs to resume for a minimum of one delivery before you can skip or reschedule again.";
 export const ERROR_ALREADY_SUBSCRIBED =
   "It looks like you already have a subscription set up. However, if you'd like a change, you can change your order.";
 

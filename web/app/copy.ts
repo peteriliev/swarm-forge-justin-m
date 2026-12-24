@@ -52,6 +52,15 @@ export const NEW_START_LABEL = "New start date";
 export const SAVE_NEW_DATE = "Save new date";
 export const RESCHEDULED_SENTENCE =
   "Your next delivery has been successfully rescheduled. Please see your revised dates below.";
+export const SKIP_LINK = "Skip this delivery";
+export const SKIP_BUTTON = "Skip delivery";
+export const SKIPPED_SENTENCE =
+  "Your request to skip a delivery was successful. Please see below for the revised dates for your next delivery.";
+export const SKIP_WARNING =
+  "You have already skipped delivery. Please note that you are only able to skip a maximum of 90 consecutive days.";
+export const SKIP_LIMIT_NOTE =
+  "You have already skipped the maximum number of deliveries. However you may still reschedule your next delivery within the 90-day period.";
+export const RESUME_WORD = "resume";
 export const LABEL_FULL_NAME = "Full name";
 export const LABEL_PHONE = "Phone";
 export const LABEL_ADDRESS_LINE_1 = "Address line 1";

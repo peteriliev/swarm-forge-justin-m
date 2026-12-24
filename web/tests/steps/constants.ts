@@ -110,3 +110,7 @@ export const RESCHEDULE_PATH = "/reschedule";
 export const LABEL_NEW_START_DATE = "New start date";
 export const SAVE_NEW_DATE_BUTTON = "Save new date";
 export const OBSERVE_STANDARD_WINDOW_START = "Standard window start";
+
+export const SKIP_PATH = "/skip";
+export const CONFIRM_SKIP_BUTTON = "Skip delivery";
+export const OBSERVE_CANCELLED_REASON = "Cancelled order reason";

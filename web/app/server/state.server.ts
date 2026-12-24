@@ -1,5 +1,5 @@
 import { FLAVOURS, flavourBySku, listPrice } from "../domain/flavours";
-import { FREQUENCY_MONTHLY, INITIAL_SEQUENCE, STATUS_DELIVERED, PRODUCT_HEETS, RESET_INSTANT } from "../domain/market";
+import { FREQUENCY_MONTHLY, INITIAL_SEQUENCE, STATUS_CANCELLED, STATUS_DELIVERED, PRODUCT_HEETS, RESET_INSTANT } from "../domain/market";
 import { defaultQuantities, pruneQuantities, type Quantities } from "../domain/mix";
 import type {
   Address,
@@ -11,6 +11,8 @@ import type {
   Subscription,
   UnitPrice,
 } from "../domain/types";
+
+const CLOSED: readonly string[] = [STATUS_DELIVERED, STATUS_CANCELLED];
 
 export const MODE_APPROVE = "approve";
 export const MODE_DECLINE = "decline";
@@ -119,9 +121,9 @@ export function findSubscriptionById(state: ShopState, id: string): Subscription
   return state.subscriptions.get(id);
 }
 
-/** Finds the open delivery order of a subscription: the one that is not Delivered. */
+/** Finds the open delivery order of a subscription: not Delivered and not Cancelled. */
 export function findDelivery(state: ShopState, subscriptionId: string): DeliveryOrder | undefined {
-  return listOrders(state, subscriptionId).find((order) => order.status !== STATUS_DELIVERED);
+  return listOrders(state, subscriptionId).find((order) => !CLOSED.includes(order.status));
 }
 
 /** Lists a subscription's delivery orders in creation order. */

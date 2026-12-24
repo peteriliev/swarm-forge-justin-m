@@ -6,7 +6,8 @@ import {
   TAX_LABEL,
   TOTAL_LABEL,
 } from "../copy";
-import type { FollowingView, LineView, PriceView } from "../view-models";
+import { Link } from "react-router";
+import type { FollowingView, LineView, PriceView, RescheduledView } from "../view-models";
 
 /** Renders the standing order lines. */
 export function OrderLines({ lines }: { lines: LineView[] }) {
@@ -74,5 +75,17 @@ export function Following({ following }: { following?: FollowingView }) {
       <p>{following.windowLabel}</p>
       <p>{following.cutoffLabel}</p>
     </>
+  );
+}
+
+/** Renders a sentence, the revised window and cut-off, and the dashboard link. */
+export function RevisedDates({ page }: { page: RescheduledView }) {
+  return (
+    <main>
+      <p>{page.sentence}</p>
+      <p>{page.windowLabel}</p>
+      <p>{page.cutoffLabel}</p>
+      <Link to={page.dashboardHref}>{page.dashboardLabel}</Link>
+    </main>
   );
 }

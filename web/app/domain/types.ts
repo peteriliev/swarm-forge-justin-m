@@ -76,7 +76,7 @@ export type DeliveryOrder = {
   id: string;
   subscriptionId: string;
   customerId: string;
-  status: "Scheduled" | "Processing" | "Dispatched" | "Delivered";
+  status: "Scheduled" | "Processing" | "Dispatched" | "Delivered" | "Cancelled";
   lines: OrderLine[];
   window: DeliveryWindow;
   standardWindow: DeliveryWindow;
@@ -85,6 +85,7 @@ export type DeliveryOrder = {
   phone: string;
   billingAddress: Address;
   token: PaymentToken;
+  reason?: "skip";
   payment?: PaymentState;
   snapshot?: PriceSnapshot;
 };

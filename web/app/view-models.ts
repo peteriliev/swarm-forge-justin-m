@@ -107,8 +107,18 @@ export type DashboardView =
     };
 
 export type RescheduleView =
-  | { form: true; rangeLabel: string }
+  | { form: true; rangeLabel: string; skipHref: string; skipLabel: string }
   | { form: false; message: string };
+
+export type SkipOption = {
+  value: string;
+  label: string;
+};
+
+export type SkipView =
+  | { kind: "locked"; message: string }
+  | { kind: "exhausted"; notes: string[] }
+  | { kind: "choices"; warning?: string; options: SkipOption[]; buttonLabel: string };
 
 export type RescheduledView = {
   sentence: string;

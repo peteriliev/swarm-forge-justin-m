@@ -6,6 +6,12 @@ import {
   AMOUNT_CHARGED_PREFIX,
   DASHBOARD_LINK,
   RESCHEDULE_RANGE_PREFIX,
+  RESUME_WORD,
+  SKIP_BUTTON,
+  SKIP_LIMIT_NOTE,
+  SKIP_LINK,
+  SKIP_WARNING,
+  SKIPPED_SENTENCE,
   RESCHEDULED_SENTENCE,
   DISPATCHED_NOTICE,
   PAYMENT_DECLINED,
@@ -35,12 +41,14 @@ import {
 import { FLAVOURS, flavourBySku, flavoursOfTypes } from "../domain/flavours";
 import { lockedError } from "../domain/lock";
 import { rescheduleRange } from "../domain/reschedule";
+import type { SkipOptions } from "../domain/skip";
 import { sameAddress } from "../domain/address";
 import { followingWindow } from "../domain/offer";
 import { cartonsText, countText, mixEstimate, mixLines, PRODUCT_TYPES, totalCartons, type Quantities } from "../domain/mix";
 import type { CataloguePort, StockPort } from "../domain/ports";
 import {
   ERROR_ALREADY_SUBSCRIBED,
+  ERROR_MAX_SKIP,
   FREQUENCY_BIWEEKLY,
   FREQUENCY_MONTHLY,
   MARKETING_NO,
@@ -52,7 +60,7 @@ import {
   STICKS_SKU,
   TERMS_VERSION,
 } from "../domain/market";
-import type { DeliveryOrder, DeliveryWindow, Estimate, Frequency, OrderLine, PaymentToken, Subscription } from "../domain/types";
+import type { CivilDate, DeliveryOrder, DeliveryWindow, Estimate, Frequency, OrderLine, PaymentToken, Subscription } from "../domain/types";
 import type {
   ConfirmationView,
   DashboardView,
@@ -66,6 +74,7 @@ import type {
   ObserveView,
   RescheduledView,
   RescheduleView,
+  SkipView,
   ReviewView,
   TypeView,
 } from "../view-models";
@@ -78,6 +87,7 @@ const DECLINED = "Declined";
 const OBSERVE_LAST_CAPTURED = "Last captured amount";
 const OBSERVE_SHIPMENTS = "Shipment events";
 const OBSERVE_STANDARD_START = "Standard window start";
+const OBSERVE_CANCEL_REASON = "Cancelled order reason";
 const OBSERVE_ORDERS = "Orders";
 const OBSERVE_DELIVERED_TOTAL = "Delivered order snapshot total";
 const OBSERVE_OPEN_ORDER = "Open order status";
@@ -92,6 +102,7 @@ const OBSERVE_REFERENCE = "Reference";
 const OBSERVE_SUBSCRIPTIONS = "Subscriptions";
 const DASHBOARD_HREF = "/dashboard";
 const RESCHEDULE_HREF = "/reschedule";
+const SKIP_HREF = "/skip";
 const LANDING_HREF = "/";
 
 /** Formats the product type checkboxes. */
@@ -257,22 +268,53 @@ function rescheduleHref(delivery: DeliveryOrder): string | undefined {
 }
 
 /** Formats the reschedule page: the allowed range, or the lock message. */
-export function presentReschedule(order: DeliveryOrder): RescheduleView {
+export function presentReschedule(order: DeliveryOrder, base: CivilDate): RescheduleView {
   const error = lockedError(order);
   if (error) {
     return { form: false, message: error };
   }
-  const range = rescheduleRange(order);
+  const range = rescheduleRange(order, base);
   return {
     form: true,
     rangeLabel: `${RESCHEDULE_RANGE_PREFIX}${formatCivilDate(range.earliest)} and ${formatCivilDate(range.latest)}.`,
+    skipHref: SKIP_HREF,
+    skipLabel: SKIP_LINK,
   };
 }
 
 /** Formats the revised window and cut-off after a reschedule. */
 export function presentRescheduled(order: DeliveryOrder): RescheduledView {
+  return presentRevised(order, RESCHEDULED_SENTENCE);
+}
+
+/** Formats the new window and cut-off after a skip. */
+export function presentSkipped(order: DeliveryOrder): RescheduledView {
+  return presentRevised(order, SKIPPED_SENTENCE);
+}
+
+/** Formats the skip page: the choices, the limit notes, or the lock message. */
+export function presentSkip(order: DeliveryOrder, options: SkipOptions): SkipView {
+  const error = lockedError(order);
+  if (error) {
+    return { kind: "locked", message: error };
+  }
+  if (options.choices.length === 0) {
+    return { kind: "exhausted", notes: [ERROR_MAX_SKIP, SKIP_LIMIT_NOTE] };
+  }
   return {
-    sentence: RESCHEDULED_SENTENCE,
+    kind: "choices",
+    warning: options.hidden ? SKIP_WARNING : undefined,
+    options: options.choices.map((choice) => ({
+      value: choice.length,
+      label: `${choice.length}, ${RESUME_WORD} ${formatCivilDate(choice.start)}`,
+    })),
+    buttonLabel: SKIP_BUTTON,
+  };
+}
+
+function presentRevised(order: DeliveryOrder, sentence: string): RescheduledView {
+  return {
+    sentence,
     windowLabel: formatWindow(order.window),
     cutoffLabel: formatCutoff(order.window.cutoff),
     dashboardLabel: DASHBOARD_LINK,
@@ -358,6 +400,7 @@ function historyRows(state: ShopState, subscription: Subscription | undefined): 
   const delivered = orders.find((order) => order.status === STATUS_DELIVERED);
   return [
     { label: OBSERVE_ORDERS, value: orders.map((order) => order.status).join(", ") },
+    { label: OBSERVE_CANCEL_REASON, value: orders.find((order) => order.reason)?.reason ?? STATUS_NONE },
     { label: OBSERVE_DELIVERED_TOTAL, value: String(delivered?.snapshot?.estimate.totalPence ?? 0) },
   ];
 }

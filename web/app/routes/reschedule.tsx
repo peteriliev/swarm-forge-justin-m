@@ -1,4 +1,4 @@
-import { useActionData, useLoaderData } from "react-router";
+import { Link, useActionData, useLoaderData } from "react-router";
 import { NEW_START_LABEL, SAVE_NEW_DATE } from "../copy";
 import { reschedulePage, saveReschedule } from "../server/reschedule.server";
 import { FieldError, TextField } from "../ui/forms";
@@ -30,6 +30,7 @@ export default function Reschedule() {
         <FieldError message={posted?.error} />
         <button type="submit">{SAVE_NEW_DATE}</button>
       </form>
+      <Link to={page.skipHref}>{page.skipLabel}</Link>
     </main>
   );
 }

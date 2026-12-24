@@ -17,7 +17,7 @@ import type {
   OutboxPort,
   ProfilePort,
 } from "./ports";
-import type { CustomerProfile, DeliveryOrder, Subscription } from "./types";
+import type { CustomerProfile, DeliveryOrder, DeliveryWindow, Subscription } from "./types";
 
 export type DeliveryEvent = typeof EVENT_DISPATCH | typeof EVENT_DELIVERED;
 
@@ -96,11 +96,21 @@ function nextOrder(
   profile: CustomerProfile,
   deps: DeliveryDeps,
 ): DeliveryOrder {
+  const window = nextWindow(delivered.standardWindow, subscription.standardOrder.frequency);
+  return buildScheduled(window, subscription, profile, deps);
+}
+
+/** Builds a Scheduled order for a window from the standard order, the profile and current prices. */
+export function buildScheduled(
+  window: DeliveryWindow,
+  subscription: Subscription,
+  profile: CustomerProfile,
+  deps: DeliveryDeps,
+): DeliveryOrder {
   const quantities = Object.fromEntries(
     subscription.standardOrder.lines.map((line) => [line.sku, line.quantity]),
   );
   const price = deps.catalogue.price;
-  const window = nextWindow(delivered.standardWindow, subscription.standardOrder.frequency);
   return {
     id: deps.ids.nextDelivery(),
     subscriptionId: subscription.id,
