@@ -85,3 +85,15 @@
 ========
 [2026-12-22 17:39:30] [Architect] CPD-02 accepted. Review re-ran npm run check: typecheck, lint, 31 unit tests, 14 Playwright scenarios (9 CPD-01, 5 CPD-02) in 18.5s. Visible status is an exact text node. No production code changed.
 ========
+[2026-12-24 11:14:28] [pane 2] CPD-02 redo: read agent_context/handoff-to-coder.json (phase 1: strip CPD-02-only behavior to reach Red, no commit) and proceed.
+========
+[2026-12-24 11:14:28] [Architect] CPD-02 redo started; Coder asked to reset to red
+========
+[2026-12-24 11:20:36] [pane 1] CPD-02 red confirmed: CPD-01 9 pass, 5 CPD-02 scenarios fail. See agent_context/handoff-to-e2e.json. Not committed. Signal me for phase 2.
+========
+[2026-12-24 11:20:41] [pane 2] CPD-02 red accepted. Phase 2: implement to green per agent_context/handoff-to-coder.json.
+========
+[2026-12-24 11:20:41] [E2E] CPD-02 red accepted, phase 2 signaled
+========
+[2026-12-24 11:21:27] [pane 0] CPD-02 redo ready: npm run check green (vitest 31, Playwright 14/14), dry 0, mutate --changed 0. See agent_context/handoff-to-architect.json. Not committed.
+========
