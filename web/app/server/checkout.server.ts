@@ -1,9 +1,9 @@
 import { placeOrder } from "../domain/place-order";
 import type { Address, DeliveryWindow, PaymentToken } from "../domain/types";
 import { validateDetails } from "../domain/details";
-import { estimateFromUnitPrices, linesFor } from "../domain/estimate";
+import { mixEstimate, mixLines, type Quantities } from "../domain/mix";
 import { tokeniseCard } from "../domain/card";
-import { AMBER_CARTONS, ERROR_CARD, MARKETING_YES } from "../domain/market";
+import { ERROR_CARD, MARKETING_YES } from "../domain/market";
 import type { DetailsErrors } from "../domain/types";
 import type { ReviewView } from "../view-models";
 import { getShop, placeOrderDeps, projectNow } from "./composition.server";
@@ -12,7 +12,7 @@ import { formText, redirectSeeOther, requireCustomer } from "./http.server";
 import { logConfirmed } from "./log.server";
 import { presentReview } from "./present.server";
 import type { Draft } from "./state.server";
-import { ensureDraft } from "./state.server";
+import { draftQuantities, ensureDraft } from "./state.server";
 
 const DATE_PATH = "/configure/date";
 const DETAILS_PATH = "/checkout/details";
@@ -75,13 +75,12 @@ export function reviewPage(request: Request): ReviewView {
   const shop = getShop();
   projectNow(shop);
   const draft = requireComplete(shop.state.drafts.get(requireCustomer(request)));
-  const unit = shop.catalogue.amber();
   return presentReview({
     fullName: draft.fullName,
     token: draft.token,
     window: draft.window,
-    lines: linesFor(unit),
-    estimate: estimateFromUnitPrices(unit, AMBER_CARTONS),
+    lines: mixLines(draft.quantities),
+    estimate: mixEstimate(draft.quantities),
   });
 }
 
@@ -140,6 +139,7 @@ type CompleteDraft = {
   address: Address;
   token: PaymentToken;
   window: DeliveryWindow;
+  quantities: Quantities;
 };
 
 function requireComplete(draft: Draft | undefined): CompleteDraft {
@@ -171,6 +171,7 @@ function completeDraft(draft: Draft): CompleteDraft | undefined {
     address: draft.address,
     token: draft.token,
     window: draft.window,
+    quantities: draftQuantities(draft),
   };
 }
 
@@ -182,6 +183,7 @@ function commandFrom(draft: CompleteDraft, form: FormData) {
     address: draft.address,
     token: draft.token,
     window: draft.window,
+    quantities: draft.quantities,
     termsVersion: formText(form, TERMS_FIELD),
     marketingOptIn: formText(form, MARKETING_FIELD) === MARKETING_YES,
   };

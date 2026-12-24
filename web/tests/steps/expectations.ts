@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import {
+  CARTON_COUNT_TEXT,
   CASE_SENSITIVE,
   DIGITS_ONLY,
   FIELD_CONTROLS,
@@ -26,7 +27,16 @@ export async function expectSeen(page: Page, text: string): Promise<void> {
     await expect(page.getByText(text, { exact: true })).toBeVisible();
     return;
   }
+  if (CARTON_COUNT_TEXT.test(text)) {
+    // "1 carton" must not pass on "11 cartons" or "1 cartons".
+    await expect(page.getByText(cartonCountPattern(text)).first()).toBeVisible();
+    return;
+  }
   await expect(page.locator("body")).toContainText(text, CASE_SENSITIVE);
+}
+
+function cartonCountPattern(text: string): RegExp {
+  return new RegExp(`(?:^|[^\\d])${escapeRegExp(text)}(?![A-Za-z])`);
 }
 
 export async function expectNotSeen(page: Page, text: string): Promise<void> {

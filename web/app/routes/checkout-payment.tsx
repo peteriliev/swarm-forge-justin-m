@@ -2,7 +2,7 @@ import { useActionData } from "react-router";
 import { LABEL_CARD_NUMBER, LABEL_EXPIRY_MONTH, LABEL_EXPIRY_YEAR } from "../copy";
 import { savePayment } from "../server/checkout.server";
 import { prepareStep } from "../server/configure.server";
-import { ContinueForm, TextField } from "../ui/forms";
+import { ContinueForm, TextField, FieldError } from "../ui/forms";
 
 export function loader({ request }: { request: Request }) {
   return prepareStep(request);
@@ -24,11 +24,4 @@ export default function CheckoutPayment() {
       </ContinueForm>
     </main>
   );
-}
-
-function FieldError({ message }: { message?: string }) {
-  if (!message) {
-    return null;
-  }
-  return <p>{message}</p>;
 }

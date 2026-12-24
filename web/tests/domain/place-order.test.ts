@@ -34,6 +34,24 @@ describe("place order", () => {
     expect(harness.outbox).toContain("subscription_confirmed");
   });
 
+  it("stores the ordered mix and its estimate", () => {
+    const harness = createHarness();
+    const quantities = { "heets-amber": 2, "heets-yellow": 1, "veev-classic-auburn": 2 };
+    const result = placeOrder(validCommand({ quantities }), harness.deps);
+    expect(result.ok).toBe(true);
+    if (!result.ok) {
+      return;
+    }
+    expect(result.subscription.standardOrder.lines.map((line) => line.sku)).toEqual([
+      "heets-amber",
+      "heets-yellow",
+      "veev-classic-auburn",
+      "iqos-cleaning-sticks",
+    ]);
+    expect(result.delivery.lines).toEqual(result.subscription.standardOrder.lines);
+    expect(result.delivery.estimate.totalPence).toBe(18_250);
+  });
+
   it("fails a missing name before a subscription exists", () => {
     const harness = createHarness();
     const result = placeOrder(validCommand({ fullName: "" }), harness.deps);
@@ -97,6 +115,7 @@ function validCommand(overrides: Partial<PlaceOrderCommand> = {}): PlaceOrderCom
       end: { year: 2021, month: 1, day: 4 },
       cutoff: { year: 2020, month: 12, day: 25 },
     },
+    quantities: { "heets-amber": 2 },
     termsVersion: "cpd-gtc-2020-08",
     marketingOptIn: true,
     ...overrides,

@@ -97,3 +97,13 @@
 ========
 [2026-12-24 11:21:27] [pane 0] CPD-02 redo ready: npm run check green (vitest 31, Playwright 14/14), dry 0, mutate --changed 0. See agent_context/handoff-to-architect.json. Not committed.
 ========
+[2026-12-24 12:30:01] [pane 1] CPD-03 started: read agent_context/handoff-to-e2e.json and agent_context/cpd-03-architecture.md. Write step bindings, confirm Red, then hand to the Coder.
+========
+[2026-12-24 12:30:01] [Architect] CPD-03 feature committed, E2E notified
+========
+[2026-12-24 12:36:57] [pane 2] CPD-03 red confirmed. Read agent_context/handoff-to-coder.json (includes contract choices for stock skus and observe labels) and implement to green.
+========
+[2026-12-24 12:36:58] [E2E] CPD-03 bindings written, red confirmed, handed to Coder
+========
+[2026-12-24 12:43:34] [pane 0] CPD-03 ready: check green (vitest 51, Playwright 24/24), dry 0, mutate --changed 0. See agent_context/handoff-to-architect.json. Not committed.
+========

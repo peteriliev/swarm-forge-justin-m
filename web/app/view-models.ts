@@ -13,6 +13,26 @@ export type LineView = {
   priceLabel?: string;
 };
 
+export type TypeOption = {
+  label: string;
+  checked: boolean;
+};
+
+export type ItemRow = {
+  sku: string;
+  fieldLabel: string;
+  label: string;
+  quantity: string;
+  outOfStock: boolean;
+};
+
+export type ItemsView = {
+  rows: ItemRow[];
+  countLabel: string;
+  lines: LineView[];
+  prices: PriceView;
+};
+
 export type DateView = {
   startLabel: string;
   windowLabel: string;
@@ -34,7 +54,7 @@ export type ReviewView = {
 };
 
 export type TypeView =
-  | { blocked: false }
+  | { blocked: false; options: TypeOption[] }
   | {
       blocked: true;
       message: string;

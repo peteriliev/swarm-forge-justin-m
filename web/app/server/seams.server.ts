@@ -1,3 +1,4 @@
+import { parseQuantity } from "../domain/mix";
 import { subscriptionStatus } from "../domain/subscription";
 import { getShop, projectNow } from "./composition.server";
 import {
@@ -11,7 +12,7 @@ import {
   safeNext,
   seamsClosed,
 } from "./http.server";
-import { findSubscription, resetState } from "./state.server";
+import { findSubscription, resetState, setStock } from "./state.server";
 
 const STATUS_FIELD = "status";
 
@@ -69,5 +70,21 @@ export async function setStatus(request: Request): Promise<Response> {
     return badRequest();
   }
   subscription.status = status;
+  return noContent();
+}
+
+/** Sets the on-hand stock of one flavour sku. */
+export async function setStockSeam(request: Request): Promise<Response> {
+  const closed = seamsClosed();
+  if (closed) {
+    return closed;
+  }
+  const shop = getShop();
+  projectNow(shop);
+  const form = await request.formData();
+  const onHand = formText(form, "onHand");
+  if (!/^\d+$/.test(onHand) || !setStock(shop.state, formText(form, "sku"), parseQuantity(onHand))) {
+    return badRequest();
+  }
   return noContent();
 }

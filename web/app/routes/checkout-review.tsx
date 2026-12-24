@@ -1,7 +1,7 @@
 import { useActionData, useLoaderData } from "react-router";
 import { PLACE_ORDER_LABEL } from "../copy";
 import { openReview, submitOrder } from "../server/checkout.server";
-import { CheckField } from "../ui/forms";
+import { CheckField, FieldError } from "../ui/forms";
 import { OrderLines, PriceBreakdown } from "../ui/summary";
 import type { ReviewView } from "../view-models";
 
@@ -46,11 +46,4 @@ function ReviewSummary({ review }: { review: ReviewView }) {
       <p>{review.helper}</p>
     </>
   );
-}
-
-function FieldError({ message }: { message?: string }) {
-  if (!message) {
-    return null;
-  }
-  return <p>{message}</p>;
 }

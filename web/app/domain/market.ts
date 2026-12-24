@@ -16,10 +16,13 @@ export const SHIPPING_PENCE = 0;
 
 export const AMBER_SKU = "heets-amber";
 export const STICKS_SKU = "iqos-cleaning-sticks";
-export const AMBER_ON_HAND = 1;
+export const DEFAULT_ON_HAND = 100;
 export const OUT_OF_STOCK = 0;
 
 export const PRODUCT_HEETS = "HEETS";
+export const PRODUCT_VEEV = "VEEV";
+export const MIN_CARTONS = 2;
+export const MAX_CARTONS = 5;
 export const FREQUENCY_MONTHLY = "monthly" as const;
 export const STATUS_ACTIVE = "Active" as const;
 export const STATUS_PAUSED = "Paused" as const;
@@ -61,6 +64,11 @@ export const ERROR_CITY = "Enter your city.";
 export const ERROR_POSTCODE = "Enter your postcode.";
 export const ERROR_CARD = "Enter a card number we can store.";
 export const ERROR_TERMS = "Accept the terms to place the order.";
+export const ERROR_NO_TYPE = "Select at least one product type.";
+export const ERROR_EMPTY_TYPE =
+  "Choose at least one carton for each product type you select.";
+export const ERROR_LIMITS =
+  "A minimum of 2 cartons and a maximum of 5 cartons apply to the whole order.";
 export const ERROR_ALREADY_SUBSCRIBED =
   "It looks like you already have a subscription set up. However, if you'd like a change, you can change your order.";
 

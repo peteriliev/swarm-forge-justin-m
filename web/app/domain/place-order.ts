@@ -1,7 +1,6 @@
 import { firstDetailsError } from "./details";
-import { estimateFromUnitPrices, linesFor } from "./estimate";
+import { mixEstimate, mixLines, type Quantities } from "./mix";
 import {
-  AMBER_CARTONS,
   ERROR_ALREADY_SUBSCRIBED,
   ERROR_TERMS,
   EVENT_CONFIRMED,
@@ -39,6 +38,7 @@ export type PlaceOrderCommand = {
   address: Address;
   token: PaymentToken;
   window: DeliveryWindow;
+  quantities: Quantities;
   termsVersion: string;
   marketingOptIn: boolean;
 };
@@ -106,9 +106,8 @@ function toDetails(command: PlaceOrderCommand) {
 }
 
 function commitOrder(command: PlaceOrderCommand, deps: PlaceOrderDeps): PlaceOrderResult {
-  const unit = deps.catalogue.amber();
-  const estimate = estimateFromUnitPrices(unit, AMBER_CARTONS);
-  const lines = linesFor(unit);
+  const estimate = mixEstimate(command.quantities);
+  const lines = mixLines(command.quantities);
   const subscription = buildSubscription(command, deps.ids.nextSubscription(), lines);
   const delivery = buildDelivery(command, subscription, deps.ids.nextDelivery(), estimate);
   const profile = buildProfile(command);

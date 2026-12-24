@@ -9,7 +9,11 @@ const serverStartTimeoutMs = 120_000;
 
 const testDir = defineBddConfig({
   featuresRoot: "..",
-  features: ["../features/cpd-01-subscribe.feature", "../features/cpd-02-one-subscription.feature"],
+  features: [
+    "../features/cpd-01-subscribe.feature",
+    "../features/cpd-02-one-subscription.feature",
+    "../features/cpd-03-mix-and-limits.feature",
+  ],
   steps: "tests/steps/**/*.ts",
 });
 

@@ -1,6 +1,5 @@
 import {
-  AMBER_LABEL,
-  CARTON_WORD,
+  CARTONS_FIELD_SUFFIX,
   CHANGE_ORDER_LINK,
   CONFIRMED_SENTENCE,
   DASHBOARD_HEADING,
@@ -16,8 +15,12 @@ import {
   STICKS_LABEL,
   TERMS_CHECKBOX,
 } from "../copy";
+import { FLAVOURS, flavourBySku, flavoursOfTypes } from "../domain/flavours";
+import { cartonsText, mixEstimate, mixLines, PRODUCT_TYPES, totalCartons, type Quantities } from "../domain/mix";
+import type { StockPort } from "../domain/ports";
 import {
   ERROR_ALREADY_SUBSCRIBED,
+  MAX_CARTONS,
   MARKETING_NO,
   MARKETING_YES,
   STATUS_NONE,
@@ -29,6 +32,8 @@ import type {
   ConfirmationView,
   DashboardView,
   DateView,
+  ItemRow,
+  ItemsView,
   LineView,
   ObserveRow,
   ObserveView,
@@ -38,6 +43,7 @@ import type {
 import { formatCivilDate, formatCutoff, formatFreeAmount, formatWindow, priceView } from "./format.server";
 import { findSubscription, type ShopState } from "./state.server";
 
+const OBSERVE_DRAFT_QUANTITY = "Draft quantity ";
 const OBSERVE_CAPTURE = "Capture calls";
 const OBSERVE_OUTBOX = "Outbox";
 const OBSERVE_STATUS = "Status";
@@ -47,6 +53,42 @@ const OBSERVE_REFERENCE = "Reference";
 const OBSERVE_SUBSCRIPTIONS = "Subscriptions";
 const DASHBOARD_HREF = "/dashboard";
 const LANDING_HREF = "/";
+
+/** Formats the product type checkboxes. */
+export function presentTypes(selected: readonly string[]): TypeView {
+  return {
+    blocked: false,
+    options: PRODUCT_TYPES.map((label) => ({ label, checked: selected.includes(label) })),
+  };
+}
+
+/** Formats the items step: a field per flavour, the running count, and the estimate. */
+export function presentItems(
+  types: readonly string[],
+  quantities: Quantities,
+  stock: StockPort,
+): ItemsView {
+  return {
+    rows: flavoursOfTypes(types).map((flavour) => itemRow(flavour, quantities, stock)),
+    countLabel: `${totalCartons(quantities)} / ${MAX_CARTONS} cartons max`,
+    lines: lineViews(mixLines(quantities)),
+    prices: priceView(mixEstimate(quantities)),
+  };
+}
+
+function itemRow(
+  flavour: { sku: string; label: string },
+  quantities: Quantities,
+  stock: StockPort,
+): ItemRow {
+  return {
+    sku: flavour.sku,
+    label: flavour.label,
+    fieldLabel: `${flavour.label}${CARTONS_FIELD_SUFFIX}`,
+    quantity: String(quantities[flavour.sku] ?? 0),
+    outOfStock: stock.available(flavour.sku) <= 0,
+  };
+}
 
 /** Formats the single offered start for the date step. */
 export function presentDate(window: DeliveryWindow): DateView {
@@ -139,10 +181,19 @@ export function presentObserve(state: ShopState, customerId: string | undefined)
   const subscription = findSubscription(state, customerId);
   const rows = baseRows(state, subscription);
   rows.push(countRow(state, customerId));
+  rows.push(...draftRows(state, customerId));
   if (subscription) {
     rows.push({ label: OBSERVE_REFERENCE, value: subscription.id });
   }
   return { rows };
+}
+
+function draftRows(state: ShopState, customerId: string | undefined): ObserveRow[] {
+  const draft = customerId ? state.drafts.get(customerId) : undefined;
+  return FLAVOURS.map((flavour) => ({
+    label: `${OBSERVE_DRAFT_QUANTITY}${flavour.label}`,
+    value: String(draft?.quantities?.[flavour.sku] ?? 0),
+  }));
 }
 
 function countRow(state: ShopState, customerId: string | undefined): ObserveRow {
@@ -184,13 +235,13 @@ function lineView(line: OrderLine): LineView {
   if (line.sku === STICKS_SKU) {
     return sticksView(line);
   }
-  return amberView(line);
+  return flavourView(line);
 }
 
-function amberView(line: OrderLine): LineView {
+function flavourView(line: OrderLine): LineView {
   return {
-    label: AMBER_LABEL,
-    quantityLabel: `${line.quantity} ${CARTON_WORD}`,
+    label: flavourBySku(line.sku)?.label ?? line.sku,
+    quantityLabel: cartonsText(line.quantity),
   };
 }
 

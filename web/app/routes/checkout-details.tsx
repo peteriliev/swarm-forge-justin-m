@@ -9,7 +9,7 @@ import {
 } from "../copy";
 import { prepareStep } from "../server/configure.server";
 import { saveDetails } from "../server/checkout.server";
-import { ContinueForm, TextField } from "../ui/forms";
+import { ContinueForm, TextField, FieldError } from "../ui/forms";
 
 export function loader({ request }: { request: Request }) {
   return prepareStep(request);
@@ -47,11 +47,4 @@ export default function CheckoutDetails() {
       </ContinueForm>
     </main>
   );
-}
-
-function FieldError({ message }: { message?: string }) {
-  if (!message) {
-    return null;
-  }
-  return <p>{message}</p>;
 }

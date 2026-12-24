@@ -71,3 +71,18 @@ export const EDIT_CONTROL = /^edit$/i;
 export const SKIP_CONTROL = /^skip$/i;
 export const RESCHEDULE_CONTROL = /^reschedule$/i;
 export const LOGIN_HEADING = /log in|sign in|login/i;
+
+export const STOCK_PATH = "/__test/stock";
+export const ITEMS_STEP_CONTINUES = 2;
+export const PRODUCT_TYPES = ["HEETS", "VEEV"] as const;
+export const TYPE_PATH = "/configure/type";
+export const UPDATE_ESTIMATE_BUTTON = "Update estimate";
+export const CARTONS_LABEL_SUFFIX = " cartons";
+export const DRAFT_QUANTITY_LABEL_PREFIX = "Draft quantity ";
+export const CARTON_COUNT_TEXT = /^\d+ (?:\/ \d+ )?cartons?(?: max)?$/;
+export const FLAVOUR_SKUS: Readonly<Record<string, string>> = {
+  Amber: "heets-amber",
+  Yellow: "heets-yellow",
+  Turquoise: "heets-turquoise",
+  "Classic Auburn": "veev-classic-auburn",
+};

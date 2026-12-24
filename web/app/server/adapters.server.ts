@@ -1,9 +1,7 @@
 import { formatReference } from "../domain/ids";
 import {
-  AMBER_ON_HAND,
-  AMBER_SKU,
+  DEFAULT_ON_HAND,
   ORDER_PREFIX,
-  OUT_OF_STOCK,
   SUBSCRIPTION_PREFIX,
 } from "../domain/market";
 import { amberUnitPrice } from "../domain/estimate";
@@ -46,14 +44,11 @@ export function createCatalogue(): CataloguePort {
   };
 }
 
-/** In-memory stock. This slice does not read it during place order. */
-export function createStock(): StockPort {
+/** In-memory stock. Every flavour is in stock until a seam sets it. */
+export function createStock(state: ShopState): StockPort {
   return {
     available(sku: string) {
-      if (sku === AMBER_SKU) {
-        return AMBER_ON_HAND;
-      }
-      return OUT_OF_STOCK;
+      return state.stock.get(sku) ?? DEFAULT_ON_HAND;
     },
   };
 }

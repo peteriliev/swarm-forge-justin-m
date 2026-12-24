@@ -30,3 +30,11 @@ export function CheckField({ label, name, value }: { label: string; name: string
     </p>
   );
 }
+
+/** Shows a validation message, or nothing when there is none. */
+export function FieldError({ message }: { message?: string }) {
+  if (!message) {
+    return null;
+  }
+  return <p>{message}</p>;
+}

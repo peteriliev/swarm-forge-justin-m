@@ -1,13 +1,18 @@
-import { AMBER_LABEL, HEETS_LABEL } from "../copy";
 import { deliveryWindow } from "../domain/offer";
-import { FREQUENCY_MONTHLY, PRODUCT_HEETS } from "../domain/market";
-import type { DateView, TypeView } from "../view-models";
+import { flavoursOfTypes } from "../domain/flavours";
+import { FREQUENCY_MONTHLY } from "../domain/market";
+import { normalizeTypes, parseQuantity, pruneQuantities, validateMix, validateTypes, type Quantities } from "../domain/mix";
+import type { StockPort } from "../domain/ports";
+import type { DateView, ItemsView, TypeView } from "../view-models";
 import { getShop, projectNow } from "./composition.server";
 import { refuseSecond } from "./guard.server";
-import { readCustomerId, redirectSeeOther, requireCustomer } from "./http.server";
-import { presentBlockedConfigurator, presentDate } from "./present.server";
-import { ensureDraft, findSubscription } from "./state.server";
+import { formText, readCustomerId, redirectSeeOther, requireCustomer } from "./http.server";
+import { presentBlockedConfigurator, presentDate, presentItems, presentTypes } from "./present.server";
+import { draftQuantities, draftTypes, ensureDraft, findSubscription } from "./state.server";
 
+const TYPE_FIELD = "type";
+const INTENT_FIELD = "intent";
+const INTENT_UPDATE = "update";
 const FREQUENCY_PATH = "/configure/frequency";
 const ITEMS_PATH = "/configure/items";
 const DATE_PATH = "/configure/date";
@@ -35,16 +40,16 @@ export function typePage(request: Request): TypeView {
   if (findSubscription(shop.state, readCustomerId(request))) {
     return presentBlockedConfigurator();
   }
-  return { blocked: false };
+  return presentTypes(draftTypes(draftOf(request)));
 }
 
-/** Stores HEETS on the draft and moves to frequency. */
-export function saveProduct(request: Request): Response {
+/** Stores the selected product types, or returns the message to show. */
+export async function saveTypes(request: Request): Promise<Response | { error: string }> {
   const refused = refuseSecond(request);
   if (refused) {
     return refused;
   }
-  return writeProduct(request);
+  return writeTypes(request);
 }
 
 /** Stores the monthly cadence and moves to items. */
@@ -56,8 +61,16 @@ export function saveFrequency(request: Request): Response {
   return writeFrequency(request);
 }
 
-/** Stores Amber on the draft and moves to the start date. */
-export function saveItems(request: Request): Response {
+/** Shows the items step with the running count and estimate. */
+export function itemsPage(request: Request): ItemsView {
+  const shop = getShop();
+  projectNow(shop);
+  const draft = draftOf(request);
+  return presentItems(draftTypes(draft), draftQuantities(draft), shop.stock);
+}
+
+/** Stores the cartons, then updates the estimate or continues when the mix is valid. */
+export async function saveItems(request: Request): Promise<Response | { error: string }> {
   const refused = refuseSecond(request);
   if (refused) {
     return refused;
@@ -83,9 +96,17 @@ export function saveDate(request: Request): Response {
   return storeDate(request);
 }
 
-function writeProduct(request: Request): Response {
-  const draft = draftFor(request);
-  draft.product = PRODUCT_HEETS;
+async function writeTypes(request: Request): Promise<Response | { error: string }> {
+  const shop = getShop();
+  projectNow(shop);
+  const types = normalizeTypes(typesFrom(await request.formData()));
+  const error = validateTypes(types);
+  if (error) {
+    return { error };
+  }
+  const draft = ensureDraft(shop.state, requireCustomer(request));
+  draft.types = types;
+  draft.quantities = pruneQuantities(types, draftQuantities(draft));
   return redirectSeeOther(FREQUENCY_PATH);
 }
 
@@ -95,10 +116,49 @@ function writeFrequency(request: Request): Response {
   return redirectSeeOther(ITEMS_PATH);
 }
 
-function writeItems(request: Request): Response {
-  const draft = draftFor(request);
-  draft.flavour = AMBER_LABEL;
+async function writeItems(request: Request): Promise<Response | { error: string }> {
+  const shop = getShop();
+  projectNow(shop);
+  const form = await request.formData();
+  const draft = ensureDraft(shop.state, requireCustomer(request));
+  const types = draftTypes(draft);
+  draft.types = types;
+  draft.quantities = quantitiesFrom(form, types, shop.stock);
+  if (formText(form, INTENT_FIELD) === INTENT_UPDATE) {
+    return redirectSeeOther(ITEMS_PATH);
+  }
+  const error = validateMix(types, draft.quantities);
+  if (error) {
+    return { error };
+  }
   return redirectSeeOther(DATE_PATH);
+}
+
+function typesFrom(form: FormData): string[] {
+  return form.getAll(TYPE_FIELD).filter((value): value is string => typeof value === "string");
+}
+
+function quantitiesFrom(form: FormData, types: string[], stock: StockPort): Quantities {
+  const quantities: Quantities = {};
+  for (const flavour of flavoursOfTypes(types)) {
+    quantities[flavour.sku] = postedQuantity(form, flavour.sku, stock);
+  }
+  return quantities;
+}
+
+function postedQuantity(form: FormData, sku: string, stock: StockPort): number {
+  if (stock.available(sku) <= 0) {
+    return 0;
+  }
+  return parseQuantity(formText(form, sku));
+}
+
+function draftOf(request: Request) {
+  const customerId = readCustomerId(request);
+  if (!customerId) {
+    return undefined;
+  }
+  return getShop().state.drafts.get(customerId);
 }
 
 function datePage(): DateView {
@@ -118,7 +178,5 @@ function storeDate(request: Request): Response {
 function draftFor(request: Request) {
   const shop = getShop();
   projectNow(shop);
-  const draft = ensureDraft(shop.state, requireCustomer(request));
-  draft.product = draft.product ?? HEETS_LABEL;
-  return draft;
+  return ensureDraft(shop.state, requireCustomer(request));
 }

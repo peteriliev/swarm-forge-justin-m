@@ -88,7 +88,7 @@ function createShop(): Shop {
     state,
     clock: createClock(state),
     catalogue: createCatalogue(),
-    stock: createStock(),
+    stock: createStock(state),
     profiles: createProfiles(state),
     capture: createCapture(state),
     deliveryEvents: createDeliveryEvents(state),

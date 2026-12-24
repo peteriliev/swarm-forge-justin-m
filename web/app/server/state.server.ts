@@ -1,4 +1,6 @@
-import { INITIAL_SEQUENCE, RESET_INSTANT } from "../domain/market";
+import { flavourBySku } from "../domain/flavours";
+import { INITIAL_SEQUENCE, PRODUCT_HEETS, RESET_INSTANT } from "../domain/market";
+import { defaultQuantities, pruneQuantities, type Quantities } from "../domain/mix";
 import type {
   Address,
   CustomerProfile,
@@ -10,9 +12,9 @@ import type {
 
 export type Draft = {
   customerId: string;
-  product?: string;
+  types?: string[];
   frequency?: "monthly";
-  flavour?: string;
+  quantities?: Quantities;
   window?: DeliveryWindow;
   fullName?: string;
   phone?: string;
@@ -27,6 +29,7 @@ export type ShopState = {
   drafts: Map<string, Draft>;
   subscriptions: Map<string, Subscription>;
   deliveries: Map<string, DeliveryOrder>;
+  stock: Map<string, number>;
   outbox: string[];
   captureLog: string[];
   deliveryQueue: string[];
@@ -43,6 +46,7 @@ export function createState(): ShopState {
     drafts: new Map(),
     subscriptions: new Map(),
     deliveries: new Map(),
+    stock: new Map(),
     outbox: [],
     captureLog: [],
     deliveryQueue: [],
@@ -60,6 +64,7 @@ export function resetState(state: ShopState): void {
   state.drafts = fresh.drafts;
   state.subscriptions = fresh.subscriptions;
   state.deliveries = fresh.deliveries;
+  state.stock = fresh.stock;
   state.outbox = fresh.outbox;
   state.captureLog = fresh.captureLog;
   state.deliveryQueue = fresh.deliveryQueue;
@@ -107,4 +112,23 @@ export function findDelivery(state: ShopState, subscriptionId: string): Delivery
     }
   }
   return undefined;
+}
+
+/** The product types on the draft. HEETS is the entry default. */
+export function draftTypes(draft: Draft | undefined): string[] {
+  return draft?.types ?? [PRODUCT_HEETS];
+}
+
+/** The draft cartons for the selected types. Amber x2 is the entry default. */
+export function draftQuantities(draft: Draft | undefined): Quantities {
+  return pruneQuantities(draftTypes(draft), draft?.quantities ?? defaultQuantities());
+}
+
+/** Overrides the on-hand stock of a known sku. Returns false for an unknown sku. */
+export function setStock(state: ShopState, sku: string, onHand: number): boolean {
+  if (!flavourBySku(sku)) {
+    return false;
+  }
+  state.stock.set(sku, onHand);
+  return true;
 }

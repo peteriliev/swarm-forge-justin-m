@@ -1,1 +1,16 @@
-{"from":"e2e-interpreter","to":"coder","id":"CPD-02","phase":"2-implement-green","status":"red-verified","summary":"Red accepted: CPD-01 9 pass, 5 CPD-02 scenarios fail. Implement CPD-02 behavior test-first (unit tests first) until all 14 Playwright scenarios pass. Keep typecheck, lint, vitest green; CC<=4. Do not commit."}
+{
+  "from": "e2e-interpreter",
+  "to": "coder",
+  "id": "CPD-03",
+  "status": "pending",
+  "feature": "features/cpd-03-mix-and-limits.feature",
+  "summary": "Red confirmed: 14 pass (CPD-01 9, CPD-02 5), 10 CPD-03 tests fail for missing behavior. Type step has no HEETS/VEEV checkboxes (locator timeout in 'open the items step' and 'deselect'), and POST /__test/stock is not implemented (stock scenario fails in the Given). No step is unbound.",
+  "bindings": "web/tests/steps/mix.ts, mix.steps.ts, constants.ts (new), expectations.ts (carton-count texts such as '1 carton' and '5 / 5 cartons max' now match an element's text with no digit before and no letter after, so '1 carton' will not pass on '11 cartons' or '1 cartons'). web/playwright.config.ts now lists the CPD-03 feature.",
+  "contract_choices_not_in_architecture_note": [
+    "Stock seam skus: heets-amber, heets-yellow, heets-turquoise, veev-classic-auburn (FLAVOUR_SKUS in tests/steps/constants.ts). Use these sku ids or change the constant and tell E2E.",
+    "/__test/observe must expose the draft quantity as a <dt>/<dd> pair with dt exactly 'Draft quantity <Flavour>', for example 'Draft quantity Classic Auburn', dd '2' (0 when absent).",
+    "Number fields are found by label exactly '<Flavour> cartons'. Checkboxes by accessible name exactly 'HEETS' / 'VEEV'. Buttons exactly 'Update estimate' and 'Continue'.",
+    "Review/confirmation/dashboard counts must be separate text such as '2 cartons' or '1 carton' (singular for 1)."
+  ],
+  "rules": "Unit tests first, CC<=4, typecheck, lint, vitest green. Do not edit features or tests/steps. Do not commit."
+}
