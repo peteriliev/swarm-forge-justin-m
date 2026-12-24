@@ -86,6 +86,14 @@ describe("apply a delivery event", () => {
     expect(run.outbox).toEqual([]);
   });
 
+  it("derives the next window from the standard window, not a rescheduled one", () => {
+    const run = harness();
+    const moved = { ...order("Dispatched", "Paid"), window: { ...window(), start: { year: 2021, month: 1, day: 8 } } };
+    applyDeliveryEvent("delivered", moved, subscription(), run.deps);
+    expect(run.saved[1]?.window.start).toEqual({ year: 2021, month: 2, day: 1 });
+    expect(run.saved[1]?.standardWindow).toEqual(run.saved[1]?.window);
+  });
+
   it("schedules the next bi-weekly order fourteen days later", () => {
     const run = harness();
     const every = subscription("biweekly");
@@ -193,6 +201,7 @@ function order(
       { sku: "iqos-cleaning-sticks", quantity: 1, unitPence: 0 },
     ],
     window: window(),
+    standardWindow: window(),
     estimate,
     shipTo: address,
     phone: "07700900123",

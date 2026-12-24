@@ -105,3 +105,8 @@ export const DELIVERY_ACCEPTED = 204;
 export const DELIVERY_REFUSED = 409;
 export const OBSERVE_ORDERS = "Orders";
 export const OBSERVE_DELIVERED_SNAPSHOT = "Delivered order snapshot total";
+
+export const RESCHEDULE_PATH = "/reschedule";
+export const LABEL_NEW_START_DATE = "New start date";
+export const SAVE_NEW_DATE_BUTTON = "Save new date";
+export const OBSERVE_STANDARD_WINDOW_START = "Standard window start";

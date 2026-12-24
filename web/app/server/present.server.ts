@@ -5,6 +5,8 @@ import {
   DASHBOARD_HEADING,
   AMOUNT_CHARGED_PREFIX,
   DASHBOARD_LINK,
+  RESCHEDULE_RANGE_PREFIX,
+  RESCHEDULED_SENTENCE,
   DISPATCHED_NOTICE,
   PAYMENT_DECLINED,
   PAYMENT_FAILED_NOTICE,
@@ -31,6 +33,8 @@ import {
   TERMS_CHECKBOX,
 } from "../copy";
 import { FLAVOURS, flavourBySku, flavoursOfTypes } from "../domain/flavours";
+import { lockedError } from "../domain/lock";
+import { rescheduleRange } from "../domain/reschedule";
 import { sameAddress } from "../domain/address";
 import { followingWindow } from "../domain/offer";
 import { cartonsText, countText, mixEstimate, mixLines, PRODUCT_TYPES, totalCartons, type Quantities } from "../domain/mix";
@@ -60,6 +64,8 @@ import type {
   LineView,
   ObserveRow,
   ObserveView,
+  RescheduledView,
+  RescheduleView,
   ReviewView,
   TypeView,
 } from "../view-models";
@@ -71,6 +77,7 @@ const PAID = "Paid";
 const DECLINED = "Declined";
 const OBSERVE_LAST_CAPTURED = "Last captured amount";
 const OBSERVE_SHIPMENTS = "Shipment events";
+const OBSERVE_STANDARD_START = "Standard window start";
 const OBSERVE_ORDERS = "Orders";
 const OBSERVE_DELIVERED_TOTAL = "Delivered order snapshot total";
 const OBSERVE_OPEN_ORDER = "Open order status";
@@ -84,6 +91,7 @@ const OBSERVE_MARKETING = "Marketing opt-in";
 const OBSERVE_REFERENCE = "Reference";
 const OBSERVE_SUBSCRIPTIONS = "Subscriptions";
 const DASHBOARD_HREF = "/dashboard";
+const RESCHEDULE_HREF = "/reschedule";
 const LANDING_HREF = "/";
 
 /** Formats the product type checkboxes. */
@@ -230,13 +238,45 @@ export function presentDashboard(subscription: Subscription, delivery: DeliveryO
     frequencyLabel: CADENCE_COPY[subscription.standardOrder.frequency].label,
     windowLabel: formatWindow(delivery.window),
     cutoffLabel: formatCutoff(delivery.window.cutoff),
+    rescheduleHref: rescheduleHref(delivery),
     orderStatusLabel: `${ORDER_STATUS_PREFIX}${delivery.status}`,
     paymentLines: paymentLines(delivery),
     showTotal: !delivery.snapshot || delivery.payment !== PAID,
     notices: orderNotices(delivery),
-    following: presentFollowing(delivery.window, subscription.standardOrder.frequency),
+    following: presentFollowing(delivery.standardWindow, subscription.standardOrder.frequency),
     lines: lineViews(priced(delivery).lines),
     prices: priceView(priced(delivery).estimate),
+  };
+}
+
+function rescheduleHref(delivery: DeliveryOrder): string | undefined {
+  if (delivery.status === STATUS_SCHEDULED) {
+    return RESCHEDULE_HREF;
+  }
+  return undefined;
+}
+
+/** Formats the reschedule page: the allowed range, or the lock message. */
+export function presentReschedule(order: DeliveryOrder): RescheduleView {
+  const error = lockedError(order);
+  if (error) {
+    return { form: false, message: error };
+  }
+  const range = rescheduleRange(order);
+  return {
+    form: true,
+    rangeLabel: `${RESCHEDULE_RANGE_PREFIX}${formatCivilDate(range.earliest)} and ${formatCivilDate(range.latest)}.`,
+  };
+}
+
+/** Formats the revised window and cut-off after a reschedule. */
+export function presentRescheduled(order: DeliveryOrder): RescheduledView {
+  return {
+    sentence: RESCHEDULED_SENTENCE,
+    windowLabel: formatWindow(order.window),
+    cutoffLabel: formatCutoff(order.window.cutoff),
+    dashboardLabel: DASHBOARD_LINK,
+    dashboardHref: DASHBOARD_HREF,
   };
 }
 
@@ -300,9 +340,17 @@ function orderRows(state: ShopState, subscription: Subscription | undefined): Ob
   return [
     { label: OBSERVE_OPEN_ORDER, value: delivery?.status ?? STATUS_NONE },
     ...historyRows(state, subscription),
+    { label: OBSERVE_STANDARD_START, value: standardStart(subscription) },
     ...standardRows(subscription),
     { label: OBSERVE_ADDRESS_COPIED, value: String(addressCopied(state, delivery)) },
   ];
+}
+
+function standardStart(subscription: Subscription | undefined): string {
+  if (!subscription) {
+    return "";
+  }
+  return formatCivilDate(subscription.standardOrder.window.start);
 }
 
 function historyRows(state: ShopState, subscription: Subscription | undefined): ObserveRow[] {

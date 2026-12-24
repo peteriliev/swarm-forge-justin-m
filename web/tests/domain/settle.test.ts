@@ -123,6 +123,7 @@ function order(status: DeliveryOrder["status"]): DeliveryOrder {
       { sku: "iqos-cleaning-sticks", quantity: 1, unitPence: 0 },
     ],
     window: window(),
+    standardWindow: window(),
     estimate: {
       standardPence: 10_000,
       commitmentPence: 500,

@@ -11,6 +11,8 @@ export default [
   route("checkout/review", "routes/checkout-review.tsx"),
   route("confirmation/:reference", "routes/confirmation.tsx"),
   route("dashboard", "routes/dashboard.tsx"),
+  route("reschedule", "routes/reschedule.tsx"),
+  route("reschedule/confirmation", "routes/reschedule-confirmation.tsx"),
   route("__test/reset", "routes/test-reset.tsx"),
   route("__test/fixture", "routes/test-fixture.tsx"),
   route("__test/clock", "routes/test-clock.tsx"),

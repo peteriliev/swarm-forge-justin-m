@@ -39,7 +39,8 @@ export function cutoffInstant(start: CivilDate): Date {
   return londonMidnight(addCalendarDays(start, -LEAD_DAYS));
 }
 
-function windowFromStart(start: CivilDate): DeliveryWindow {
+/** Returns the window that starts on a date: three days long, cut off seven days before. */
+export function windowFromStart(start: CivilDate): DeliveryWindow {
   return {
     start,
     end: addCalendarDays(start, WINDOW_EXTRA_DAYS),

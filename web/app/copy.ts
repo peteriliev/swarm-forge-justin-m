@@ -46,6 +46,12 @@ export const PAYMENT_FAILED_NOTICE =
   "Your payment was unsuccessful. To resume service, please update your payment details.";
 export const DISPATCHED_NOTICE =
   "Your order has been taken, and your order is on its way to you. Expect delivery within the next 2–4 days.";
+export const RESCHEDULE_LINK = "Reschedule or skip";
+export const RESCHEDULE_RANGE_PREFIX = "You can move this delivery to a start between ";
+export const NEW_START_LABEL = "New start date";
+export const SAVE_NEW_DATE = "Save new date";
+export const RESCHEDULED_SENTENCE =
+  "Your next delivery has been successfully rescheduled. Please see your revised dates below.";
 export const LABEL_FULL_NAME = "Full name";
 export const LABEL_PHONE = "Phone";
 export const LABEL_ADDRESS_LINE_1 = "Address line 1";

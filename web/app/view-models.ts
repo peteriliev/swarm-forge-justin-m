@@ -96,6 +96,7 @@ export type DashboardView =
       frequencyLabel: string;
       windowLabel: string;
       cutoffLabel: string;
+      rescheduleHref?: string;
       orderStatusLabel: string;
       paymentLines: string[];
       showTotal: boolean;
@@ -104,6 +105,18 @@ export type DashboardView =
       lines: LineView[];
       prices: PriceView;
     };
+
+export type RescheduleView =
+  | { form: true; rangeLabel: string }
+  | { form: false; message: string };
+
+export type RescheduledView = {
+  sentence: string;
+  windowLabel: string;
+  cutoffLabel: string;
+  dashboardLabel: string;
+  dashboardHref: string;
+};
 
 export type HomeView = {
   showFixture: boolean;

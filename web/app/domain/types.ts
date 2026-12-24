@@ -79,6 +79,7 @@ export type DeliveryOrder = {
   status: "Scheduled" | "Processing" | "Dispatched" | "Delivered";
   lines: OrderLine[];
   window: DeliveryWindow;
+  standardWindow: DeliveryWindow;
   estimate: Estimate;
   shipTo: Address;
   phone: string;

@@ -151,6 +151,7 @@ function buildDelivery(
     status: STATUS_SCHEDULED,
     lines: copyLines(subscription.standardOrder.lines),
     window: copyWindow(subscription.standardOrder.window),
+    standardWindow: copyWindow(subscription.standardOrder.window),
     estimate: { ...estimate },
     shipTo: copyAddress(command.address),
     phone: command.phone,

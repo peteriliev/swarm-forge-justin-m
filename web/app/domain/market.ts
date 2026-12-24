@@ -81,6 +81,12 @@ export const ERROR_LIMITS =
   "A minimum of 2 cartons and a maximum of 5 cartons apply to the whole order.";
 export const ERROR_BIWEEKLY = "Every 2 weeks orders must be exactly 2 cartons.";
 export const ERROR_LOCKED = "This order is being processed and cannot be changed.";
+export const ERROR_MAX_DELAY =
+  "This delivery has reached the maximum delay. A delivery must be completed before you can skip or reschedule again.";
+export const ERROR_TOO_SOON = "Choose a start date at least 7 days from now.";
+export const ERROR_DATE_FORMAT = "Enter the date as yyyy-mm-dd.";
+export const EVENT_RESCHEDULED = "reschedule_confirmed";
+export const MAX_RESCHEDULE_DAYS = 7;
 export const ERROR_ALREADY_SUBSCRIBED =
   "It looks like you already have a subscription set up. However, if you'd like a change, you can change your order.";
 

@@ -1,0 +1,120 @@
+import { describe, expect, it } from "vitest";
+import { rescheduleOrder, rescheduleRange } from "../../app/domain/reschedule";
+import type { DeliveryOrder } from "../../app/domain/types";
+
+const NOW = new Date("2020-12-01T00:00:00.000Z");
+const MAX_DELAY =
+  "This delivery has reached the maximum delay. A delivery must be completed before you can skip or reschedule again.";
+const TOO_SOON = "Choose a start date at least 7 days from now.";
+const LOCKED = "This order is being processed and cannot be changed.";
+const FORMAT = "Enter the date as yyyy-mm-dd.";
+
+describe("reschedule within a week", () => {
+  it("moves the window and recomputes the cut-off", () => {
+    const result = rescheduleOrder(order(), "2021-01-08", NOW);
+    expect(result).toEqual({ ok: true, order: expect.objectContaining({ window: {
+      start: { year: 2021, month: 1, day: 8 },
+      end: { year: 2021, month: 1, day: 11 },
+      cutoff: { year: 2021, month: 1, day: 1 },
+    } }) });
+  });
+
+  it("accepts exactly 7 days either way", () => {
+    expect(rescheduleOrder(order(), "2020-12-25", NOW).ok).toBe(true);
+    expect(rescheduleOrder(order(), "2021-01-08", NOW).ok).toBe(true);
+  });
+
+  it("keeps the standard window and everything else on the order", () => {
+    const before = order();
+    const result = rescheduleOrder(before, "2021-01-05", NOW);
+    expect(result.ok && result.order.standardWindow).toEqual(before.standardWindow);
+    expect(result.ok && result.order.lines).toEqual(before.lines);
+    expect(before.window.start.day).toBe(1);
+  });
+
+  it("accepts the same date again", () => {
+    expect(rescheduleOrder(order(), "2021-01-01", NOW).ok).toBe(true);
+  });
+});
+
+describe("reschedule refusals", () => {
+  it.each(["2021-01-09", "2020-12-24"])("refuses %s as past the maximum delay", (date) => {
+    expect(rescheduleOrder(order(), date, NOW)).toEqual({ ok: false, error: MAX_DELAY });
+  });
+
+  it("judges against the original week, not the last saved date", () => {
+    const moved = { ...order(), window: windowStarting(8) };
+    expect(rescheduleOrder(moved, "2021-01-04", NOW).ok).toBe(true);
+    expect(rescheduleOrder(moved, "2021-01-09", NOW)).toEqual({ ok: false, error: MAX_DELAY });
+  });
+
+  it("refuses a start whose cut-off has already passed", () => {
+    const late = new Date("2020-12-20T00:00:00.000Z");
+    expect(rescheduleOrder(order(), "2020-12-25", late)).toEqual({ ok: false, error: TOO_SOON });
+  });
+
+  it("refuses a start whose cut-off is exactly now", () => {
+    const edge = new Date("2020-12-18T00:00:00.000Z");
+    expect(rescheduleOrder(order(), "2020-12-25", edge)).toEqual({ ok: false, error: TOO_SOON });
+    const before = new Date("2020-12-17T23:59:00.000Z");
+    expect(rescheduleOrder(order(), "2020-12-25", before).ok).toBe(true);
+  });
+
+  it.each(["Processing", "Dispatched", "Delivered"] as const)("refuses a %s order as locked", (status) => {
+    expect(rescheduleOrder({ ...order(), status }, "2021-01-02", NOW)).toEqual({ ok: false, error: LOCKED });
+  });
+
+  it("refuses a date that is not yyyy-mm-dd", () => {
+    expect(rescheduleOrder(order(), "next friday", NOW)).toEqual({ ok: false, error: FORMAT });
+  });
+
+  it("checks the lock before the date", () => {
+    expect(rescheduleOrder({ ...order(), status: "Processing" }, "nope", NOW)).toEqual({ ok: false, error: LOCKED });
+  });
+});
+
+describe("reschedule range", () => {
+  it("is seven days either side of the standard start", () => {
+    expect(rescheduleRange(order())).toEqual({
+      earliest: { year: 2020, month: 12, day: 25 },
+      latest: { year: 2021, month: 1, day: 8 },
+    });
+  });
+
+  it("does not move when the order is rescheduled", () => {
+    expect(rescheduleRange({ ...order(), window: windowStarting(8) }).latest.day).toBe(8);
+  });
+});
+
+function windowStarting(day: number) {
+  return {
+    start: { year: 2021, month: 1, day },
+    end: { year: 2021, month: 1, day: day + 3 },
+    cutoff: { year: 2020, month: 12, day: day + 24 },
+  };
+}
+
+function order(): DeliveryOrder {
+  const address = { line1: "1 Example Street", line2: "", city: "London", postcode: "SW1A 1AA" };
+  return {
+    id: "ORD-00000001",
+    subscriptionId: "SUB-00000001",
+    customerId: "cust-amber",
+    status: "Scheduled",
+    lines: [{ sku: "heets-amber", quantity: 2, unitPence: 4_750 }],
+    window: windowStarting(1),
+    standardWindow: windowStarting(1),
+    estimate: {
+      standardPence: 10_000,
+      commitmentPence: 500,
+      subtotalPence: 9_500,
+      taxPence: 400,
+      shippingPence: 0,
+      totalPence: 9_900,
+    },
+    shipTo: address,
+    phone: "07700900123",
+    billingAddress: address,
+    token: { brand: "Visa", last4: "4242", expiryMonth: 12, expiryYear: 2028 },
+  };
+}

@@ -57,6 +57,7 @@ function order(
     status,
     lines: [{ sku: "heets-amber", quantity: 2, unitPence: 4750 }],
     window: { start, end: { ...start, day: start.day + 3 }, cutoff },
+    standardWindow: { start, end: { ...start, day: start.day + 3 }, cutoff },
     estimate: {
       standardPence: 10000,
       commitmentPence: 500,

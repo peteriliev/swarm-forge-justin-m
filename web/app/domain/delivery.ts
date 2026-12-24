@@ -100,13 +100,15 @@ function nextOrder(
     subscription.standardOrder.lines.map((line) => [line.sku, line.quantity]),
   );
   const price = deps.catalogue.price;
+  const window = nextWindow(delivered.standardWindow, subscription.standardOrder.frequency);
   return {
     id: deps.ids.nextDelivery(),
     subscriptionId: subscription.id,
     customerId: subscription.customerId,
     status: STATUS_SCHEDULED,
     lines: mixLines(quantities, price),
-    window: nextWindow(delivered.window, subscription.standardOrder.frequency),
+    window,
+    standardWindow: window,
     estimate: mixEstimate(quantities, price),
     shipTo: { ...profile.shipTo },
     phone: profile.phone,

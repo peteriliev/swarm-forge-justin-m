@@ -1,4 +1,5 @@
 import { Link, useLoaderData } from "react-router";
+import { RESCHEDULE_LINK } from "../copy";
 import { dashboardPage } from "../server/read.server";
 import { Following, OrderLines, PriceBreakdown } from "../ui/summary";
 import type { DashboardView } from "../view-models";
@@ -33,6 +34,7 @@ function FilledDashboard({ page }: { page: DashboardView & { empty: false } }) {
     <main>
       <h1>{page.heading}</h1>
       <p>{page.status}</p>
+      <RescheduleLink href={page.rescheduleHref} />
       <p>{page.orderStatusLabel}</p>
       {page.paymentLines.map((line) => (
         <p key={line}>{line}</p>
@@ -49,4 +51,11 @@ function FilledDashboard({ page }: { page: DashboardView & { empty: false } }) {
       <PriceBreakdown prices={page.prices} showTotal={page.showTotal} />
     </main>
   );
+}
+
+function RescheduleLink({ href }: { href?: string }) {
+  if (!href) {
+    return null;
+  }
+  return <Link to={href}>{RESCHEDULE_LINK}</Link>;
 }
