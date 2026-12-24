@@ -65,6 +65,13 @@ export type Subscription = {
   standardOrder: StandardOrder;
 };
 
+export type PaymentState = "Paid" | "Declined";
+
+export type PriceSnapshot = {
+  lines: OrderLine[];
+  estimate: Estimate;
+};
+
 export type DeliveryOrder = {
   id: string;
   subscriptionId: string;
@@ -77,6 +84,8 @@ export type DeliveryOrder = {
   phone: string;
   billingAddress: Address;
   token: PaymentToken;
+  payment?: PaymentState;
+  snapshot?: PriceSnapshot;
 };
 
 export type CustomerProfile = {

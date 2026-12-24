@@ -1,5 +1,5 @@
 import { estimateFromUnitPrices } from "./estimate";
-import { FLAVOURS, flavourBySku, flavoursOfTypes, type Flavour } from "./flavours";
+import { FLAVOURS, flavourBySku, flavoursOfTypes } from "./flavours";
 import {
   AMBER_SKU,
   BIWEEKLY_CARTONS,
@@ -103,20 +103,23 @@ export function cartonsText(count: number): string {
   return `${count} cartons`;
 }
 
+/** Looks up the unit price of a flavour sku. */
+export type PriceLookup = (sku: string) => UnitPrice;
+
 /** Prices the whole mix as one bundle at its summed RSP and commitment. */
-export function mixEstimate(quantities: Quantities): Estimate {
+export function mixEstimate(quantities: Quantities, price: PriceLookup): Estimate {
   const bundle = { rspPence: 0, commitmentPence: 0 };
   for (const [sku, quantity] of Object.entries(quantities)) {
-    addCartons(bundle, flavourBySku(sku), quantity);
+    addCartons(bundle, flavourBySku(sku) && price(sku), quantity);
   }
   return estimateFromUnitPrices(bundle, 1);
 }
 
 /** The ordered flavour lines followed by one cleaning sticks line. */
-export function mixLines(quantities: Quantities): OrderLine[] {
+export function mixLines(quantities: Quantities, price: PriceLookup): OrderLine[] {
   const lines: OrderLine[] = [];
   for (const flavour of FLAVOURS) {
-    pushLine(lines, flavour.sku, quantities[flavour.sku], flavour.commitmentPence);
+    pushLine(lines, flavour.sku, quantities[flavour.sku], price(flavour.sku).commitmentPence);
   }
   lines.push({ sku: STICKS_SKU, quantity: STICKS_QUANTITY, unitPence: STICKS_PENCE });
   return lines;
@@ -126,14 +129,10 @@ function hasCartons(type: string, quantities: Quantities): boolean {
   return flavoursOfTypes([type]).some((flavour) => Boolean(quantities[flavour.sku]));
 }
 
-function addCartons(
-  bundle: UnitPrice,
-  flavour: Flavour | undefined,
-  quantity: number,
-): void {
-  if (flavour) {
-    bundle.rspPence += flavour.rspPence * quantity;
-    bundle.commitmentPence += flavour.commitmentPence * quantity;
+function addCartons(bundle: UnitPrice, unit: UnitPrice | undefined, quantity: number): void {
+  if (unit) {
+    bundle.rspPence += unit.rspPence * quantity;
+    bundle.commitmentPence += unit.commitmentPence * quantity;
   }
 }
 

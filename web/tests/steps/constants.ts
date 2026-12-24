@@ -94,3 +94,8 @@ export const OBSERVE_STANDARD_QUANTITY_PREFIX = "Standard order quantity ";
 export const OBSERVE_ADDRESS_COPIED = "Locked order address copies delivery details";
 export const OBSERVE_TRUE = "true";
 export const FREQUENCY_BIWEEKLY = "Every 2 weeks";
+
+export const CAPTURE_PATH = "/__test/capture";
+export const CATALOGUE_PATH = "/__test/catalogue";
+export const OBSERVE_LAST_CAPTURED = "Last captured amount";
+export const OBSERVE_SHIPMENT_EVENTS = "Shipment events";

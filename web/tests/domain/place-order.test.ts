@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { placeOrder } from "../../app/domain/place-order";
 import type { PlaceOrderCommand, PlaceOrderDeps } from "../../app/domain/place-order";
+import { listPrice } from "../../app/domain/flavours";
 import { projectSubscription } from "../../app/domain/project";
 import type {
   CataloguePort,
@@ -211,7 +212,7 @@ function harnessDeps(stores: Stores, options: HarnessOptions): PlaceOrderDeps {
 
 function amberCatalogue(): CataloguePort {
   return {
-    amber: () => ({ rspPence: 5_000, commitmentPence: 4_750 }),
+    price: (sku) => listPrice(sku),
   };
 }
 
@@ -251,6 +252,7 @@ function capturePort(options: HarnessOptions): PaymentCapturePort {
     count: () => 0,
     take: () => {
       options.onCapture?.();
+      return { approved: true };
     },
   };
 }

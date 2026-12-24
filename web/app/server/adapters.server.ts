@@ -4,7 +4,7 @@ import {
   ORDER_PREFIX,
   SUBSCRIPTION_PREFIX,
 } from "../domain/market";
-import { amberUnitPrice } from "../domain/estimate";
+import { listPrice } from "../domain/flavours";
 import type {
   CataloguePort,
   DeliveryEventsPort,
@@ -16,7 +16,8 @@ import type {
   StockPort,
   SubscriptionStore,
 } from "../domain/ports";
-import type { ShopState } from "./state.server";
+import type { PaymentToken } from "../domain/types";
+import { MODE_DECLINE, type ShopState } from "./state.server";
 
 export type ShopClock = {
   now(): Date;
@@ -35,11 +36,11 @@ export function createClock(state: ShopState): ShopClock {
   };
 }
 
-/** In-memory catalogue for the screenshot market. */
-export function createCatalogue(): CataloguePort {
+/** In-memory catalogue. Prices start at list and a seam can change them. */
+export function createCatalogue(state: ShopState): CataloguePort {
   return {
-    amber() {
-      return amberUnitPrice();
+    price(sku: string) {
+      return { ...(state.prices.get(sku) ?? listPrice(sku)) };
     },
   };
 }
@@ -65,14 +66,19 @@ export function createProfiles(state: ShopState): ProfilePort {
   };
 }
 
-/** In-memory capture port. Place order does not call take. */
+/** In-memory capture port. It approves or declines by the primed mode. */
 export function createCapture(state: ShopState): PaymentCapturePort {
   return {
     count() {
       return state.captureLog.length;
     },
-    take(orderId: string, _amountPence: number) {
+    take(orderId: string, amountPence: number, _token: PaymentToken) {
       state.captureLog.push(orderId);
+      if (state.captureMode === MODE_DECLINE) {
+        return { approved: false };
+      }
+      state.captureAmounts.push(amountPence);
+      return { approved: true };
     },
   };
 }

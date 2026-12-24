@@ -79,8 +79,8 @@ export function reviewPage(request: Request): ReviewView {
     fullName: draft.fullName,
     token: draft.token,
     window: draft.window,
-    lines: mixLines(draft.quantities),
-    estimate: mixEstimate(draft.quantities),
+    lines: mixLines(draft.quantities, shop.catalogue.price),
+    estimate: mixEstimate(draft.quantities, shop.catalogue.price),
     frequency: draft.frequency,
   });
 }

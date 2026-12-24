@@ -34,6 +34,9 @@ function FilledDashboard({ page }: { page: DashboardView & { empty: false } }) {
       <h1>{page.heading}</h1>
       <p>{page.status}</p>
       <p>{page.orderStatusLabel}</p>
+      {page.paymentLines.map((line) => (
+        <p key={line}>{line}</p>
+      ))}
       {page.notices.map((notice) => (
         <p key={notice}>{notice}</p>
       ))}
@@ -43,7 +46,7 @@ function FilledDashboard({ page }: { page: DashboardView & { empty: false } }) {
       <p>{page.cutoffLabel}</p>
       <Following following={page.following} />
       <OrderLines lines={page.lines} />
-      <PriceBreakdown prices={page.prices} />
+      <PriceBreakdown prices={page.prices} showTotal={page.showTotal} />
     </main>
   );
 }

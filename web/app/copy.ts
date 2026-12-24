@@ -39,6 +39,11 @@ export const ORDER_STATUS_PREFIX = "Order status: ";
 export const EDIT_UNTIL_PREFIX = "You can edit this order until ";
 export const PROCESSING_NOTICE = "This order is being processed and will not change.";
 export const FOLLOWING_DELIVERY_NOTICE = "Changes you make now apply to your following delivery.";
+export const PAYMENT_PAID = "Payment: Paid";
+export const PAYMENT_DECLINED = "Payment: Declined";
+export const AMOUNT_CHARGED_PREFIX = "Amount charged: ";
+export const PAYMENT_FAILED_NOTICE =
+  "Your payment was unsuccessful. To resume service, please update your payment details.";
 export const LABEL_FULL_NAME = "Full name";
 export const LABEL_PHONE = "Phone";
 export const LABEL_ADDRESS_LINE_1 = "Address line 1";

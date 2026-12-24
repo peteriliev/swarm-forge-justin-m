@@ -107,8 +107,8 @@ function toDetails(command: PlaceOrderCommand) {
 }
 
 function commitOrder(command: PlaceOrderCommand, deps: PlaceOrderDeps): PlaceOrderResult {
-  const estimate = mixEstimate(command.quantities);
-  const lines = mixLines(command.quantities);
+  const estimate = mixEstimate(command.quantities, deps.catalogue.price);
+  const lines = mixLines(command.quantities, deps.catalogue.price);
   const subscription = buildSubscription(command, deps.ids.nextSubscription(), lines);
   const delivery = buildDelivery(command, subscription, deps.ids.nextDelivery(), estimate);
   const profile = buildProfile(command);

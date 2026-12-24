@@ -43,7 +43,7 @@ import {
   expectSeen,
 } from "./expectations";
 import { enterLabeled, enterTracked } from "./fields";
-import { Given, Then, When, type Probe } from "./fixtures";
+import { Given, Step, Then, When, type Probe } from "./fixtures";
 import {
   clickContinue,
   openStartDate,
@@ -67,7 +67,7 @@ Given("I have no fixture customer", async ({ page }) => {
   await page.context().clearCookies();
 });
 
-Given("the clock is {string}", async ({ page }, instant: string) => {
+Step("the clock is {string}", async ({ page }, instant: string) => {
   await postSeam(page, CLOCK_PATH, { instant });
 });
 

@@ -1,3 +1,4 @@
+import type { UnitPrice } from "./types";
 import { AMBER_COMMITMENT_PENCE, AMBER_RSP_PENCE, PRODUCT_HEETS, PRODUCT_VEEV } from "./market";
 
 export type Flavour = {
@@ -34,6 +35,15 @@ export const FLAVOURS: readonly Flavour[] = [
     commitmentPence: AUBURN_COMMITMENT_PENCE,
   },
 ];
+
+/** The list price of a flavour. An unknown sku costs nothing. */
+export function listPrice(sku: string): UnitPrice {
+  const flavour = flavourBySku(sku);
+  if (!flavour) {
+    return { rspPence: 0, commitmentPence: 0 };
+  }
+  return { rspPence: flavour.rspPence, commitmentPence: flavour.commitmentPence };
+}
 
 /** The flavours of the selected product types, in display order. */
 export function flavoursOfTypes(types: readonly string[]): Flavour[] {

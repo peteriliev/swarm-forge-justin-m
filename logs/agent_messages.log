@@ -123,3 +123,11 @@
 ========
 [2026-12-24 13:50:26] [pane 0] CPD-05 ready: check green (vitest 74, Playwright 39/39), dry 0, mutate --changed 0. See agent_context/handoff-to-architect.json. Not committed.
 ========
+[2026-12-24 13:54:23] [pane 1] CPD-06 started: read agent_context/handoff-to-e2e.json and agent_context/cpd-06-architecture.md. Bind steps, confirm Red, hand to the Coder.
+========
+[2026-12-24 13:57:34] [pane 2] CPD-06 red confirmed (39 pass, 7 fail for missing behavior incl. the amended CPD-05 scenario). Read agent_context/handoff-to-coder.json and implement to green.
+========
+[2026-12-24 13:57:34] [E2E] CPD-06 bindings written, red confirmed, handed to Coder
+========
+[2026-12-24 14:04:42] [pane 0] CPD-06 ready: check green (vitest 86, Playwright 46/46), dry 0, mutate --changed 0. See agent_context/handoff-to-architect.json. Not committed.
+========

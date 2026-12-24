@@ -1,4 +1,6 @@
 import { lockIfDue } from "../domain/lock";
+import { settleOrder } from "../domain/settle";
+import type { DeliveryOrder } from "../domain/types";
 import { projectSubscription } from "../domain/project";
 import type { PlaceOrderDeps } from "../domain/place-order";
 import {
@@ -57,7 +59,7 @@ export function getShop(): Shop {
   return created;
 }
 
-/** Projects every subscription to the clock and changes no status in this slice. */
+/** Projects subscriptions to the clock, then locks and settles each due delivery order. */
 export function projectNow(shop: Shop): void {
   const now = shop.clock.now();
   shop.state.projectedAt = now.toISOString();
@@ -65,8 +67,19 @@ export function projectNow(shop: Shop): void {
     shop.state.subscriptions.set(id, projectSubscription(subscription, now));
   }
   for (const [id, order] of shop.state.deliveries) {
-    shop.state.deliveries.set(id, lockIfDue(order, now));
+    settleDelivery(shop, id, lockIfDue(order, now));
   }
+}
+
+function settleDelivery(shop: Shop, id: string, order: DeliveryOrder): void {
+  const subscription = shop.state.subscriptions.get(order.subscriptionId);
+  if (!subscription) {
+    shop.state.deliveries.set(id, order);
+    return;
+  }
+  const settled = settleOrder(order, subscription, shop);
+  shop.state.deliveries.set(id, settled.order);
+  shop.state.subscriptions.set(subscription.id, settled.subscription);
 }
 
 /** Adapts the composition root to the place-order use case. */
@@ -91,7 +104,7 @@ function createShop(): Shop {
   return {
     state,
     clock: createClock(state),
-    catalogue: createCatalogue(),
+    catalogue: createCatalogue(state),
     stock: createStock(state),
     profiles: createProfiles(state),
     capture: createCapture(state),

@@ -1,4 +1,4 @@
-import { flavourBySku } from "../domain/flavours";
+import { FLAVOURS, flavourBySku, listPrice } from "../domain/flavours";
 import { FREQUENCY_MONTHLY, INITIAL_SEQUENCE, PRODUCT_HEETS, RESET_INSTANT } from "../domain/market";
 import { defaultQuantities, pruneQuantities, type Quantities } from "../domain/mix";
 import type {
@@ -9,7 +9,12 @@ import type {
   DeliveryWindow,
   PaymentToken,
   Subscription,
+  UnitPrice,
 } from "../domain/types";
+
+export const MODE_APPROVE = "approve";
+export const MODE_DECLINE = "decline";
+export type CaptureMode = typeof MODE_APPROVE | typeof MODE_DECLINE;
 
 export type Draft = {
   customerId: string;
@@ -33,6 +38,9 @@ export type ShopState = {
   stock: Map<string, number>;
   outbox: string[];
   captureLog: string[];
+  captureAmounts: number[];
+  captureMode: CaptureMode;
+  prices: Map<string, UnitPrice>;
   deliveryQueue: string[];
   nextSubscription: number;
   nextOrder: number;
@@ -50,6 +58,9 @@ export function createState(): ShopState {
     stock: new Map(),
     outbox: [],
     captureLog: [],
+    captureAmounts: [],
+    captureMode: MODE_APPROVE,
+    prices: new Map(FLAVOURS.map((flavour) => [flavour.sku, listPrice(flavour.sku)])),
     deliveryQueue: [],
     nextSubscription: INITIAL_SEQUENCE,
     nextOrder: INITIAL_SEQUENCE,
@@ -68,6 +79,9 @@ export function resetState(state: ShopState): void {
   state.stock = fresh.stock;
   state.outbox = fresh.outbox;
   state.captureLog = fresh.captureLog;
+  state.captureAmounts = fresh.captureAmounts;
+  state.captureMode = fresh.captureMode;
+  state.prices = fresh.prices;
   state.deliveryQueue = fresh.deliveryQueue;
   state.nextSubscription = fresh.nextSubscription;
   state.nextOrder = fresh.nextOrder;
@@ -127,14 +141,32 @@ export function draftQuantities(draft: Draft | undefined): Quantities {
 
 /** Overrides the on-hand stock of a known sku. Returns false for an unknown sku. */
 export function setStock(state: ShopState, sku: string, onHand: number): boolean {
-  if (!flavourBySku(sku)) {
-    return false;
-  }
-  state.stock.set(sku, onHand);
-  return true;
+  return setForSku(state.stock, sku, onHand);
 }
 
 /** The draft cadence. Once a month is the entry default. */
 export function draftFrequency(draft: Draft | undefined): Frequency {
   return draft?.frequency ?? FREQUENCY_MONTHLY;
+}
+
+/** Sets how the next captures answer. Returns false for an unknown mode. */
+export function setCaptureMode(state: ShopState, mode: string): boolean {
+  if (mode !== MODE_APPROVE && mode !== MODE_DECLINE) {
+    return false;
+  }
+  state.captureMode = mode;
+  return true;
+}
+
+/** Overrides the catalogue price of a known sku. Returns false for an unknown sku. */
+export function setPrice(state: ShopState, sku: string, price: UnitPrice): boolean {
+  return setForSku(state.prices, sku, price);
+}
+
+function setForSku<T>(target: Map<string, T>, sku: string, value: T): boolean {
+  if (!flavourBySku(sku)) {
+    return false;
+  }
+  target.set(sku, value);
+  return true;
 }

@@ -81,7 +81,7 @@ export function itemsPage(request: Request): ItemsView {
   const shop = getShop();
   projectNow(shop);
   const draft = draftOf(request);
-  return presentItems(draftTypes(draft), draftQuantities(draft), shop.stock, draftFrequency(draft));
+  return presentItems(draftTypes(draft), draftQuantities(draft), shop, draftFrequency(draft));
 }
 
 /** Stores the cartons, then updates the estimate or continues when the mix is valid. */

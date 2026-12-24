@@ -25,7 +25,7 @@ export const test = base.extend<{ entered: EnteredDetails; probe: Probe }>({
   },
 });
 
-export const { Given, When, Then } = createBdd(test);
+export const { Given, When, Then, Step } = createBdd(test);
 
 function blankEntered(): EnteredDetails {
   return {

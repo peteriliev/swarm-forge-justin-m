@@ -20,7 +20,13 @@ export function OrderLines({ lines }: { lines: LineView[] }) {
 }
 
 /** Renders the estimate labels and amounts. */
-export function PriceBreakdown({ prices }: { prices: PriceView }) {
+export function PriceBreakdown({
+  prices,
+  showTotal = true,
+}: {
+  prices: PriceView;
+  showTotal?: boolean;
+}) {
   return (
     <dl>
       <PriceRow label={STANDARD_PRICE} value={prices.standard} />
@@ -28,7 +34,7 @@ export function PriceBreakdown({ prices }: { prices: PriceView }) {
       <PriceRow label={SUBTOTAL_LABEL} value={prices.subtotal} />
       <PriceRow label={TAX_LABEL} value={prices.tax} />
       <PriceRow label={SHIPPING_LABEL} value={prices.shipping} />
-      <PriceRow label={TOTAL_LABEL} value={prices.total} />
+      {showTotal && <PriceRow label={TOTAL_LABEL} value={prices.total} />}
     </dl>
   );
 }

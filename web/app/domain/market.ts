@@ -34,6 +34,7 @@ export const STATUS_INACTIVE = "Inactive" as const;
 export const STATUS_SCHEDULED = "Scheduled" as const;
 export const STATUS_PROCESSING = "Processing" as const;
 export const STATUS_NONE = "none";
+export const EVENT_PAYMENT_FAILED = "payment_failed";
 export const EVENT_CONFIRMED = "subscription_confirmed";
 export const TERMS_VERSION = "cpd-gtc-2020-08";
 

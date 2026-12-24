@@ -97,6 +97,8 @@ export type DashboardView =
       windowLabel: string;
       cutoffLabel: string;
       orderStatusLabel: string;
+      paymentLines: string[];
+      showTotal: boolean;
       notices: string[];
       following?: FollowingView;
       lines: LineView[];

@@ -3,7 +3,11 @@ import {
   CHANGE_ORDER_LINK,
   CONFIRMED_SENTENCE,
   DASHBOARD_HEADING,
+  AMOUNT_CHARGED_PREFIX,
   DASHBOARD_LINK,
+  PAYMENT_DECLINED,
+  PAYMENT_FAILED_NOTICE,
+  PAYMENT_PAID,
   EDIT_UNTIL_PREFIX,
   FOLLOWING_DELIVERY_NOTICE,
   ORDER_STATUS_PREFIX,
@@ -29,7 +33,7 @@ import { FLAVOURS, flavourBySku, flavoursOfTypes } from "../domain/flavours";
 import { sameAddress } from "../domain/address";
 import { followingWindow } from "../domain/offer";
 import { cartonsText, countText, mixEstimate, mixLines, PRODUCT_TYPES, totalCartons, type Quantities } from "../domain/mix";
-import type { StockPort } from "../domain/ports";
+import type { CataloguePort, StockPort } from "../domain/ports";
 import {
   ERROR_ALREADY_SUBSCRIBED,
   FREQUENCY_BIWEEKLY,
@@ -56,10 +60,14 @@ import type {
   ReviewView,
   TypeView,
 } from "../view-models";
-import { formatCivilDate, formatCutoff, formatFreeAmount, formatWindow, priceView } from "./format.server";
+import { formatCivilDate, formatCutoff, formatGbp, formatFreeAmount, formatWindow, priceView } from "./format.server";
 import { findDelivery, findSubscription, type ShopState } from "./state.server";
 
 const OBSERVE_DRAFT_QUANTITY = "Draft quantity ";
+const PAID = "Paid";
+const DECLINED = "Declined";
+const OBSERVE_LAST_CAPTURED = "Last captured amount";
+const OBSERVE_SHIPMENTS = "Shipment events";
 const OBSERVE_OPEN_ORDER = "Open order status";
 const OBSERVE_STANDARD_QUANTITY = "Standard order quantity ";
 const OBSERVE_ADDRESS_COPIED = "Locked order address copies delivery details";
@@ -85,14 +93,14 @@ export function presentTypes(selected: readonly string[]): TypeView {
 export function presentItems(
   types: readonly string[],
   quantities: Quantities,
-  stock: StockPort,
+  ports: { stock: StockPort; catalogue: CataloguePort },
   frequency: Frequency,
 ): ItemsView {
   return {
-    rows: flavoursOfTypes(types).map((flavour) => itemRow(flavour, quantities, stock)),
+    rows: flavoursOfTypes(types).map((flavour) => itemRow(flavour, quantities, ports.stock)),
     countLabel: countText(totalCartons(quantities), frequency),
-    lines: lineViews(mixLines(quantities)),
-    prices: priceView(mixEstimate(quantities)),
+    lines: lineViews(mixLines(quantities, ports.catalogue.price)),
+    prices: priceView(mixEstimate(quantities, ports.catalogue.price)),
   };
 }
 
@@ -218,11 +226,30 @@ export function presentDashboard(subscription: Subscription, delivery: DeliveryO
     windowLabel: formatWindow(delivery.window),
     cutoffLabel: formatCutoff(delivery.window.cutoff),
     orderStatusLabel: `${ORDER_STATUS_PREFIX}${delivery.status}`,
+    paymentLines: paymentLines(delivery),
+    showTotal: !delivery.snapshot || delivery.payment !== PAID,
     notices: orderNotices(delivery),
     following: presentFollowing(delivery.window, subscription.standardOrder.frequency),
-    lines: lineViews(delivery.lines),
-    prices: priceView(delivery.estimate),
+    lines: lineViews(priced(delivery).lines),
+    prices: priceView(priced(delivery).estimate),
   };
+}
+
+function priced(delivery: DeliveryOrder): { lines: OrderLine[]; estimate: Estimate } {
+  if (delivery.payment === PAID && delivery.snapshot) {
+    return delivery.snapshot;
+  }
+  return delivery;
+}
+
+function paymentLines(delivery: DeliveryOrder): string[] {
+  if (delivery.payment === PAID) {
+    return [PAYMENT_PAID, `${AMOUNT_CHARGED_PREFIX}${formatGbp(priced(delivery).estimate.totalPence)}`];
+  }
+  if (delivery.payment === DECLINED) {
+    return [PAYMENT_DECLINED, PAYMENT_FAILED_NOTICE];
+  }
+  return [];
 }
 
 function orderNotices(delivery: DeliveryOrder): string[] {
@@ -307,6 +334,8 @@ function countFor(state: ShopState, customerId: string | undefined): number {
 function baseRows(state: ShopState, subscription: Subscription | undefined): ObserveRow[] {
   return [
     { label: OBSERVE_CAPTURE, value: String(state.captureLog.length) },
+    { label: OBSERVE_LAST_CAPTURED, value: String(state.captureAmounts.at(-1) ?? 0) },
+    { label: OBSERVE_SHIPMENTS, value: String(state.deliveryQueue.length) },
     { label: OBSERVE_OUTBOX, value: state.outbox.join(" ") },
     { label: OBSERVE_STATUS, value: subscription?.status ?? STATUS_NONE },
     { label: OBSERVE_TERMS, value: subscription?.termsVersion ?? "" },

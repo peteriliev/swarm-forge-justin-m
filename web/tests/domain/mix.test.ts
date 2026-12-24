@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { flavourBySku, flavoursOfTypes } from "../../app/domain/flavours";
+import { flavourBySku, flavoursOfTypes, listPrice } from "../../app/domain/flavours";
 import {
   cartonsText,
   countText,
@@ -36,6 +36,13 @@ describe("flavours", () => {
   it("finds a flavour by sku", () => {
     expect(flavourBySku("veev-classic-auburn")?.label).toBe("Classic Auburn");
     expect(flavourBySku("nope")).toBeUndefined();
+  });
+});
+
+describe("list price", () => {
+  it("prices known flavours and charges nothing for an unknown sku", () => {
+    expect(listPrice("veev-classic-auburn")).toEqual({ rspPence: 2_000, commitmentPence: 1_800 });
+    expect(listPrice("mystery")).toEqual({ rspPence: 0, commitmentPence: 0 });
   });
 });
 
@@ -108,7 +115,7 @@ describe("every 2 weeks", () => {
 
 describe("mix pricing", () => {
   it("estimates the wireframe mix", () => {
-    expect(mixEstimate(WIREFRAME)).toEqual({
+    expect(mixEstimate(WIREFRAME, listPrice)).toEqual({
       standardPence: 19_000,
       commitmentPence: 1_150,
       subtotalPence: 17_850,
@@ -119,17 +126,17 @@ describe("mix pricing", () => {
   });
 
   it("ignores a sku that is not a flavour", () => {
-    expect(mixEstimate({ "heets-amber": 2, mystery: 3 })).toEqual(mixEstimate({ "heets-amber": 2 }));
+    expect(mixEstimate({ "heets-amber": 2, mystery: 3 }, listPrice)).toEqual(mixEstimate({ "heets-amber": 2 }, listPrice));
   });
 
   it("prices Turquoise at the HEETS prices", () => {
-    const estimate = mixEstimate({ "heets-turquoise": 2 });
+    const estimate = mixEstimate({ "heets-turquoise": 2 }, listPrice);
     expect(estimate.standardPence).toBe(10_000);
     expect(estimate.totalPence).toBe(9_900);
   });
 
   it("lists ordered flavours then one cleaning sticks line", () => {
-    expect(mixLines(WIREFRAME)).toEqual([
+    expect(mixLines(WIREFRAME, listPrice)).toEqual([
       { sku: "heets-amber", quantity: 2, unitPence: 4_750 },
       { sku: "heets-yellow", quantity: 1, unitPence: 4_750 },
       { sku: "veev-classic-auburn", quantity: 2, unitPence: 1_800 },
@@ -138,10 +145,25 @@ describe("mix pricing", () => {
   });
 
   it("leaves out flavours with no cartons", () => {
-    expect(mixLines({ "heets-amber": 2, "heets-yellow": 0 }).map((line) => line.sku)).toEqual([
+    expect(mixLines({ "heets-amber": 2, "heets-yellow": 0 }, listPrice).map((line) => line.sku)).toEqual([
       "heets-amber",
       "iqos-cleaning-sticks",
     ]);
+  });
+});
+
+describe("mix at a changed price", () => {
+  const cheaper = (sku: string) => ({ ...listPrice(sku), commitmentPence: 4_500 });
+
+  it("estimates from the supplied prices", () => {
+    const estimate = mixEstimate({ "heets-amber": 2 }, cheaper);
+    expect(estimate.standardPence).toBe(10_000);
+    expect(estimate.subtotalPence).toBe(9_000);
+    expect(estimate.totalPence).toBe(9_400);
+  });
+
+  it("uses the supplied commitment as the line price", () => {
+    expect(mixLines({ "heets-amber": 2 }, cheaper)[0]?.unitPence).toBe(4_500);
   });
 });
 

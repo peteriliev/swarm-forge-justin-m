@@ -1,6 +1,7 @@
 import type {
   CustomerProfile,
   DeliveryOrder,
+  PaymentToken,
   Subscription,
   UnitPrice,
 } from "./types";
@@ -10,7 +11,7 @@ export type ClockPort = {
 };
 
 export type CataloguePort = {
-  amber(): UnitPrice;
+  price(sku: string): UnitPrice;
 };
 
 export type StockPort = {
@@ -22,9 +23,13 @@ export type ProfilePort = {
   find(customerId: string): CustomerProfile | undefined;
 };
 
+export type CaptureResult = {
+  approved: boolean;
+};
+
 export type PaymentCapturePort = {
   count(): number;
-  take(orderId: string, amountPence: number): void;
+  take(orderId: string, amountPence: number, token: PaymentToken): CaptureResult;
 };
 
 export type DeliveryEventsPort = {

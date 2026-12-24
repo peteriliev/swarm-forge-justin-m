@@ -12,9 +12,10 @@ import {
   safeNext,
   seamsClosed,
 } from "./http.server";
-import { findSubscription, resetState, setStock } from "./state.server";
+import { findSubscription, resetState, setCaptureMode, setPrice, setStock } from "./state.server";
 
 const STATUS_FIELD = "status";
+const WHOLE = /^\d+$/;
 
 /** Clears the simulator and sets the clock back to 1 Dec 2020. */
 export function resetSimulator(): Response {
@@ -87,4 +88,44 @@ export async function setStockSeam(request: Request): Promise<Response> {
     return badRequest();
   }
   return noContent();
+}
+
+/** Primes the payment port to approve or decline. */
+export async function setCaptureSeam(request: Request): Promise<Response> {
+  const closed = seamsClosed();
+  if (closed) {
+    return closed;
+  }
+  const shop = getShop();
+  projectNow(shop);
+  const mode = formText(await request.formData(), "mode");
+  if (!setCaptureMode(shop.state, mode)) {
+    return badRequest();
+  }
+  return noContent();
+}
+
+/** Sets the RSP and commitment of one flavour sku. */
+export async function setCatalogueSeam(request: Request): Promise<Response> {
+  const closed = seamsClosed();
+  if (closed) {
+    return closed;
+  }
+  const shop = getShop();
+  projectNow(shop);
+  const form = await request.formData();
+  const price = priceFrom(form);
+  if (!price || !setPrice(shop.state, formText(form, "sku"), price)) {
+    return badRequest();
+  }
+  return noContent();
+}
+
+function priceFrom(form: FormData) {
+  const rsp = formText(form, "rspPence");
+  const commitment = formText(form, "commitmentPence");
+  if (!WHOLE.test(rsp) || !WHOLE.test(commitment)) {
+    return undefined;
+  }
+  return { rspPence: Number(rsp), commitmentPence: Number(commitment) };
 }
