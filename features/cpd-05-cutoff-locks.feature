@@ -2,7 +2,8 @@
 # Behavior source: features/subscriptions-vertical-slices.md (CPD-05).
 # The subscription is created at the reset clock, 2020-12-01T00:00:00.000Z.
 # Window 1-4 Jan 2021 locks at 25 Dec 2020 00:00 Europe/London (= 2020-12-25T00:00:00.000Z in winter).
-# At or after the cut-off instant the open order is Processing. Nothing ships and nothing is captured.
+# At or after the cut-off instant the open order is Processing. Nothing ships.
+# CPD-06 supersedes the CPD-05 no-capture line: processing captures once and the dashboard shows the charged amount.
 # The lock is evaluated from the injected clock when a page is read. Do not re-implement it per page.
 # This file is the shop's Playwright source. It is not a SwarmForge Go feature.
 
@@ -34,7 +35,6 @@ Feature: Cut-off locks the open order
     And the open order status is "Processing"
     And I see "Standard price"
     And I see "£100.00"
-    And I see "Estimated total"
     And I see "£99.00"
     And I see "1 Jan 2021 through 4 Jan 2021"
     And I see "2 cartons"
@@ -45,11 +45,12 @@ Feature: Cut-off locks the open order
     When I open the dashboard
     Then the open order status is "Processing"
 
-  Scenario: A locked order does not ship or capture, and the standard order stays
+  Scenario: A locked order does not ship, and the standard order stays
     Given I have an active subscription
     And the clock is "2020-12-25T00:01:00.000Z"
     When I open the dashboard
-    Then the capture count is "0"
+    Then the capture count is "1"
+    And the shipment event count is "0"
     And the stored status is "Active"
     And the stored subscription count is "1"
     And the stored standard order quantity of "Amber" is "2"
