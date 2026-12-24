@@ -1,5 +1,5 @@
 import { FLAVOURS, flavourBySku, listPrice } from "../domain/flavours";
-import { FREQUENCY_MONTHLY, INITIAL_SEQUENCE, PRODUCT_HEETS, RESET_INSTANT } from "../domain/market";
+import { FREQUENCY_MONTHLY, INITIAL_SEQUENCE, STATUS_DELIVERED, PRODUCT_HEETS, RESET_INSTANT } from "../domain/market";
 import { defaultQuantities, pruneQuantities, type Quantities } from "../domain/mix";
 import type {
   Address,
@@ -119,14 +119,14 @@ export function findSubscriptionById(state: ShopState, id: string): Subscription
   return state.subscriptions.get(id);
 }
 
-/** Finds the delivery order copied for a subscription. */
+/** Finds the open delivery order of a subscription: the one that is not Delivered. */
 export function findDelivery(state: ShopState, subscriptionId: string): DeliveryOrder | undefined {
-  for (const order of state.deliveries.values()) {
-    if (order.subscriptionId === subscriptionId) {
-      return order;
-    }
-  }
-  return undefined;
+  return listOrders(state, subscriptionId).find((order) => order.status !== STATUS_DELIVERED);
+}
+
+/** Lists a subscription's delivery orders in creation order. */
+export function listOrders(state: ShopState, subscriptionId: string): DeliveryOrder[] {
+  return [...state.deliveries.values()].filter((order) => order.subscriptionId === subscriptionId);
 }
 
 /** The product types on the draft. HEETS is the entry default. */

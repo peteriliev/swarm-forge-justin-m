@@ -2,12 +2,13 @@ import { addCalendarDays, londonCivilDate, londonMidnight } from "./civil-date";
 import {
   DECEMBER,
   FOLLOWING_DAYS,
+  FREQUENCY_BIWEEKLY,
   FIRST_OF_MONTH,
   JANUARY,
   LEAD_DAYS,
   WINDOW_EXTRA_DAYS,
 } from "./market";
-import type { CivilDate, DeliveryWindow } from "./types";
+import type { CivilDate, DeliveryWindow, Frequency } from "./types";
 
 /** Returns the only monthly start on or after the London day seven days ahead. */
 export function offeredStart(instant: Date): CivilDate {
@@ -23,6 +24,14 @@ export function deliveryWindow(instant: Date): DeliveryWindow {
 /** Returns the window one cadence step (14 days) after the given window. */
 export function followingWindow(window: DeliveryWindow): DeliveryWindow {
   return windowFromStart(addCalendarDays(window.start, FOLLOWING_DAYS));
+}
+
+/** Returns the window after this one: the next 1st monthly, or 14 days later bi-weekly. */
+export function nextWindow(window: DeliveryWindow, frequency: Frequency): DeliveryWindow {
+  if (frequency === FREQUENCY_BIWEEKLY) {
+    return followingWindow(window);
+  }
+  return windowFromStart(firstOfNextMonth(window.start));
 }
 
 /** Returns 00:00 Europe/London seven calendar days before the window start. */

@@ -1,8 +1,10 @@
+import { applyDeliveryEvent, parseDeliveryEvent } from "../domain/delivery";
 import { parseQuantity } from "../domain/mix";
 import { subscriptionStatus } from "../domain/subscription";
-import { getShop, projectNow } from "./composition.server";
+import { deliveryDeps, getShop, projectNow } from "./composition.server";
 import {
   badRequest,
+  conflict,
   customerCookie,
   formText,
   noContent,
@@ -12,7 +14,7 @@ import {
   safeNext,
   seamsClosed,
 } from "./http.server";
-import { findSubscription, resetState, setCaptureMode, setPrice, setStock } from "./state.server";
+import { findDelivery, findSubscription, resetState, setCaptureMode, setPrice, setStock } from "./state.server";
 
 const STATUS_FIELD = "status";
 const WHOLE = /^\d+$/;
@@ -128,4 +130,24 @@ function priceFrom(form: FormData) {
     return undefined;
   }
   return { rspPence: Number(rsp), commitmentPence: Number(commitment) };
+}
+
+/** Applies a dispatch or delivered event to the fixture customer's open order. */
+export async function deliveryEventSeam(request: Request): Promise<Response> {
+  const closed = seamsClosed();
+  if (closed) {
+    return closed;
+  }
+  const shop = getShop();
+  projectNow(shop);
+  const event = parseDeliveryEvent(formText(await request.formData(), "event"));
+  const subscription = findSubscription(shop.state, readCustomerId(request));
+  const order = subscription ? findDelivery(shop.state, subscription.id) : undefined;
+  if (!event || !subscription || !order) {
+    return conflict();
+  }
+  if (!applyDeliveryEvent(event, order, subscription, deliveryDeps(shop))) {
+    return conflict();
+  }
+  return noContent();
 }

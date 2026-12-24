@@ -5,6 +5,7 @@ import {
   DASHBOARD_HEADING,
   AMOUNT_CHARGED_PREFIX,
   DASHBOARD_LINK,
+  DISPATCHED_NOTICE,
   PAYMENT_DECLINED,
   PAYMENT_FAILED_NOTICE,
   PAYMENT_PAID,
@@ -41,6 +42,8 @@ import {
   MARKETING_NO,
   MARKETING_YES,
   STATUS_NONE,
+  STATUS_DELIVERED,
+  STATUS_DISPATCHED,
   STATUS_SCHEDULED,
   STICKS_SKU,
   TERMS_VERSION,
@@ -61,13 +64,15 @@ import type {
   TypeView,
 } from "../view-models";
 import { formatCivilDate, formatCutoff, formatGbp, formatFreeAmount, formatWindow, priceView } from "./format.server";
-import { findDelivery, findSubscription, type ShopState } from "./state.server";
+import { findDelivery, findSubscription, listOrders, type ShopState } from "./state.server";
 
 const OBSERVE_DRAFT_QUANTITY = "Draft quantity ";
 const PAID = "Paid";
 const DECLINED = "Declined";
 const OBSERVE_LAST_CAPTURED = "Last captured amount";
 const OBSERVE_SHIPMENTS = "Shipment events";
+const OBSERVE_ORDERS = "Orders";
+const OBSERVE_DELIVERED_TOTAL = "Delivered order snapshot total";
 const OBSERVE_OPEN_ORDER = "Open order status";
 const OBSERVE_STANDARD_QUANTITY = "Standard order quantity ";
 const OBSERVE_ADDRESS_COPIED = "Locked order address copies delivery details";
@@ -256,6 +261,9 @@ function orderNotices(delivery: DeliveryOrder): string[] {
   if (delivery.status === STATUS_SCHEDULED) {
     return [`${EDIT_UNTIL_PREFIX}${formatCutoff(delivery.window.cutoff)}.`];
   }
+  if (delivery.status === STATUS_DISPATCHED) {
+    return [DISPATCHED_NOTICE];
+  }
   return [PROCESSING_NOTICE, FOLLOWING_DELIVERY_NOTICE];
 }
 
@@ -291,8 +299,18 @@ function orderRows(state: ShopState, subscription: Subscription | undefined): Ob
   const delivery = subscription ? findDelivery(state, subscription.id) : undefined;
   return [
     { label: OBSERVE_OPEN_ORDER, value: delivery?.status ?? STATUS_NONE },
+    ...historyRows(state, subscription),
     ...standardRows(subscription),
     { label: OBSERVE_ADDRESS_COPIED, value: String(addressCopied(state, delivery)) },
+  ];
+}
+
+function historyRows(state: ShopState, subscription: Subscription | undefined): ObserveRow[] {
+  const orders = subscription ? listOrders(state, subscription.id) : [];
+  const delivered = orders.find((order) => order.status === STATUS_DELIVERED);
+  return [
+    { label: OBSERVE_ORDERS, value: orders.map((order) => order.status).join(", ") },
+    { label: OBSERVE_DELIVERED_TOTAL, value: String(delivered?.snapshot?.estimate.totalPence ?? 0) },
   ];
 }
 

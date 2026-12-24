@@ -16,6 +16,7 @@ const testDir = defineBddConfig({
     "../features/cpd-04-every-two-weeks.feature",
     "../features/cpd-05-cutoff-locks.feature",
     "../features/cpd-06-charge-before-shipment.feature",
+    "../features/cpd-07-dispatch-and-delivery.feature",
   ],
   steps: "tests/steps/**/*.ts",
 });

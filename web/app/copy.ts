@@ -44,6 +44,8 @@ export const PAYMENT_DECLINED = "Payment: Declined";
 export const AMOUNT_CHARGED_PREFIX = "Amount charged: ";
 export const PAYMENT_FAILED_NOTICE =
   "Your payment was unsuccessful. To resume service, please update your payment details.";
+export const DISPATCHED_NOTICE =
+  "Your order has been taken, and your order is on its way to you. Expect delivery within the next 2–4 days.";
 export const LABEL_FULL_NAME = "Full name";
 export const LABEL_PHONE = "Phone";
 export const LABEL_ADDRESS_LINE_1 = "Address line 1";

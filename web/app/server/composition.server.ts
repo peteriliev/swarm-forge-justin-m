@@ -1,3 +1,4 @@
+import type { DeliveryDeps } from "../domain/delivery";
 import { lockIfDue } from "../domain/lock";
 import { settleOrder } from "../domain/settle";
 import type { DeliveryOrder } from "../domain/types";
@@ -80,6 +81,18 @@ function settleDelivery(shop: Shop, id: string, order: DeliveryOrder): void {
   const settled = settleOrder(order, subscription, shop);
   shop.state.deliveries.set(id, settled.order);
   shop.state.subscriptions.set(subscription.id, settled.subscription);
+}
+
+/** Adapts the composition root to the delivery-event use case. */
+export function deliveryDeps(shop: Shop): DeliveryDeps {
+  return {
+    catalogue: shop.catalogue,
+    profiles: shop.profiles,
+    deliveries: shop.deliveries,
+    outbox: shop.outbox,
+    events: shop.deliveryEvents,
+    ids: shop.ids,
+  };
 }
 
 /** Adapts the composition root to the place-order use case. */

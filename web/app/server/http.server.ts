@@ -5,6 +5,7 @@ const SEE_OTHER = 303;
 const NO_CONTENT = 204;
 const NOT_FOUND = 404;
 const BAD_REQUEST = 400;
+const CONFLICT = 409;
 const SEAM_FLAG = "SUBSCRIPTIONS_TEST_SEAMS";
 const SEAM_ON = "1";
 const DEFAULT_NEXT = "/";
@@ -64,6 +65,11 @@ export function noContent(): Response {
 /** Returns 400 for a seam payload this slice cannot apply. */
 export function badRequest(): Response {
   return new Response("Bad request", { status: BAD_REQUEST });
+}
+
+/** Returns 409 for an event the open order refuses. */
+export function conflict(): Response {
+  return new Response("Conflict", { status: CONFLICT });
 }
 
 /** True only when the process flag is the character 1, read per request. */

@@ -18,5 +18,6 @@ export default [
   route("__test/stock", "routes/test-stock.tsx"),
   route("__test/capture", "routes/test-capture.tsx"),
   route("__test/catalogue", "routes/test-catalogue.tsx"),
+  route("__test/delivery", "routes/test-delivery.tsx"),
   route("__test/observe", "routes/test-observe.tsx"),
 ] satisfies RouteConfig;

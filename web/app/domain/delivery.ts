@@ -1,0 +1,116 @@
+import {
+  EVENT_DELIVERED,
+  EVENT_DISPATCH,
+  EVENT_DISPATCHED_MESSAGE,
+  STATUS_DELIVERED,
+  STATUS_DISPATCHED,
+  STATUS_PROCESSING,
+  STATUS_SCHEDULED,
+} from "./market";
+import { mixEstimate, mixLines } from "./mix";
+import { nextWindow } from "./offer";
+import type {
+  CataloguePort,
+  DeliveryEventsPort,
+  DeliveryStore,
+  IdSource,
+  OutboxPort,
+  ProfilePort,
+} from "./ports";
+import type { CustomerProfile, DeliveryOrder, Subscription } from "./types";
+
+export type DeliveryEvent = typeof EVENT_DISPATCH | typeof EVENT_DELIVERED;
+
+export type DeliveryDeps = {
+  catalogue: CataloguePort;
+  profiles: ProfilePort;
+  deliveries: DeliveryStore;
+  outbox: OutboxPort;
+  events: DeliveryEventsPort;
+  ids: IdSource;
+};
+
+/** Reads a delivery event name, or undefined when it is not one. */
+export function parseDeliveryEvent(value: string): DeliveryEvent | undefined {
+  return [EVENT_DISPATCH, EVENT_DELIVERED].find((event) => event === value);
+}
+
+/** Dispatches a paid, processing order. Any other order is refused with undefined. */
+export function dispatchOrder(order: DeliveryOrder): DeliveryOrder | undefined {
+  if (order.status !== STATUS_PROCESSING || order.payment !== "Paid") {
+    return undefined;
+  }
+  return { ...order, status: STATUS_DISPATCHED };
+}
+
+/** Confirms delivery of a dispatched order. Any other order is refused with undefined. */
+export function confirmDelivery(order: DeliveryOrder): DeliveryOrder | undefined {
+  if (order.status !== STATUS_DISPATCHED) {
+    return undefined;
+  }
+  return { ...order, status: STATUS_DELIVERED };
+}
+
+/** Applies one delivery event to the open order. Returns false when it is refused. */
+export function applyDeliveryEvent(
+  event: DeliveryEvent,
+  order: DeliveryOrder,
+  subscription: Subscription,
+  deps: DeliveryDeps,
+): boolean {
+  if (event === EVENT_DISPATCH) {
+    return applyDispatch(order, deps);
+  }
+  return applyDelivered(order, subscription, deps);
+}
+
+function applyDispatch(order: DeliveryOrder, deps: DeliveryDeps): boolean {
+  const sent = dispatchOrder(order);
+  if (!sent) {
+    return false;
+  }
+  deps.deliveries.save(sent);
+  deps.events.enqueue(EVENT_DISPATCH);
+  deps.outbox.append(EVENT_DISPATCHED_MESSAGE);
+  return true;
+}
+
+function applyDelivered(
+  order: DeliveryOrder,
+  subscription: Subscription,
+  deps: DeliveryDeps,
+): boolean {
+  const delivered = confirmDelivery(order);
+  const profile = deps.profiles.find(order.customerId);
+  if (!delivered || !profile) {
+    return false;
+  }
+  deps.deliveries.save(delivered);
+  deps.deliveries.save(nextOrder(delivered, subscription, profile, deps));
+  return true;
+}
+
+function nextOrder(
+  delivered: DeliveryOrder,
+  subscription: Subscription,
+  profile: CustomerProfile,
+  deps: DeliveryDeps,
+): DeliveryOrder {
+  const quantities = Object.fromEntries(
+    subscription.standardOrder.lines.map((line) => [line.sku, line.quantity]),
+  );
+  const price = deps.catalogue.price;
+  return {
+    id: deps.ids.nextDelivery(),
+    subscriptionId: subscription.id,
+    customerId: subscription.customerId,
+    status: STATUS_SCHEDULED,
+    lines: mixLines(quantities, price),
+    window: nextWindow(delivered.window, subscription.standardOrder.frequency),
+    estimate: mixEstimate(quantities, price),
+    shipTo: { ...profile.shipTo },
+    phone: profile.phone,
+    billingAddress: { ...profile.billingAddress },
+    token: { ...profile.token },
+  };
+}

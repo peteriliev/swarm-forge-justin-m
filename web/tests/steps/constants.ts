@@ -99,3 +99,9 @@ export const CAPTURE_PATH = "/__test/capture";
 export const CATALOGUE_PATH = "/__test/catalogue";
 export const OBSERVE_LAST_CAPTURED = "Last captured amount";
 export const OBSERVE_SHIPMENT_EVENTS = "Shipment events";
+
+export const DELIVERY_PATH = "/__test/delivery";
+export const DELIVERY_ACCEPTED = 204;
+export const DELIVERY_REFUSED = 409;
+export const OBSERVE_ORDERS = "Orders";
+export const OBSERVE_DELIVERED_SNAPSHOT = "Delivered order snapshot total";
