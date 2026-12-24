@@ -25,3 +25,8 @@ function postedQuantity(form: FormData, sku: string, stock: StockPort): number {
   }
   return parseQuantity(formText(form, sku));
 }
+
+/** Reads the named fields as text. A missing field is an empty string. */
+export function textFields<K extends string>(form: FormData, names: readonly K[]): Record<K, string> {
+  return Object.fromEntries(names.map((name) => [name, formText(form, name)])) as Record<K, string>;
+}

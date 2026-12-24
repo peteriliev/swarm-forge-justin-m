@@ -12,6 +12,7 @@ import {
   createDeliveryEvents,
   createIds,
   createOutbox,
+  createPostcodes,
   createProfiles,
   createStock,
   createSubscriptions,
@@ -24,6 +25,7 @@ import type {
   IdSource,
   OutboxPort,
   PaymentCapturePort,
+  PostcodeDirectory,
   ProfilePort,
   StockPort,
   SubscriptionStore,
@@ -38,6 +40,7 @@ export type Shop = {
   catalogue: CataloguePort;
   stock: StockPort;
   profiles: ProfilePort;
+  postcodes: PostcodeDirectory;
   capture: PaymentCapturePort;
   deliveryEvents: DeliveryEventsPort;
   outbox: OutboxPort;
@@ -120,6 +123,7 @@ function createShop(): Shop {
     catalogue: createCatalogue(state),
     stock: createStock(state),
     profiles: createProfiles(state),
+    postcodes: createPostcodes(),
     capture: createCapture(state),
     deliveryEvents: createDeliveryEvents(state),
     outbox: createOutbox(state),

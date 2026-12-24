@@ -9,3 +9,8 @@ export function sameAddress(left: Address, right: Address): boolean {
     left.postcode === right.postcode
   );
 }
+
+/** Line 1, line 2 when set, and city. The postcode is left out. */
+export function shipToSummary(address: Address): string {
+  return [address.line1, address.line2, address.city].filter((part) => part !== "").join(", ");
+}

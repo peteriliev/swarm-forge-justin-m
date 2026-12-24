@@ -12,11 +12,12 @@ import type {
   IdSource,
   OutboxPort,
   PaymentCapturePort,
+  PostcodeDirectory,
   ProfilePort,
   StockPort,
   SubscriptionStore,
 } from "../domain/ports";
-import type { PaymentToken } from "../domain/types";
+import type { Address, PaymentToken } from "../domain/types";
 import { MODE_DECLINE, type ShopState } from "./state.server";
 
 export type ShopClock = {
@@ -62,6 +63,20 @@ export function createProfiles(state: ShopState): ProfilePort {
     },
     find(customerId) {
       return state.profiles.get(customerId);
+    },
+  };
+}
+
+const POSTCODE_DIRECTORY: Record<string, Address> = {
+  N53TW: { line1: "16 Ravensdale Road", line2: "", city: "London", postcode: "N5 3TW" },
+};
+
+/** In-memory postcode directory. Its data is code, not a market setting. */
+export function createPostcodes(): PostcodeDirectory {
+  return {
+    find(normalizedPostcode: string) {
+      const found = POSTCODE_DIRECTORY[normalizedPostcode];
+      return found ? { ...found } : undefined;
     },
   };
 }

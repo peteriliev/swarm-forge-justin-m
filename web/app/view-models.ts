@@ -100,6 +100,7 @@ export type DashboardView =
       rescheduleHref?: string;
       editHref?: string;
       changeHref?: string;
+      detailsHref: string;
       orderStatusLabel: string;
       paymentLines: string[];
       showTotal: boolean;
@@ -179,4 +180,32 @@ export type ObserveRow = {
 
 export type ObserveView = {
   rows: ObserveRow[];
+};
+
+export type DetailsValues = {
+  line1: string;
+  line2: string;
+  city: string;
+  postcode: string;
+  country: string;
+  phone: string;
+};
+
+export type DetailsView = {
+  addressLines: string[];
+  country: string;
+  phone: string;
+  changeHref: string;
+};
+
+export type DetailsFormView = {
+  values: DetailsValues;
+};
+
+export type DetailsDoneView = {
+  sentence: string;
+  addressLines: string[];
+  phone: string;
+  dashboardLabel: string;
+  dashboardHref: string;
 };

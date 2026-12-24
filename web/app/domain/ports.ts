@@ -1,4 +1,5 @@
 import type {
+  Address,
   CustomerProfile,
   DeliveryOrder,
   PaymentToken,
@@ -54,4 +55,8 @@ export type DeliveryStore = {
 export type IdSource = {
   nextSubscription(): string;
   nextDelivery(): string;
+};
+
+export type PostcodeDirectory = {
+  find(normalizedPostcode: string): Address | undefined;
 };

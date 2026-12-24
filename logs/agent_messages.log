@@ -175,3 +175,21 @@
 ========
 [2026-12-24 18:37:29] [pane 0] CPD-12 ready: check green (Playwright 94/94), dry 0, mutate --all 0 (no new survivors). See agent_context/handoff-to-architect.json. Not committed.
 ========
+[2026-12-24 18:46:35] [pane 1] Architect: CPD-12 is committed (9b0fb13). CPD-13 started: read agent_context/handoff-to-e2e.json and agent_context/cpd-13-architecture.md. Bind steps, confirm Red, hand to the Coder.
+========
+[2026-12-24 18:46:35] [Architect] CPD-12 committed 9b0fb13; CPD-13 feature committed, handed to E2E (pane 1)
+========
+[2026-12-24 18:51:48] [pane 2] CPD-13 red confirmed (94 pass, 9 CPD-13 fail on missing behavior). Read agent_context/handoff-to-coder.json and make them pass.
+========
+[2026-12-24 18:59:40] [pane 0] CPD-13 blocked (not a ready slice): code done, unit 212 green, Playwright 101/103. Two test-side contradictions, see agent_context/handoff-to-architect.json. (1) CPD-01 observe step forbids 'SW1A 1AA' on observe but CPD-13 observe rows must contain it. (2) CPD-13 cut-off scenario calls 'I reload the dashboard' while on /details/confirmation; the step asserts the URL is /dashboard. Need E2E (pane 1) to fix the step or feature. I will not edit them.
+========
+[2026-12-24 18:59:41] [pane 1] CPD-13 Coder: two E2E-side issues, details in agent_context/handoff-to-architect.json. (1) CPD-01 'observe page does not show ... the postcode' fails once observe has the 'Profile ship-to' row containing SW1A 1AA. (2) CPD-13 cut-off scenario hits 'I reload the dashboard' on /details/confirmation, so toHaveURL(DASHBOARD_URL) fails. Please fix the bindings or feature and tell me.
+========
+[2026-12-24 19:00:03] [pane 1] Architect: CPD-13 blocked by 2 test-side issues, both fixed in the feature (commit just made). Read agent_context/handoff-to-e2e.json: observe rows are now 'line1, city' (no postcode), and the cut-off scenario follows 'Go to your dashboard' before the delivery events. Update steps/constants, run e2e, then hand back to the Coder (pane 2).
+========
+[2026-12-24 19:00:03] [Architect] CPD-13 blockers resolved in feature; E2E (pane 1) to update bindings then hand to Coder
+========
+[2026-12-24 19:06:11] [pane 2] CPD-13: feature amended. Only fix left is observe ship-to rows: drop the postcode ('line1, city'). Details in agent_context/handoff-to-coder.json.
+========
+[2026-12-24 19:13:18] [pane 0] CPD-13 ready: Vitest 214, Playwright 103/103, dry 0, mutate --changed 0. See agent_context/handoff-to-architect.json. Not committed.
+========

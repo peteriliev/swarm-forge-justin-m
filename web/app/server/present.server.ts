@@ -48,7 +48,7 @@ import { rescheduleRange } from "../domain/reschedule";
 import type { ScheduleChanges } from "../domain/change-schedule";
 import type { SkipOptions } from "../domain/skip";
 import { standardQuantities } from "../domain/change-items";
-import { sameAddress } from "../domain/address";
+import { sameAddress, shipToSummary } from "../domain/address";
 import { followingWindow } from "../domain/offer";
 import { cartonsText, countText, mixEstimate, mixLines, PRODUCT_TYPES, type PriceLookup, totalCartons, type Quantities } from "../domain/mix";
 import type { CataloguePort, StockPort } from "../domain/ports";
@@ -105,6 +105,8 @@ const OBSERVE_STANDARD_QUANTITY = "Standard order quantity ";
 const OBSERVE_ADDRESS_COPIED = "Locked order address copies delivery details";
 const OBSERVE_CAPTURE = "Capture calls";
 const OBSERVE_OUTBOX = "Outbox";
+const OBSERVE_PROFILE_SHIP_TO = "Profile ship-to";
+const OBSERVE_OPEN_SHIP_TO = "Open order ship-to";
 const OBSERVE_STATUS = "Status";
 const OBSERVE_TERMS = "Terms version";
 const OBSERVE_MARKETING = "Marketing opt-in";
@@ -117,6 +119,7 @@ const EDIT_HREF = "/edit/type";
 const CHANGE_HREF = "/change/frequency";
 const CHANGE_ITEMS_HREF = "/change/items";
 const LANDING_HREF = "/";
+const DETAILS_HREF = "/details";
 
 /** Formats the product type checkboxes. */
 export function presentTypes(selected: readonly string[]): TypeView {
@@ -265,6 +268,7 @@ export function presentDashboard(subscription: Subscription, delivery: DeliveryO
     rescheduleHref: hrefWhen(delivery.status === STATUS_SCHEDULED, RESCHEDULE_HREF),
     editHref: hrefWhen(subscription.status === STATUS_ACTIVE, EDIT_HREF),
     changeHref: hrefWhen(subscription.status === STATUS_ACTIVE, CHANGE_HREF),
+    detailsHref: DETAILS_HREF,
     orderStatusLabel: `${ORDER_STATUS_PREFIX}${delivery.status}`,
     paymentLines: paymentLines(delivery),
     showTotal: !delivery.snapshot || delivery.payment !== PAID,
@@ -456,7 +460,20 @@ function orderRows(state: ShopState, subscription: Subscription | undefined): Ob
     ...historyRows(state, subscription),
     { label: OBSERVE_STANDARD_START, value: standardStart(subscription) },
     ...standardRows(subscription),
+    ...shipToRows(state, subscription, delivery),
     { label: OBSERVE_ADDRESS_COPIED, value: String(addressCopied(state, delivery)) },
+  ];
+}
+
+function shipToRows(
+  state: ShopState,
+  subscription: Subscription | undefined,
+  delivery: DeliveryOrder | undefined,
+): ObserveRow[] {
+  const profile = subscription ? state.profiles.get(subscription.customerId) : undefined;
+  return [
+    { label: OBSERVE_PROFILE_SHIP_TO, value: profile ? shipToSummary(profile.shipTo) : "" },
+    { label: OBSERVE_OPEN_SHIP_TO, value: delivery ? shipToSummary(delivery.shipTo) : "" },
   ];
 }
 

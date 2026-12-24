@@ -121,3 +121,10 @@ export const SAVE_CHANGES_BUTTON = "Save changes";
 export const CHANGE_PATH = "/change/frequency";
 export const LABEL_REGULAR_START_DATE = "Regular start date";
 export const SAVE_SCHEDULE_BUTTON = "Save schedule";
+
+export const CHANGE_DETAILS_PATH = "/details/change";
+export const LABEL_COUNTRY = "Country";
+export const FIND_ADDRESS_BUTTON = "Find address";
+export const SAVE_DETAILS_BUTTON = "Save details";
+export const OBSERVE_PROFILE_SHIP_TO = "Profile ship-to";
+export const OBSERVE_OPEN_ORDER_SHIP_TO = "Open order ship-to";

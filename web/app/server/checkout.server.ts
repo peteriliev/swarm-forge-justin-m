@@ -9,6 +9,7 @@ import type { ReviewView } from "../view-models";
 import { getShop, placeOrderDeps, projectNow } from "./composition.server";
 import { refuseSecond } from "./guard.server";
 import { formText, redirectSeeOther, requireCustomer } from "./http.server";
+import { textFields } from "./form.server";
 import { logConfirmed } from "./log.server";
 import { presentReview } from "./present.server";
 import type { Draft } from "./state.server";
@@ -105,15 +106,10 @@ export async function submitOrder(request: Request): Promise<PaymentResult> {
   return redirectSeeOther(`/confirmation/${result.subscription.id}`);
 }
 
+const DETAIL_FIELDS = ["fullName", "phone", "addressLine1", "addressLine2", "city", "postcode"] as const;
+
 function detailsFrom(form: FormData) {
-  return {
-    fullName: formText(form, "fullName"),
-    phone: formText(form, "phone"),
-    addressLine1: formText(form, "addressLine1"),
-    addressLine2: formText(form, "addressLine2"),
-    city: formText(form, "city"),
-    postcode: formText(form, "postcode"),
-  };
+  return textFields(form, DETAIL_FIELDS);
 }
 
 function addressFrom(input: ReturnType<typeof detailsFrom>): Address {

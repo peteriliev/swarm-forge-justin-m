@@ -107,5 +107,10 @@ export const EVENT_DATES_CHANGED = "dates_changed";
 export const ERROR_ALREADY_SUBSCRIBED =
   "It looks like you already have a subscription set up. However, if you'd like a change, you can change your order.";
 
+export const ERROR_UK_ONLY = "We deliver to the United Kingdom only.";
+export const ERROR_POSTCODE_MISS = "We could not find that postcode. Enter the address by hand.";
+export const EVENT_ADDRESS_CHANGED = "address_changed";
+export const COUNTRY_UK = "United Kingdom";
+
 export const MARKETING_YES = "yes";
 export const MARKETING_NO = "no";
