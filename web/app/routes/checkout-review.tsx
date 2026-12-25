@@ -1,7 +1,7 @@
 import { useActionData, useLoaderData } from "react-router";
 import { PLACE_ORDER_LABEL } from "../copy";
 import { openReview, submitOrder } from "../server/checkout.server";
-import { CheckField, FieldError } from "../ui/forms";
+import { CheckField, FieldError, TermsLink } from "../ui/forms";
 import { OrderLines, PriceBreakdown } from "../ui/summary";
 import type { ReviewView } from "../view-models";
 
@@ -25,6 +25,7 @@ export default function CheckoutReview() {
       <ReviewSummary review={review} />
       <form method="post">
         <CheckField label={review.termsLabel} name={TERMS_FIELD} value={review.termsValue} />
+        <TermsLink />
         <CheckField label={review.marketingLabel} name={MARKETING_FIELD} value={MARKETING_POSTED} />
         <FieldError message={posted?.error} />
         <button type="submit">{PLACE_ORDER_LABEL}</button>

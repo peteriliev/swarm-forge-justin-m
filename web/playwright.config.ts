@@ -30,6 +30,7 @@ const testDir = defineBddConfig({
     "../features/cpd-18-failed-delivery.feature",
     "../features/cpd-19-hold-timeout.feature",
     "../features/cpd-20-order-history.feature",
+    "../features/cpd-21-help-and-terms.feature",
   ],
   steps: "tests/steps/**/*.ts",
 });

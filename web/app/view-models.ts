@@ -87,6 +87,7 @@ export type EmptyDashboardView = {
   promoHeading: string;
   promoLabel: string;
   promoHref: string;
+  helpHref: string;
 };
 
 export type IdleDashboardView = {
@@ -99,6 +100,7 @@ export type IdleDashboardView = {
   orderLines: string[];
   detailsHref: string;
   historyHref: string;
+  helpHref: string;
   resumeHref?: string;
   reactivateHref?: string;
   reactivateLabel: string;
@@ -118,6 +120,7 @@ export type FilledDashboardView = {
   changeHref?: string;
   detailsHref: string;
   historyHref: string;
+  helpHref: string;
   resumeHref?: string;
   reactivateHref?: string;
   cardWarning?: string;
@@ -287,4 +290,8 @@ export type HistoryView = {
   rows: HistoryRowView[];
   moreHref?: string;
   moreLabel: string;
+};
+
+export type HelpView = {
+  cancelHref?: string;
 };

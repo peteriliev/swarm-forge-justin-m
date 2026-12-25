@@ -1,5 +1,5 @@
 import { Link, useLoaderData } from "react-router";
-import { CHANGE_LINK, DETAILS_LINK, EDIT_LINK, HISTORY_LINK, REACTIVATE_ONHOLD_LINK, RESUME_BUTTON, RESCHEDULE_LINK } from "../copy";
+import { CHANGE_LINK, DETAILS_LINK, EDIT_LINK, HELP_LINK, HISTORY_LINK, REACTIVATE_ONHOLD_LINK, RESUME_BUTTON, RESCHEDULE_LINK } from "../copy";
 import { TextLines } from "../ui/address";
 import { FieldError, OptionalLink } from "../ui/forms";
 import { dashboardPage } from "../server/read.server";
@@ -30,6 +30,7 @@ function EmptyDashboard({ page }: { page: EmptyDashboardView }) {
         <h2>{page.promoHeading}</h2>
         <Link to={page.promoHref}>{page.promoLabel}</Link>
       </section>
+      <Link to={page.helpHref}>{HELP_LINK}</Link>
     </main>
   );
 }
@@ -42,10 +43,7 @@ function FilledDashboard({ page }: { page: FilledDashboardView }) {
       <OptionalLink href={page.rescheduleHref} label={RESCHEDULE_LINK} />
       <OptionalLink href={page.editHref} label={EDIT_LINK} />
       <OptionalLink href={page.changeHref} label={CHANGE_LINK} />
-      <OptionalLink href={page.detailsHref} label={DETAILS_LINK} />
-      <OptionalLink href={page.historyHref} label={HISTORY_LINK} />
-      <ResumeForm href={page.resumeHref} />
-      <OptionalLink href={page.reactivateHref} label={REACTIVATE_ONHOLD_LINK} />
+      <AccountLinks page={page} reactivateLabel={REACTIVATE_ONHOLD_LINK} />
       <p>{page.orderStatusLabel}</p>
       <FieldError message={page.cardWarning} />
       <TextLines lines={page.paymentLines} />
@@ -66,14 +64,31 @@ function IdleDashboard({ page }: { page: IdleDashboardView }) {
     <main>
       <h1>{page.heading}</h1>
       <p>{page.status}</p>
-      <Link to={page.detailsHref}>{DETAILS_LINK}</Link>
-      <OptionalLink href={page.historyHref} label={HISTORY_LINK} />
-      <ResumeForm href={page.resumeHref} />
-      <OptionalLink href={page.reactivateHref} label={page.reactivateLabel} />
+      <AccountLinks page={page} reactivateLabel={page.reactivateLabel} />
       <p>{page.frequencyLabel}</p>
       <TextLines lines={page.orderLines} />
       <p>{page.message}</p>
     </main>
+  );
+}
+
+type AccountPage = {
+  detailsHref: string;
+  historyHref: string;
+  helpHref: string;
+  resumeHref?: string;
+  reactivateHref?: string;
+};
+
+function AccountLinks({ page, reactivateLabel }: { page: AccountPage; reactivateLabel: string }) {
+  return (
+    <>
+      <Link to={page.detailsHref}>{DETAILS_LINK}</Link>
+      <Link to={page.historyHref}>{HISTORY_LINK}</Link>
+      <Link to={page.helpHref}>{HELP_LINK}</Link>
+      <ResumeForm href={page.resumeHref} />
+      <OptionalLink href={page.reactivateHref} label={reactivateLabel} />
+    </>
   );
 }
 

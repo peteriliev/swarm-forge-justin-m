@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { CONTINUE_LABEL } from "../copy";
+import { CONTINUE_LABEL, READ_TERMS_LINK } from "../copy";
 
 /** Posts the current step. The submit control is the only Continue button. */
 export function ContinueForm({ children }: { children?: ReactNode }) {
@@ -44,6 +44,15 @@ export function ChoiceField(props: {
     <p>
       <input id={props.id} name={props.name} type={props.type} value={props.id} defaultChecked={props.checked} />
       <label htmlFor={props.id}>{props.label}</label>
+    </p>
+  );
+}
+
+/** The link to the terms page, shown next to the terms checkbox. */
+export function TermsLink() {
+  return (
+    <p>
+      <Link to="/terms">{READ_TERMS_LINK}</Link>
     </p>
   );
 }

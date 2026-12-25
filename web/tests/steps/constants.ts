@@ -173,3 +173,10 @@ export const FORTNIGHT_DAYS = 14;
 export const MS_PER_DAY = 86_400_000;
 export const CUTOFF_CLOCK_SUFFIX = "T00:01:00.000Z";
 export const ISO_DATE_LENGTH = 10;
+
+export const HELP_PATH = "/help";
+export const TERMS_PATH = "/terms";
+export const TERMS_ITEM_SELECTOR = "ol > li";
+export const TERMS_HEADING_SELECTOR = "h2, h3";
+export const TERMS_PARAGRAPH_SELECTOR = "p";
+export const TERMS_HEADING_COUNT = 15;

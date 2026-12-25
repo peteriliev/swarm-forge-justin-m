@@ -1,7 +1,7 @@
 {
   "from": "coder",
   "to": "architect",
-  "id": "CPD-20",
+  "id": "CPD-21",
   "status": "ready",
-  "summary": "CPD-20 order history implemented. Vitest 383, Playwright 182/182, typecheck and lint clean, dry 0, mutate --changed 0 (no new survivors). New domain/history.ts (historyRows, pageRows), server/history.server.ts, present-history.server.ts, route /history with <details> rows and ?all=1 paging, Order history link on every dashboard view. Read-only; no state or outbox change. Not committed."
+  "summary": "CPD-21 help and terms implemented. Vitest 400, Playwright 205/205, typecheck and lint clean, dry 0, mutate --changed 0 (no new survivors). New app/help-content.ts and app/terms-content.ts (stand-in copy, marked as such), routes /help, /terms, /support, Help link on every dashboard view, Read the terms and conditions link on review and /change/date, Cancel link on /help via the existing cancellable predicate. Static content: no domain command, state or outbox change. Not committed."
 }

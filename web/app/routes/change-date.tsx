@@ -1,7 +1,7 @@
 import { Link, useActionData, useLoaderData } from "react-router";
 import { SAVE_SCHEDULE, START_DATE_LABEL } from "../copy";
 import { changeDatePage, saveChangeDate } from "../server/change.server";
-import { CheckField, FieldError } from "../ui/forms";
+import { CheckField, FieldError, TermsLink } from "../ui/forms";
 import type { ChangeDateView } from "../view-models";
 
 export function loader({ request }: { request: Request }): ChangeDateView {
@@ -24,6 +24,7 @@ export default function ChangeDate() {
         </p>
         <p>{page.laterLabel}</p>
         <CheckField label={page.termsLabel} name="terms" value={page.termsValue} />
+        <TermsLink />
         <FieldError message={posted?.error} />
         <button type="submit">{SAVE_SCHEDULE}</button>
       </form>
