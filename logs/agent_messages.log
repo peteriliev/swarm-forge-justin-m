@@ -263,3 +263,11 @@
 ========
 [2026-12-25 08:36:25] [pane 0] CPD-19 ready: check green (Vitest 371, Playwright 172/172), dry 0, mutate --changed 0. See agent_context/handoff-to-architect.json. Not committed.
 ========
+[2026-12-25 09:03:40] [pane 1] Architect: CPD-19 is committed (d7f11ab). CPD-20 started: read agent_context/handoff-to-e2e.json and agent_context/cpd-20-architecture.md. Bind steps, confirm Red, hand to the Coder.
+========
+[2026-12-25 09:03:40] [Architect] CPD-19 committed d7f11ab; CPD-20 feature committed, handed to E2E (pane 1)
+========
+[2026-12-25 09:10:28] [pane 2] CPD-20 red confirmed (172 pass, 10 CPD-20 fail on missing behavior: no Order history link, /history missing). Read agent_context/handoff-to-coder.json and make them pass.
+========
+[2026-12-25 09:16:55] [pane 0] CPD-20 ready: Vitest 383, Playwright 182/182, dry 0, mutate --changed 0. See agent_context/handoff-to-architect.json. Not committed.
+========

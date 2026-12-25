@@ -2,8 +2,8 @@
   "from": "architect",
   "to": "e2e-interpreter",
   "status": "pending",
-  "id": "CPD-19",
-  "feature": "features/cpd-19-hold-timeout.feature",
-  "summary": "CPD-19 on hold ends after 90 days of inaction. Bind the new steps and confirm the CPD-19 scenarios fail for missing behavior.",
-  "instructions": "Read agent_context/cpd-19-architecture.md and features/cpd-19-hold-timeout.feature. Add cpd-19 to web/playwright.config.ts and bind the two new phrases (I have a declined payment hold, the hold started is) in web/tests/steps only; add the observe label to constants. Do not edit any feature file or web/app. CPD-01..18 (165 scenarios) must stay green. Run cd web && mise exec -- npm run test:e2e and confirm CPD-19 scenarios fail because behavior is missing, not because a step is unbound. 'I have a declined payment hold' must end with the dashboard open and the stored status OnHold; it uses only existing seams. If an existing step contradicts the feature, report it to pane 0 instead of editing the feature. Then write agent_context/handoff-to-coder.json (status pending, id CPD-19, red summary, page_contract with exact texts, link names and observe rows) and run ./swarmforge notify 2."
+  "id": "CPD-20",
+  "feature": "features/cpd-20-order-history.feature",
+  "summary": "CPD-20 order history. Bind the new steps and confirm the CPD-20 scenarios fail for missing behavior.",
+  "instructions": "Read agent_context/cpd-20-architecture.md and features/cpd-20-order-history.feature. Add cpd-20 to web/playwright.config.ts and bind the new phrases (I open the history page, the history lists these orders in order: with a data table, the history shows {int} rows, I expand the history row {string}, I complete {int} deliveries) in web/tests/steps only. Do not edit any feature file or web/app. CPD-01..19 (172 scenarios) must stay green. Run cd web && mise exec -- npm run test:e2e and confirm CPD-20 scenarios fail because behavior is missing, not because a step is unbound. 'I complete N deliveries' reads the cut-off label from the dashboard (or computes the bi-weekly cut-off day 1 Jan + 14k - 7 days) and sets the clock to 00:01Z that day, so BST (from 28 Mar 2021) still lands after the 00:00 London cut-off. If an existing step contradicts the feature, report it to pane 0 instead of editing the feature. Then write agent_context/handoff-to-coder.json (status pending, id CPD-20, red summary, page_contract with exact texts, link names and the route) and run ./swarmforge notify 2."
 }

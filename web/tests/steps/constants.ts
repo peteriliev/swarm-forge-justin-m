@@ -163,3 +163,13 @@ export const OBSERVE_LAST_REFUNDED = "Last refunded amount";
 
 export const OBSERVE_HOLD_STARTED = "Hold started";
 export const DECLINE_MODE = "decline";
+
+export const HISTORY_PATH = "/history";
+export const HISTORY_ROW_SELECTOR = "details";
+export const HISTORY_SUMMARY_SELECTOR = "summary";
+// The first bi-weekly cut-off is 25 Dec 2020; each later one is a fortnight on.
+export const FIRST_CUTOFF_UTC_MS = Date.UTC(2020, 11, 25);
+export const FORTNIGHT_DAYS = 14;
+export const MS_PER_DAY = 86_400_000;
+export const CUTOFF_CLOCK_SUFFIX = "T00:01:00.000Z";
+export const ISO_DATE_LENGTH = 10;

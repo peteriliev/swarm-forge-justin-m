@@ -28,6 +28,7 @@ export default [
   route("details/confirmation", "routes/details-confirmation.tsx"),
   route("pause", "routes/pause.tsx"),
   route("pause/confirmation", "routes/pause-confirmation.tsx"),
+  route("history", "routes/history.tsx"),
   route("cancel", "routes/cancel.tsx"),
   route("cancel/confirmation", "routes/cancel-confirmation.tsx"),
   route("reactivate", "routes/reactivate.tsx"),

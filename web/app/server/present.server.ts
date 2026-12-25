@@ -147,6 +147,7 @@ const CHANGE_HREF = "/change/frequency";
 const CHANGE_ITEMS_HREF = "/change/items";
 const LANDING_HREF = "/";
 const DETAILS_HREF = "/details";
+const HISTORY_HREF = "/history";
 const RESUME_HREF = "/resume";
 const REACTIVATE_HREF = "/reactivate";
 const IDLE_MESSAGE: Partial<Record<string, string>> = {
@@ -314,6 +315,7 @@ export function presentIdle(subscription: Subscription, undelivered?: DeliveryOr
     message: idleCopy(subscription).message,
     orderLines: refundLines(undelivered),
     detailsHref: DETAILS_HREF,
+    historyHref: HISTORY_HREF,
     resumeHref: valueWhen(subscription.status === STATUS_PAUSED, RESUME_HREF),
     reactivateHref: valueWhen(reactivatable(subscription), REACTIVATE_HREF),
     reactivateLabel: idleCopy(subscription).label,
@@ -348,6 +350,7 @@ export function presentDashboard(
     editHref: valueWhen(editable(subscription, delivery), EDIT_HREF),
     changeHref: valueWhen(changeable(subscription), CHANGE_HREF),
     detailsHref: DETAILS_HREF,
+    historyHref: HISTORY_HREF,
     resumeHref: valueWhen(resumable(subscription), RESUME_HREF),
     reactivateHref: valueWhen(subscription.status === STATUS_ON_HOLD, REACTIVATE_HREF),
     cardWarning: valueWhen(cardDue, CARD_EXPIRY_WARNING),
@@ -688,7 +691,7 @@ function marketingValue(subscription: Subscription | undefined): string {
   return MARKETING_NO;
 }
 
-function lineViews(lines: OrderLine[]): LineView[] {
+export function lineViews(lines: OrderLine[]): LineView[] {
   return lines.map(lineView);
 }
 

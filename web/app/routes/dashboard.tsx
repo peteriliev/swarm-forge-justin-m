@@ -1,5 +1,5 @@
 import { Link, useLoaderData } from "react-router";
-import { CHANGE_LINK, DETAILS_LINK, EDIT_LINK, REACTIVATE_ONHOLD_LINK, RESUME_BUTTON, RESCHEDULE_LINK } from "../copy";
+import { CHANGE_LINK, DETAILS_LINK, EDIT_LINK, HISTORY_LINK, REACTIVATE_ONHOLD_LINK, RESUME_BUTTON, RESCHEDULE_LINK } from "../copy";
 import { TextLines } from "../ui/address";
 import { FieldError, OptionalLink } from "../ui/forms";
 import { dashboardPage } from "../server/read.server";
@@ -43,6 +43,7 @@ function FilledDashboard({ page }: { page: FilledDashboardView }) {
       <OptionalLink href={page.editHref} label={EDIT_LINK} />
       <OptionalLink href={page.changeHref} label={CHANGE_LINK} />
       <OptionalLink href={page.detailsHref} label={DETAILS_LINK} />
+      <OptionalLink href={page.historyHref} label={HISTORY_LINK} />
       <ResumeForm href={page.resumeHref} />
       <OptionalLink href={page.reactivateHref} label={REACTIVATE_ONHOLD_LINK} />
       <p>{page.orderStatusLabel}</p>
@@ -66,6 +67,7 @@ function IdleDashboard({ page }: { page: IdleDashboardView }) {
       <h1>{page.heading}</h1>
       <p>{page.status}</p>
       <Link to={page.detailsHref}>{DETAILS_LINK}</Link>
+      <OptionalLink href={page.historyHref} label={HISTORY_LINK} />
       <ResumeForm href={page.resumeHref} />
       <OptionalLink href={page.reactivateHref} label={page.reactivateLabel} />
       <p>{page.frequencyLabel}</p>

@@ -1,7 +1,7 @@
 {
   "from": "coder",
   "to": "architect",
-  "id": "CPD-19",
+  "id": "CPD-20",
   "status": "ready",
-  "summary": "CPD-19 hold timeout implemented. Vitest 371, Playwright 172/172 (with the amended CPD-18 clock), typecheck and lint clean, dry 0, mutate --changed 0 (no new survivors). New domain/hold-timer.ts (onHold, tickHold); Subscription.holdStarted and endReason; tickHold runs at the start of projectNow; settle, failDelivery and the stock guard start or keep the timer; flavour release and reactivation clear it; observe row Hold started; expired subscriptions show the 90-day copy with a plain Reactivate link. DeliveryDeps and SettleDeps gain a clock. Not committed."
+  "summary": "CPD-20 order history implemented. Vitest 383, Playwright 182/182, typecheck and lint clean, dry 0, mutate --changed 0 (no new survivors). New domain/history.ts (historyRows, pageRows), server/history.server.ts, present-history.server.ts, route /history with <details> rows and ?all=1 paging, Order history link on every dashboard view. Read-only; no state or outbox change. Not committed."
 }

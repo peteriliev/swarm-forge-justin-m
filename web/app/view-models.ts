@@ -98,6 +98,7 @@ export type IdleDashboardView = {
   message: string;
   orderLines: string[];
   detailsHref: string;
+  historyHref: string;
   resumeHref?: string;
   reactivateHref?: string;
   reactivateLabel: string;
@@ -116,6 +117,7 @@ export type FilledDashboardView = {
   editHref?: string;
   changeHref?: string;
   detailsHref: string;
+  historyHref: string;
   resumeHref?: string;
   reactivateHref?: string;
   cardWarning?: string;
@@ -270,4 +272,19 @@ export type CancelledView = {
   accountHref: string;
   reactivateLabel: string;
   reactivateHref: string;
+};
+
+export type HistoryRowView = {
+  windowLabel: string;
+  status: string;
+  totalLabel: string;
+  lines: LineView[];
+  prices: PriceView;
+};
+
+export type HistoryView = {
+  message?: string;
+  rows: HistoryRowView[];
+  moreHref?: string;
+  moreLabel: string;
 };
