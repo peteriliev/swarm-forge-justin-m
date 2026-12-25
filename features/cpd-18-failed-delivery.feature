@@ -9,6 +9,7 @@
 # once through the capture port, the subscription is OnHold, and the outbox gets delivery_failed. No next order is
 # created. Only CPD-16 reactivation brings the subscription back to Active. A failure on an order that is not
 # Dispatched is refused. A failure on a subscription whose cancellation is pending ends it as Inactive instead.
+# A hold ends after 90 days (CPD-19), so the long-clock scenario stops at day 80, 2021-03-15.
 # The observe seam adds "Refund calls" and "Last refunded amount".
 # This file is the shop's Playwright source. It is not a SwarmForge Go feature.
 
@@ -63,7 +64,7 @@ Feature: Failed delivery, refund, and recovery
   Scenario: Nothing is scheduled while on hold and only reactivation leads back to Active
     Given I have a dispatched order
     When the delivery event "failed" is sent
-    And the clock is "2021-06-15T00:00:00.000Z"
+    And the clock is "2021-03-15T00:00:00.000Z"
     And I open the dashboard
     Then the stored orders are "Undelivered"
     And the stored status is "OnHold"
