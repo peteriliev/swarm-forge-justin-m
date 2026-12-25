@@ -46,3 +46,6 @@ web/target/
 web/*.tsbuildinfo
 web/.eslintcache
 npm-debug.log*
+
+# UML viewer state
+.uml-viewer/
