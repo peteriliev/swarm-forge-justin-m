@@ -90,9 +90,10 @@ describe("changing a held order", () => {
 
   it("accepts an OnHold subscription with a held order, clears the hold and activates", () => {
     const run = harness();
-    const result = changeItems({ ...subscription(), status: "OnHold" }, held, ["HEETS"], { "heets-turquoise": 2 }, run.deps);
+    const result = changeItems({ ...subscription(), status: "OnHold", holdStarted: "2020-12-01T00:00:00.000Z" }, held, ["HEETS"], { "heets-turquoise": 2 }, run.deps);
     expect(result).toEqual({ ok: true });
     expect(run.subscriptions[0]?.status).toBe("Active");
+    expect(run.subscriptions[0]?.holdStarted).toBeUndefined();
     expect(run.orders[0]?.heldSkus).toBeUndefined();
     expect(run.outbox).toEqual(["order_changed"]);
   });

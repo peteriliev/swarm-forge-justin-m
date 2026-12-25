@@ -129,3 +129,5 @@ export const REACTIVATE_LINK = "Cancelled in error? Reactivate";
 export const AMOUNT_REFUNDED_PREFIX = "Amount refunded: ";
 export const DELIVERY_FAILED_NOTICE =
   "Your delivery was unsuccessful. It has been cancelled and refunded. To resume service, please review and update your delivery information below.";
+export const HOLD_EXPIRED_MESSAGE =
+  "Your subscription became inactive after 90 days on hold. Reactivate to start your deliveries again.";

@@ -60,6 +60,7 @@ function harness() {
     events: { enqueue: () => undefined, pending: () => [] },
     ids: { nextSubscription: () => "SUB-00000002", nextDelivery: () => "ORD-00000002" },
     capture: { refund: () => undefined },
+    clock: { now: () => new Date("2020-12-25T00:01:00.000Z") },
     subscriptions: { save: (item: Subscription) => saved.subscriptions.push(item), list: () => [] },
   };
   return { deps, saved };

@@ -160,3 +160,6 @@ export const CUTOFF_PASSED_INSTANT = "2020-12-25T00:01:00.000Z";
 export const DISPATCHED_STATUS_TEXT = "Order status: Dispatched";
 export const OBSERVE_REFUND_CALLS = "Refund calls";
 export const OBSERVE_LAST_REFUNDED = "Last refunded amount";
+
+export const OBSERVE_HOLD_STARTED = "Hold started";
+export const DECLINE_MODE = "decline";

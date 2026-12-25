@@ -45,6 +45,11 @@ describe("settle a processing order", () => {
     expect(run.calls.outbox).toEqual(["payment_failed"]);
   });
 
+  it("starts the hold timer when a decline puts the subscription OnHold", () => {
+    const run = settle(order("Processing"), { approve: false });
+    expect(run.result.subscription.holdStarted).toBe("2020-12-25T00:01:00.000Z");
+  });
+
   it("passes the stored token to the capture port", () => {
     const tokens: unknown[] = [];
     settle(order("Processing"), { onToken: (token) => tokens.push(token) });
@@ -88,6 +93,7 @@ function settle(target: DeliveryOrder, options: Options = {}) {
   const deps = {
     catalogue: { price: options.price ?? listPrice },
     capture,
+    clock: { now: () => new Date("2020-12-25T00:01:00.000Z") },
     outbox: { append: (name: string) => calls.outbox.push(name), names: () => calls.outbox },
   };
   return { calls, result: settleOrder(target, subscription(), deps) };

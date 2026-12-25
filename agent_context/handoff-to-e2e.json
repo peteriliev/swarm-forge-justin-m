@@ -2,8 +2,8 @@
   "from": "architect",
   "to": "e2e-interpreter",
   "status": "pending",
-  "id": "CPD-18",
-  "feature": "features/cpd-18-failed-delivery.feature",
-  "summary": "CPD-18 failed delivery, refund and recovery. Bind the new steps and confirm the CPD-18 scenarios fail for missing behavior.",
-  "instructions": "Read agent_context/cpd-18-architecture.md and features/cpd-18-failed-delivery.feature. Add cpd-18 to web/playwright.config.ts and bind the three new phrases (I have a dispatched order, the refund count is, the last refunded amount is) in web/tests/steps only; add the observe labels to constants. Do not edit any feature file or web/app. CPD-01..17 (159 scenarios) must stay green. Run cd web && mise exec -- npm run test:e2e and confirm CPD-18 scenarios fail because behavior is missing, not because a step is unbound. The existing step 'the delivery event {string} is sent' posts the name to the seam, so 'failed' needs no step change; confirm it does not whitelist names itself. If an existing step contradicts the feature, report it to pane 0 instead of editing the feature. Then write agent_context/handoff-to-coder.json (status pending, id CPD-18, red summary, page_contract with exact texts, link names, observe rows and the seam name) and run ./swarmforge notify 2."
+  "id": "CPD-19",
+  "feature": "features/cpd-19-hold-timeout.feature",
+  "summary": "CPD-19 on hold ends after 90 days of inaction. Bind the new steps and confirm the CPD-19 scenarios fail for missing behavior.",
+  "instructions": "Read agent_context/cpd-19-architecture.md and features/cpd-19-hold-timeout.feature. Add cpd-19 to web/playwright.config.ts and bind the two new phrases (I have a declined payment hold, the hold started is) in web/tests/steps only; add the observe label to constants. Do not edit any feature file or web/app. CPD-01..18 (165 scenarios) must stay green. Run cd web && mise exec -- npm run test:e2e and confirm CPD-19 scenarios fail because behavior is missing, not because a step is unbound. 'I have a declined payment hold' must end with the dashboard open and the stored status OnHold; it uses only existing seams. If an existing step contradicts the feature, report it to pane 0 instead of editing the feature. Then write agent_context/handoff-to-coder.json (status pending, id CPD-19, red summary, page_contract with exact texts, link names and observe rows) and run ./swarmforge notify 2."
 }

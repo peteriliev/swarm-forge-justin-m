@@ -51,6 +51,7 @@ export function changeItems(
   deps.subscriptions.save({
     ...subscription,
     status: STATUS_ACTIVE,
+    holdStarted: undefined,
     standardOrder: { ...subscription.standardOrder, lines },
   });
   if (open?.status === STATUS_SCHEDULED) {

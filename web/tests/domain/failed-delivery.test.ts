@@ -35,6 +35,7 @@ function harness() {
     events: { enqueue: (name: string) => saved.events.push(name), pending: () => saved.events },
     ids: { nextSubscription: () => "SUB-00000002", nextDelivery: () => "ORD-00000002" },
     capture: { refund: (...args: unknown[]) => saved.refunds.push(args) },
+    clock: { now: () => new Date("2020-12-25T00:01:00.000Z") },
     subscriptions: { save: (item: Subscription) => saved.subscriptions.push(item), list: () => [] },
   };
   return { deps, saved };
@@ -49,6 +50,12 @@ describe("failDelivery", () => {
     expect(saved.subscriptions.map((item) => item.status)).toEqual(["OnHold"]);
     expect(saved.outbox).toEqual(["delivery_failed"]);
     expect(saved.events).toEqual([]);
+  });
+
+  it("starts the hold timer", () => {
+    const { deps, saved } = harness();
+    failDelivery(order(), subscription(), deps);
+    expect(saved.subscriptions[0]?.holdStarted).toBe("2020-12-25T00:01:00.000Z");
   });
 
   it("ends a pending cancellation as Inactive without a second cancelled entry", () => {

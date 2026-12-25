@@ -71,6 +71,7 @@ function harness(zero: string[] = []) {
     events: { enqueue: () => undefined, pending: () => [] },
     ids: { nextSubscription: () => "SUB-00000002", nextDelivery: () => "ORD-00000002" },
     capture: { refund: () => undefined },
+    clock: { now: () => new Date("2020-12-25T00:01:00.000Z") },
     subscriptions: { save: (item: Subscription) => saved.subscriptions.push(item), list: () => [] },
     stock: { available: (sku: string) => (zero.includes(sku) ? 0 : 100) },
   };
@@ -84,6 +85,12 @@ describe("holding a Scheduled order", () => {
     expect(saved.orders).toEqual([order("Scheduled", ["heets-yellow"])]);
     expect(saved.subscriptions.map((item) => item.status)).toEqual(["OnHold"]);
     expect(saved.outbox).toEqual(["out_of_stock"]);
+  });
+
+  it("starts the hold timer at the projection instant", () => {
+    const { deps, saved } = harness(["heets-yellow"]);
+    guardStock(order(), subscription(), BEFORE_CUTOFF, deps);
+    expect(saved.subscriptions[0]?.holdStarted).toBe("2020-12-24T23:59:00.000Z");
   });
 
   it("names every out-of-stock paid line", () => {
@@ -157,6 +164,20 @@ describe("a held order at its cut-off", () => {
     expect(saved.orders[2]).toMatchObject({ id: "ORD-00000002", heldSkus: ["heets-yellow"] });
     expect(saved.subscriptions.map((item) => item.status)).toEqual(["Active", "OnHold"]);
     expect(saved.outbox).toEqual(["out_of_stock"]);
+  });
+
+  it("keeps the original hold start when the replacement is held again", () => {
+    const { deps, saved } = harness(["heets-yellow"]);
+    const since = { ...subscription("OnHold"), holdStarted: "2020-12-01T00:00:00.000Z" };
+    guardStock(held, since, AT_CUTOFF, deps);
+    expect(saved.subscriptions[1]?.holdStarted).toBe("2020-12-01T00:00:00.000Z");
+  });
+
+  it("clears the hold start when the replacement is not held", () => {
+    const { deps, saved } = harness();
+    const since = { ...subscription("OnHold"), holdStarted: "2020-12-01T00:00:00.000Z" };
+    guardStock(held, since, AT_CUTOFF, deps);
+    expect(saved.subscriptions[0]?.holdStarted).toBeUndefined();
   });
 
   it("steps fourteen days when bi-weekly", () => {

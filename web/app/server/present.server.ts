@@ -1,9 +1,11 @@
+import { londonCivilDate } from "../domain/civil-date";
 import {
   CARTONS_FIELD_SUFFIX,
   ADJUST_LABEL,
   REACTIVATED_HEADING,
   REACTIVATED_SENTENCE,
   PAUSED_IDLE_MESSAGE,
+  HOLD_EXPIRED_MESSAGE,
   AMOUNT_REFUNDED_PREFIX,
   DELIVERY_FAILED_NOTICE,
   REACTIVATE_LINK,
@@ -104,7 +106,7 @@ import type {
   ReviewView,
   TypeView,
 } from "../view-models";
-import { formatCivilDate, formatCutoff, formatGbp, formatFreeAmount, formatWindow, priceView } from "./format.server";
+import { formatCivilDate, formatCutoff, formatGbp, formatIsoDate, formatFreeAmount, formatWindow, priceView } from "./format.server";
 import { findDelivery, findSubscription, listOrders, type ShopState } from "./state.server";
 
 const OBSERVE_DRAFT_QUANTITY = "Draft quantity ";
@@ -131,6 +133,7 @@ const OBSERVE_CAPTURED_METHOD = "Last captured payment method";
 const OBSERVE_PROFILE_BILLING = "Profile billing address";
 const OBSERVE_OPEN_BILLING = "Open order billing address";
 const OBSERVE_CANCEL_PENDING = "Cancellation pending";
+const OBSERVE_HOLD_STARTED = "Hold started";
 const OBSERVE_STATUS = "Status";
 const OBSERVE_TERMS = "Terms version";
 const OBSERVE_MARKETING = "Marketing opt-in";
@@ -280,6 +283,16 @@ export function presentEmptyDashboard(): DashboardView {
   };
 }
 
+function idleCopy(subscription: Subscription): { message: string; label: string } {
+  if (subscription.endReason) {
+    return { message: HOLD_EXPIRED_MESSAGE, label: REACTIVATE_ONHOLD_LINK };
+  }
+  return {
+    message: IDLE_MESSAGE[subscription.status] ?? PAUSED_IDLE_MESSAGE,
+    label: REACTIVATE_LABEL[subscription.status] ?? REACTIVATE_ONHOLD_LINK,
+  };
+}
+
 function refundLines(order: DeliveryOrder | undefined): string[] {
   if (!order) {
     return [];
@@ -298,12 +311,12 @@ export function presentIdle(subscription: Subscription, undelivered?: DeliveryOr
     heading: DASHBOARD_HEADING,
     status: subscription.status,
     frequencyLabel: CADENCE_COPY[subscription.standardOrder.frequency].label,
-    message: IDLE_MESSAGE[subscription.status] ?? PAUSED_IDLE_MESSAGE,
+    message: idleCopy(subscription).message,
     orderLines: refundLines(undelivered),
     detailsHref: DETAILS_HREF,
     resumeHref: valueWhen(subscription.status === STATUS_PAUSED, RESUME_HREF),
     reactivateHref: valueWhen(reactivatable(subscription), REACTIVATE_HREF),
-    reactivateLabel: REACTIVATE_LABEL[subscription.status] ?? REACTIVATE_ONHOLD_LINK,
+    reactivateLabel: idleCopy(subscription).label,
   };
 }
 
@@ -539,6 +552,7 @@ function orderRows(state: ShopState, subscription: Subscription | undefined): Ob
   const delivery = subscription ? findDelivery(state, subscription.id) : undefined;
   return [
     { label: OBSERVE_OPEN_ORDER, value: delivery?.status ?? STATUS_NONE },
+    { label: OBSERVE_HOLD_STARTED, value: holdStartedText(subscription) },
     { label: OBSERVE_CANCEL_PENDING, value: String(subscription?.cancelPending === true) },
     ...historyRows(state, subscription),
     { label: OBSERVE_STANDARD_START, value: standardStart(subscription) },
@@ -589,6 +603,13 @@ function summaryText(address: Address | undefined): string {
     return "";
   }
   return shipToSummary(address);
+}
+
+function holdStartedText(subscription: Subscription | undefined): string {
+  if (!subscription?.holdStarted) {
+    return STATUS_NONE;
+  }
+  return formatIsoDate(londonCivilDate(new Date(subscription.holdStarted)));
 }
 
 function standardStart(subscription: Subscription | undefined): string {

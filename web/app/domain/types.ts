@@ -69,6 +69,8 @@ export type Subscription = {
   termsVersion: string;
   marketingOptIn: boolean;
   cancelPending?: boolean;
+  holdStarted?: string;
+  endReason?: "hold_expired";
   standardOrder: StandardOrder;
 };
 
@@ -94,7 +96,7 @@ export type DeliveryOrder = {
   phone: string;
   billingAddress: Address;
   token: PaymentToken;
-  reason?: "skip" | "pause" | "cancel" | "reactivate" | "out_of_stock";
+  reason?: "skip" | "pause" | "cancel" | "reactivate" | "out_of_stock" | "hold_expired";
   heldSkus?: string[];
   payment?: PaymentState;
   snapshot?: PriceSnapshot;

@@ -175,6 +175,7 @@ function harness(price: (sku: string) => UnitPrice = listPrice, hasProfile = tru
     events: { enqueue: (name) => events.push(name), pending: () => events },
     ids: { nextSubscription: () => "SUB-00000002", nextDelivery: () => "ORD-00000002" },
     capture: { refund: () => undefined },
+    clock: { now: () => new Date("2020-12-25T00:01:00.000Z") },
     subscriptions: { save: (item) => subscriptions.push(item), list: () => [] },
   };
   return { deps, saved, events, outbox, subscriptions };

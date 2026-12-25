@@ -128,6 +128,8 @@ export const LAST_DAY_OFFSET = -1;
 
 export const OUT_OF_STOCK_NOTICE =
   "are currently out of stock and your order can’t be delivered. You can keep the same items for your next delivery, or choose another flavour.";
+export const HOLD_DAYS = 90;
+export const HOLD_EXPIRED = "hold_expired" as const;
 export const OUT_OF_STOCK_REASON = "out_of_stock" as const;
 export const EVENT_OUT_OF_STOCK = "out_of_stock";
 export const ERROR_OUT_OF_STOCK = "A flavour you chose is out of stock.";

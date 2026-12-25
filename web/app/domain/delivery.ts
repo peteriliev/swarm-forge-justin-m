@@ -18,6 +18,7 @@ import { nextWindow } from "./offer";
 import type {
   CataloguePort,
   DeliveryEventsPort,
+  ClockPort,
   DeliveryStore,
   IdSource,
   OutboxPort,
@@ -38,6 +39,7 @@ export type DeliveryDeps = {
   ids: IdSource;
   subscriptions: SubscriptionStore;
   capture: Pick<PaymentCapturePort, "refund">;
+  clock: ClockPort;
 };
 
 /** Reads a delivery event name, or undefined when it is not one. */

@@ -1,7 +1,7 @@
 {
   "from": "coder",
   "to": "architect",
-  "id": "CPD-18",
+  "id": "CPD-19",
   "status": "ready",
-  "summary": "CPD-18 failed delivery and refund implemented. Vitest 355, Playwright 165/165, typecheck and lint clean, dry 0, mutate --changed 0 (no new survivors). New domain/failed-delivery.ts (failDelivery), isOpenOrder (Undelivered is closed), PaymentCapturePort.refund, DeliveryDeps.capture, observe rows Refund calls and Last refunded amount, idle dashboard shows Undelivered/refund lines. Also added openWindow: a reactivating customer is offered a window whose cut-off is still ahead (the existing deliveryWindow is unchanged and still offers 1 Jan on 25 Dec; a first-time customer at that clock has the same latent edge). Not committed."
+  "summary": "CPD-19 hold timeout implemented. Vitest 371, Playwright 172/172 (with the amended CPD-18 clock), typecheck and lint clean, dry 0, mutate --changed 0 (no new survivors). New domain/hold-timer.ts (onHold, tickHold); Subscription.holdStarted and endReason; tickHold runs at the start of projectNow; settle, failDelivery and the stock guard start or keep the timer; flavour release and reactivation clear it; observe row Hold started; expired subscriptions show the 90-day copy with a plain Reactivate link. DeliveryDeps and SettleDeps gain a clock. Not committed."
 }

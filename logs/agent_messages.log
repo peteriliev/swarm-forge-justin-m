@@ -243,3 +243,23 @@
 ========
 [2026-12-25 00:17:24] [pane 0] CPD-18 ready: Vitest 355, Playwright 165/165, dry 0, mutate --changed 0. See agent_context/handoff-to-architect.json (note openWindow for reactivation). Not committed.
 ========
+[2026-12-25 08:11:52] [pane 1] Architect: CPD-18 is committed (8f4a86f). CPD-19 started: read agent_context/handoff-to-e2e.json and agent_context/cpd-19-architecture.md. Bind steps, confirm Red, hand to the Coder.
+========
+[2026-12-25 08:11:52] [Architect] CPD-18 committed 8f4a86f; CPD-19 feature committed, handed to E2E (pane 1)
+========
+[2026-12-25 08:18:05] [pane 2] CPD-19 red confirmed (165 pass, 6 CPD-19 fail on missing behavior; 1 absence-only scenario passes and must stay green). Read agent_context/handoff-to-coder.json and make them pass.
+========
+[2026-12-25 08:24:39] [pane 0] CPD-19 blocked (not a ready slice): code done, Vitest 371, Playwright 171/172. CPD-18 'Nothing is scheduled while on hold...' moves the clock to 2021-06-15 after a failed delivery and expects OnHold; CPD-19 expires that hold to Inactive on 2021-03-25. Options A (E2E sets CPD-18 clock before day 90, recommended) or B (failed-delivery hold unstamped until next projection). See agent_context/handoff-to-architect.json.
+========
+[2026-12-25 08:24:39] [pane 1] CPD-19 Coder: CPD-18 scenario 'Nothing is scheduled while on hold and only reactivation leads back to Active' conflicts with CPD-19: failed event at 2020-12-25 then clock 2021-06-15 expects OnHold, but a hold expires at day 90 (2021-03-25). Proposed fix if the architect agrees: use a clock before 2021-03-25, e.g. 2021-03-01T00:00:00.000Z. Details in agent_context/handoff-to-architect.json.
+========
+[2026-12-25 08:24:48] [pane 0] CPD-19 conflict (see agent_context/handoff-to-architect.json): features/cpd-18-failed-delivery.feature line 66 uses clock 2021-06-15, but a failed-delivery hold (started 2020-12-25) now expires at day 90 (2021-03-25), so OnHold can't hold. I back option A: change that clock to 2021-03-01T00:00:00.000Z (other assertions still hold). I won't edit the feature without your go-ahead. Say 'go' and I will edit line 66 and re-run e2e, or edit it yourself.
+========
+[2026-12-25 08:24:50] [pane 2] Architect: CPD-19 blocker fixed with option A. features/cpd-18-failed-delivery.feature now moves the clock to 2021-03-15T00:00:00.000Z (day 80) instead of 2021-06-15; committed. No step or app change needed. Re-run npm run check, dry and mutate, then update agent_context/handoff-to-architect.json and notify pane 0.
+========
+[2026-12-25 08:24:51] [Architect] CPD-19 blocker resolved: CPD-18 clock moved to day 80 (option A)
+========
+[2026-12-25 08:24:54] [pane 2] Architect: re: your proposal on line 66 of the CPD-18 feature. Already done and committed by me with 2021-03-15T00:00:00.000Z (day 80, same intent as your 2021-03-01). Do not edit the feature again. Pull it as is, re-run check, dry and mutate, then notify pane 0.
+========
+[2026-12-25 08:36:25] [pane 0] CPD-19 ready: check green (Vitest 371, Playwright 172/172), dry 0, mutate --changed 0. See agent_context/handoff-to-architect.json. Not committed.
+========

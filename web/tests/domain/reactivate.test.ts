@@ -26,6 +26,8 @@ function existing(status: SubscriptionStatus): Subscription {
     customerId: "cust-amber",
     status,
     cancelPending: true,
+    holdStarted: "2020-12-01T00:00:00.000Z",
+    endReason: "hold_expired",
     termsVersion: "old-terms",
     marketingOptIn: false,
     standardOrder: { frequency: "monthly", lines: [], window: OLD_WINDOW },
@@ -101,6 +103,8 @@ describe("reactivateSubscription", () => {
     expect(stored?.id).toBe("SUB-00000001");
     expect(stored?.status).toBe("Active");
     expect(stored?.cancelPending).toBeUndefined();
+    expect(stored?.holdStarted).toBeUndefined();
+    expect(stored?.endReason).toBeUndefined();
     expect(stored?.termsVersion).toBe("cpd-gtc-2020-08");
     expect(stored?.marketingOptIn).toBe(true);
     expect(stored?.standardOrder.window).toEqual(WINDOW);

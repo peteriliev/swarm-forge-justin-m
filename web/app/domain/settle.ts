@@ -1,12 +1,14 @@
-import { EVENT_PAYMENT_FAILED, STATUS_ON_HOLD, STATUS_PROCESSING } from "./market";
+import { EVENT_PAYMENT_FAILED, STATUS_PROCESSING } from "./market";
 import { mixEstimate, mixLines } from "./mix";
-import type { CataloguePort, OutboxPort, PaymentCapturePort } from "./ports";
+import { onHold } from "./hold-timer";
+import type { CataloguePort, ClockPort, OutboxPort, PaymentCapturePort } from "./ports";
 import type { DeliveryOrder, PriceSnapshot, Subscription } from "./types";
 
 export type SettleDeps = {
   catalogue: CataloguePort;
   capture: PaymentCapturePort;
   outbox: OutboxPort;
+  clock: ClockPort;
 };
 
 export type Settled = {
@@ -31,7 +33,7 @@ export function settleOrder(
   deps.outbox.append(EVENT_PAYMENT_FAILED);
   return {
     order: { ...order, snapshot, payment: "Declined" },
-    subscription: { ...subscription, status: STATUS_ON_HOLD },
+    subscription: onHold(subscription, deps.clock.now()),
   };
 }
 

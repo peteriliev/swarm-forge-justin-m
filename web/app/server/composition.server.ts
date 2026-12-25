@@ -1,5 +1,6 @@
 import type { DeliveryDeps } from "../domain/delivery";
 import { lockIfDue } from "../domain/lock";
+import { tickHold } from "../domain/hold-timer";
 import { guardStock } from "../domain/stock-hold";
 import { settleOrder } from "../domain/settle";
 import type { DeliveryOrder } from "../domain/types";
@@ -31,7 +32,7 @@ import type {
   StockPort,
   SubscriptionStore,
 } from "../domain/ports";
-import { createState, type ShopState } from "./state.server";
+import { createState, listOrders, type ShopState } from "./state.server";
 
 const ROOT_KEY = "__iqosSubscriptionsShop";
 
@@ -71,9 +72,16 @@ export function projectNow(shop: Shop): void {
   for (const [id, subscription] of shop.state.subscriptions) {
     shop.state.subscriptions.set(id, projectSubscription(subscription, now));
   }
+  tickHolds(shop, now);
   for (const [id, order] of shop.state.deliveries) {
     guardDelivery(shop, order, now);
     settleDelivery(shop, id, lockIfDue(shop.state.deliveries.get(id) ?? order, now));
+  }
+}
+
+function tickHolds(shop: Shop, now: Date): void {
+  for (const subscription of [...shop.state.subscriptions.values()]) {
+    tickHold(subscription, listOrders(shop.state, subscription.id), now, deliveryDeps(shop));
   }
 }
 
@@ -106,6 +114,7 @@ export function deliveryDeps(shop: Shop): DeliveryDeps {
     ids: shop.ids,
     subscriptions: shop.subscriptions,
     capture: shop.capture,
+    clock: shop.clock,
   };
 }
 

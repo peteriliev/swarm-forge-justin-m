@@ -1,3 +1,4 @@
+import { onHold } from "./hold-timer";
 import { buildScheduled, type DeliveryDeps } from "./delivery";
 import { flavourBySku } from "./flavours";
 import {
@@ -33,7 +34,7 @@ export function guardStock(
     rollIfDue(order, subscription, now, deps);
     return;
   }
-  holdIfOutOfStock(order, subscription, deps);
+  holdIfOutOfStock(order, subscription, now, deps);
 }
 
 /** True when the order carries a stock hold. */
@@ -71,13 +72,19 @@ function noticeFor(label: string, type: string): string {
   return `${label} ${word} ${OUT_OF_STOCK_NOTICE}`;
 }
 
-function holdIfOutOfStock(order: DeliveryOrder, subscription: Subscription, deps: StockGuardDeps): void {
+function holdIfOutOfStock(
+  order: DeliveryOrder,
+  subscription: Subscription,
+  now: Date,
+  deps: StockGuardDeps,
+  since?: string,
+): void {
   const skus = outOfStockSkus(order.lines, deps.stock);
   if (subscription.status !== STATUS_ACTIVE || skus.length === 0) {
     return;
   }
   deps.deliveries.save({ ...order, heldSkus: skus });
-  deps.subscriptions.save({ ...subscription, status: STATUS_ON_HOLD });
+  deps.subscriptions.save(onHold(subscription, now, since));
   deps.outbox.append(EVENT_OUT_OF_STOCK);
 }
 
@@ -87,11 +94,11 @@ function rollIfDue(order: DeliveryOrder, subscription: Subscription, now: Date, 
   if (!due || !profile || subscription.status !== STATUS_ON_HOLD) {
     return;
   }
-  const active = { ...subscription, status: STATUS_ACTIVE };
+  const active = { ...subscription, status: STATUS_ACTIVE, holdStarted: undefined };
   const window = nextWindow(order.standardWindow, subscription.standardOrder.frequency);
   const next = buildScheduled(window, active, profile, deps);
   deps.deliveries.save({ ...order, status: STATUS_CANCELLED, reason: OUT_OF_STOCK_REASON });
   deps.deliveries.save(next);
   deps.subscriptions.save(active);
-  holdIfOutOfStock(next, active, deps);
+  holdIfOutOfStock(next, active, now, deps, subscription.holdStarted);
 }
