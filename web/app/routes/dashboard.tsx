@@ -5,6 +5,7 @@ import { FieldError, OptionalLink } from "../ui/forms";
 import { dashboardPage } from "../server/read.server";
 import { Following, OrderLines, PriceBreakdown } from "../ui/summary";
 import type { DashboardView, EmptyDashboardView, FilledDashboardView, IdleDashboardView } from "../view-models";
+import { Button } from "../ui/button";
 
 export function loader({ request }: { request: Request }): DashboardView {
   return dashboardPage(request);
@@ -23,7 +24,7 @@ export default function Dashboard() {
 
 function EmptyDashboard({ page }: { page: EmptyDashboardView }) {
   return (
-    <main>
+    <>
       <h1>{page.heading}</h1>
       <p>{page.message}</p>
       <section>
@@ -31,13 +32,13 @@ function EmptyDashboard({ page }: { page: EmptyDashboardView }) {
         <Link to={page.promoHref}>{page.promoLabel}</Link>
       </section>
       <Link to={page.helpHref}>{HELP_LINK}</Link>
-    </main>
+    </>
   );
 }
 
 function FilledDashboard({ page }: { page: FilledDashboardView }) {
   return (
-    <main>
+    <>
       <h1>{page.heading}</h1>
       <p>{page.status}</p>
       <OptionalLink href={page.rescheduleHref} label={RESCHEDULE_LINK} />
@@ -55,20 +56,20 @@ function FilledDashboard({ page }: { page: FilledDashboardView }) {
       <Following following={page.following} />
       <OrderLines lines={page.lines} />
       <PriceBreakdown prices={page.prices} showTotal={page.showTotal} />
-    </main>
+    </>
   );
 }
 
 function IdleDashboard({ page }: { page: IdleDashboardView }) {
   return (
-    <main>
+    <>
       <h1>{page.heading}</h1>
       <p>{page.status}</p>
       <AccountLinks page={page} reactivateLabel={page.reactivateLabel} />
       <p>{page.frequencyLabel}</p>
       <TextLines lines={page.orderLines} />
       <p>{page.message}</p>
-    </main>
+    </>
   );
 }
 
@@ -98,7 +99,7 @@ function ResumeForm({ href }: { href?: string }) {
   }
   return (
     <form method="post" action={href}>
-      <button type="submit">{RESUME_BUTTON}</button>
+      <Button>{RESUME_BUTTON}</Button>
     </form>
   );
 }

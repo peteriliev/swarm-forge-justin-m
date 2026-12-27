@@ -31,7 +31,7 @@ export default function CheckoutDetails() {
   const posted = useActionData() as { errors?: DetailErrors } | undefined;
   const errors = posted?.errors;
   return (
-    <main>
+    <>
       <ContinueForm>
         <TextField label={LABEL_FULL_NAME} name="fullName" />
         <FieldError message={errors?.fullName} />
@@ -45,6 +45,6 @@ export default function CheckoutDetails() {
         <TextField label={LABEL_POSTCODE} name="postcode" />
         <FieldError message={errors?.postcode} />
       </ContinueForm>
-    </main>
+    </>
   );
 }

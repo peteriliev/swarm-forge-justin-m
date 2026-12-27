@@ -1,4 +1,4 @@
-import { Link, useLoaderData } from "react-router";
+import { useLoaderData } from "react-router";
 import {
   DEFAULT_FIXTURE_CUSTOMER,
   FIXTURE_BUTTON,
@@ -11,6 +11,7 @@ import {
 import { prepare } from "../server/configure.server";
 import { showFixturePrompt } from "../server/http.server";
 import type { HomeView } from "../view-models";
+import { Button, ButtonLink } from "../ui/button";
 
 const FIXTURE_ACTION = "/__test/fixture";
 const CUSTOMER_FIELD = "customerId";
@@ -25,12 +26,12 @@ export function loader({ request }: { request: Request }): HomeView {
 export default function Home() {
   const page = useLoaderData<HomeView>();
   return (
-    <main>
+    <>
       <h1>{PRODUCT_NAME}</h1>
       <p>{PROMISE}</p>
-      <Link to="/configure/type">{SETUP_LINK}</Link>
+      <ButtonLink to="/configure/type">{SETUP_LINK}</ButtonLink>
       <FixturePrompt show={page.showFixture} />
-    </main>
+    </>
   );
 }
 
@@ -49,7 +50,7 @@ function FixturePrompt({ show }: { show: boolean }) {
         defaultValue={DEFAULT_FIXTURE_CUSTOMER}
       />
       <input type="hidden" name={NEXT_FIELD} value={NEXT_HOME} />
-      <button type="submit">{FIXTURE_BUTTON}</button>
+      <Button>{FIXTURE_BUTTON}</Button>
     </form>
   );
 }

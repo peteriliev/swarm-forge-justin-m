@@ -10,11 +10,11 @@ export function loader({ request }: { request: Request }): CancelledView {
 export default function CancelConfirmation() {
   const page = useLoaderData<CancelledView>();
   return (
-    <main>
+    <>
       <p>{page.sentence}</p>
       <FieldError message={page.pendingNote} />
       <Link to={page.accountHref}>{page.accountLabel}</Link>
       <Link to={page.reactivateHref}>{page.reactivateLabel}</Link>
-    </main>
+    </>
   );
 }

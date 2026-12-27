@@ -22,9 +22,9 @@ export default function ConfigureType() {
 
 function AlreadySubscribed({ page }: { page: TypeView & { blocked: true } }) {
   return (
-    <main>
+    <>
       <p>{page.message}</p>
       <Link to={page.changeHref}>{page.changeLabel}</Link>
-    </main>
+    </>
   );
 }

@@ -3,6 +3,7 @@ import { NEW_START_LABEL, SAVE_NEW_DATE } from "../copy";
 import { reschedulePage, saveReschedule } from "../server/reschedule.server";
 import { FieldError, TextField } from "../ui/forms";
 import type { RescheduleView } from "../view-models";
+import { Button } from "../ui/button";
 
 export function loader({ request }: { request: Request }): RescheduleView {
   return reschedulePage(request);
@@ -17,20 +18,20 @@ export default function Reschedule() {
   const posted = useActionData() as { error?: string } | undefined;
   if (!page.form) {
     return (
-      <main>
+      <>
         <p>{page.message}</p>
-      </main>
+      </>
     );
   }
   return (
-    <main>
+    <>
       <p>{page.rangeLabel}</p>
       <form method="post">
         <TextField label={NEW_START_LABEL} name="newStart" />
         <FieldError message={posted?.error} />
-        <button type="submit">{SAVE_NEW_DATE}</button>
+        <Button>{SAVE_NEW_DATE}</Button>
       </form>
       <Link to={page.skipHref}>{page.skipLabel}</Link>
-    </main>
+    </>
   );
 }

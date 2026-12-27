@@ -1,13 +1,14 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { CONTINUE_LABEL, READ_TERMS_LINK } from "../copy";
+import { Button } from "./button";
 
 /** Posts the current step. The submit control is the only Continue button. */
 export function ContinueForm({ children }: { children?: ReactNode }) {
   return (
     <form method="post">
       {children}
-      <button type="submit">{CONTINUE_LABEL}</button>
+      <Button>{CONTINUE_LABEL}</Button>
     </form>
   );
 }

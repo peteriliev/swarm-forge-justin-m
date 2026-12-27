@@ -3,6 +3,7 @@ import { OUT_OF_STOCK_LABEL, UPDATE_ESTIMATE_LABEL } from "../copy";
 import type { FrequencyOption, ItemRow, ItemsView, TypeOption } from "../view-models";
 import { ChoiceField, ContinueForm, FieldError } from "./forms";
 import { OrderLines, PriceBreakdown } from "./summary";
+import { Button } from "./button";
 
 /** The items step: a field per flavour, count, estimate, and the update and submit buttons. */
 export function ItemsForm({
@@ -15,7 +16,7 @@ export function ItemsForm({
   submitLabel: string;
 }) {
   return (
-    <main>
+    <>
       <form method="post">
         {page.rows.map((row) => (
           <ItemField key={row.sku} row={row} />
@@ -25,25 +26,25 @@ export function ItemsForm({
         <PriceBreakdown prices={page.prices} />
         <FieldError message={page.notice} />
         <FieldError message={error} />
-        <button type="submit" name="intent" value="update">
+        <Button name="intent" value="update">
           {UPDATE_ESTIMATE_LABEL}
-        </button>
-        <button type="submit" name="intent" value="continue">
+        </Button>
+        <Button name="intent" value="continue">
           {submitLabel}
-        </button>
+        </Button>
       </form>
-    </main>
+    </>
   );
 }
 
 /** The frequency radios with a Continue button. */
 export function FrequencyForm({ options }: { options: FrequencyOption[] }) {
   return (
-    <main>
+    <>
       <ContinueForm>
         <FrequencyRadios options={options} />
       </ContinueForm>
-    </main>
+    </>
   );
 }
 
@@ -79,14 +80,14 @@ export function itemsRoute(submitLabel: string) {
 /** The product type checkboxes with a Continue button. */
 export function TypeForm({ options, error }: { options: TypeOption[]; error?: string }) {
   return (
-    <main>
+    <>
       <ContinueForm>
         {options.map((option) => (
           <TypeBox key={option.label} option={option} />
         ))}
         <FieldError message={error} />
       </ContinueForm>
-    </main>
+    </>
   );
 }
 

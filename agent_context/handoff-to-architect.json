@@ -1,7 +1,7 @@
 {
   "from": "coder",
   "to": "architect",
-  "id": "CPD-21",
+  "id": "UI-01",
   "status": "ready",
-  "summary": "CPD-21 help and terms implemented. Vitest 400, Playwright 205/205, typecheck and lint clean, dry 0, mutate --changed 0 (no new survivors). New app/help-content.ts and app/terms-content.ts (stand-in copy, marked as such), routes /help, /terms, /support, Help link on every dashboard view, Read the terms and conditions link on review and /change/date, Cancel link on /help via the existing cancellable predicate. Static content: no domain command, state or outbox change. Not committed."
+  "summary": "UI-01 implemented. Shell in app/ui/shell.tsx (skip link first -> #main, header with IQOS wordmark + product name, single main#main, footer adult notice), used by root Layout; <main> removed from every route/ui component and the ErrorBoundary. app/styles/app.css (tokens, reset) loaded via links export in root.tsx. Button/ButtonLink primitive with CSS Module, applied to all submit buttons and the landing CTA. Uppercase text-transform does not break accessible names: existing 205 no-js Playwright scenarios pass. docs/wireframes/README.md written. Vitest 432 pass, typecheck and lint clean, dry exit 0, mutate --changed exit 0. Not done here: Playwright visual project, UI-01 feature steps and baselines (pane 1). Not committed."
 }

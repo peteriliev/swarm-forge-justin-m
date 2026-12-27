@@ -10,7 +10,7 @@ export function loader({ request }: { request: Request }): ChangedView {
 export default function ChangeConfirmation() {
   const page = useLoaderData<ChangedView>();
   return (
-    <main>
+    <>
       {page.sentences.map((sentence) => (
         <p key={sentence}>{sentence}</p>
       ))}
@@ -20,6 +20,6 @@ export default function ChangeConfirmation() {
       <OrderLines lines={page.lines} />
       <PriceBreakdown prices={page.prices} />
       <Link to={page.dashboardHref}>{page.dashboardLabel}</Link>
-    </main>
+    </>
   );
 }

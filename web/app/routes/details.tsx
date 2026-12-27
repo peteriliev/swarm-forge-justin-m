@@ -20,7 +20,7 @@ export function loader({ request }: { request: Request }): DetailsView {
 export default function Details() {
   const page = useLoaderData<DetailsView>();
   return (
-    <main>
+    <>
       <TextLines lines={[...page.addressLines, page.country, page.phone]} />
       <Link to={page.changeHref}>{DETAILS_CHANGE_LINK}</Link>
       <h2>{PAYMENT_METHOD_HEADING}</h2>
@@ -31,6 +31,6 @@ export default function Details() {
       <h2>{BILLING_HEADING}</h2>
       <TextLines lines={page.billingLines} />
       <Link to={page.billingHref}>{CHANGE_BILLING_LINK}</Link>
-    </main>
+    </>
   );
 }

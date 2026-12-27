@@ -82,24 +82,24 @@ export function Following({ following }: { following?: FollowingView }) {
 /** Renders a sentence, the revised window and cut-off, and the dashboard link. */
 export function RevisedDates({ page }: { page: RescheduledView }) {
   return (
-    <main>
+    <>
       <p>{page.sentence}</p>
       <p>{page.windowLabel}</p>
       <p>{page.cutoffLabel}</p>
       <Link to={page.dashboardHref}>{page.dashboardLabel}</Link>
-    </main>
+    </>
   );
 }
 
 /** Renders the changed standard order: its lines, the estimate, and the dashboard link. */
 export function EditedSummary({ page }: { page: EditedView }) {
   return (
-    <main>
+    <>
       <p>{page.sentence}</p>
       <OrderLines lines={page.lines} />
       <PriceBreakdown prices={page.prices} />
       <Link to={page.dashboardHref}>{page.dashboardLabel}</Link>
-    </main>
+    </>
   );
 }
 
@@ -112,11 +112,11 @@ export function Confirmed(props: {
   children: ReactNode;
 }) {
   return (
-    <main>
+    <>
       {props.heading ? <h1>{props.heading}</h1> : null}
       <p>{props.sentence}</p>
       {props.children}
       <Link to={props.dashboardHref}>{props.dashboardLabel}</Link>
-    </main>
+    </>
   );
 }

@@ -1,9 +1,10 @@
 # Product Specification: IQOSSubscriptions
 
-**Version:** 1.1  
+**Version:** 1.2  
 **Author:** Peter Iliev  
 **Status:** Approved for MVP Development  
-**Revised:** 2026-12-22 — architecture clarified. Behavior, market rules, statuses, and acceptance criteria stay in `features/subscriptions-vertical-slices.md`.
+**Revised:** 2026-12-22 — architecture clarified. Behavior, market rules, statuses, and acceptance criteria stay in `features/subscriptions-vertical-slices.md`.  
+**Revised:** 2026-12-25 — v1.2 amendment for the UI slices (UI-01 … UI-10): hydration as progressive enhancement, the Playwright projects, and stand-in brand assets. Approved by Peter Iliev. The amended text is marked “v1.2 amendment” below.
 
 `features/subscriptions-vertical-slices.md` wins on behavior. This specification wins on architecture, runtime, and non-functional rules. `Constitution.md` binds how agents build.
 
@@ -60,6 +61,8 @@ Each user action is one same-origin form post to a route action. That action cal
 - `npm run start` runs `@react-router/serve` as one long-lived Node process. In-memory state dies when that process dies, including in CI.
 - The Vite dev server is not the acceptance runtime. A reload may drop module state.
 - Out of this increment: Next.js, Vercel, Turbopack, webpack, React Server Components, a second bundler, a single-page application, and a public HTTP API.
+
+> **v1.2 amendment — hydration.** The root renders `<Scripts/>` and the client hydrates, as progressive enhancement. Core flows still work without client JavaScript. Enhancements (for example the live estimate through `useFetcher`, steppers, a disabled Place order until terms are checked, dismissible notices) must not be the only way to complete a flow. The client bundle still does not import `domain/` or the adapters; a lint rule and a postbuild check of `build/client` enforce this. Page models hold only data the page renders, because hydration serializes loader data into the HTML.
 
 ### BFF
 
@@ -119,6 +122,10 @@ The BFF is the server half of this same app: React Router loaders and actions. T
 3. `vitest run`
 4. Playwright, executing the shop's Gherkin feature files against `npm run start`
 
+> **v1.2 amendment — Playwright projects.** Step 4 runs two Playwright projects against `npm run start`: `no-js` runs every scenario not tagged `@js` or `@visual`, with JavaScript off; `js` runs only `@js` scenarios, with JavaScript on. `npm run test:visual` runs the `visual` project (`@visual` scenarios, screenshot baselines) inside the `mcr.microsoft.com/playwright:v1.66.1-noble` Docker image, locally and in CI. Baselines are generated and updated only in that image.
+>
+> A CSS change is acceptable inside a slice that carries its own acceptance scenarios (structure, `@js`, or `@visual`). A slice that only adds CSS with no scenario is still not mergeable.
+
 The Go Gherkin parser in this repository belongs to SwarmForge. It is not the shop's browser runner.
 
 ### Later adapters
@@ -134,6 +141,8 @@ This increment has no CMS port. Help and terms ship as stand-in copy in the repo
 - **Security.** No profile or payment data in `localStorage` or `sessionStorage`. The customer id is the only customer identifier stored in the browser, and only in the httpOnly cookie. The PAN is never stored, logged, or rendered. The payment adapter returns a token. Render customer text as React text nodes. Validate input shape. Do not strip characters from names. Unexpected failures use the generic error page.
 - **Usability.** en-GB only. Every control has a visible label. The flow works from the keyboard. Errors are text on the page. This increment has no WCAG audit and no i18n framework. One responsive layout. No separate mobile site.
 - **Client script.** Core flows are form posts and work without client JavaScript.
+
+> **v1.2 amendment — brand assets.** The logo, carton images, font, and payment-brand marks are neutral stand-ins in this increment: a text “IQOS” wordmark, SVG cartons tinted per flavour, a system font stack, and text payment-brand marks. Colour tokens are taken from the wireframes and marked as stand-ins. Licensed brand assets are a later increment.
 
 ## 8. Future Roadmap (Post-MVP)
 

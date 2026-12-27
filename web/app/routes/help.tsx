@@ -12,7 +12,7 @@ export function loader({ request }: { request: Request }): HelpView {
 export default function Help() {
   const page = useLoaderData<HelpView>();
   return (
-    <main>
+    <>
       <h1>{HELP_HEADING}</h1>
       {HELP_SECTIONS.map((section) => (
         <Section key={section.heading} section={section} />
@@ -20,7 +20,7 @@ export default function Help() {
       <OptionalLink href={page.cancelHref} label={CANCEL_LINK} />
       <Link to="/terms">{TERMS_PAGE_LINK}</Link>
       <Link to="/support">{SUPPORT_LINK}</Link>
-    </main>
+    </>
   );
 }
 

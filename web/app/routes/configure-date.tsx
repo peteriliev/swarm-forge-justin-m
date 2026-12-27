@@ -15,12 +15,12 @@ export function action({ request }: { request: Request }) {
 export default function ConfigureDate() {
   const date = useLoaderData<DateView>();
   return (
-    <main>
+    <>
       <p>{date.startLabel}</p>
       <p>{date.windowLabel}</p>
       <p>{date.laterLabel}</p>
       <Following following={date.following} />
       <ContinueForm />
-    </main>
+    </>
   );
 }

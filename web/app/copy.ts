@@ -144,3 +144,6 @@ export const SUPPORT_MESSAGE = "Support is not connected in this increment.";
 export const HELP_HEADING = "Help";
 export const TERMS_HEADING = "Terms and conditions";
 export const BACK_TO_DASHBOARD = "Back to your dashboard";
+export const WORDMARK = "IQOS";
+export const SKIP_TO_MAIN = "Skip to main content";
+export const MAIN_ID = "main";

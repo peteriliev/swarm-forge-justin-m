@@ -3,6 +3,7 @@ import { SAVE_SCHEDULE, START_DATE_LABEL } from "../copy";
 import { changeDatePage, saveChangeDate } from "../server/change.server";
 import { CheckField, FieldError, TermsLink } from "../ui/forms";
 import type { ChangeDateView } from "../view-models";
+import { Button } from "../ui/button";
 
 export function loader({ request }: { request: Request }): ChangeDateView {
   return changeDatePage(request);
@@ -16,7 +17,7 @@ export default function ChangeDate() {
   const page = useLoaderData<ChangeDateView>();
   const posted = useActionData() as { error?: string } | undefined;
   return (
-    <main>
+    <>
       <form method="post">
         <p>
           <label htmlFor="regularStart">{START_DATE_LABEL}</label>
@@ -26,9 +27,9 @@ export default function ChangeDate() {
         <CheckField label={page.termsLabel} name="terms" value={page.termsValue} />
         <TermsLink />
         <FieldError message={posted?.error} />
-        <button type="submit">{SAVE_SCHEDULE}</button>
+        <Button>{SAVE_SCHEDULE}</Button>
       </form>
       <Link to={page.adjustHref}>{page.adjustLabel}</Link>
-    </main>
+    </>
   );
 }

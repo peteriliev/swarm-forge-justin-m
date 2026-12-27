@@ -31,6 +31,7 @@ const testDir = defineBddConfig({
     "../features/cpd-19-hold-timeout.feature",
     "../features/cpd-20-order-history.feature",
     "../features/cpd-21-help-and-terms.feature",
+    "../features/ui-01-shell-and-visual-baselines.feature",
   ],
   steps: "tests/steps/**/*.ts",
 });
@@ -44,6 +45,7 @@ export default defineConfig({
   forbidOnly: true,
   timeout: testTimeoutMs,
   reporter: "list",
+  snapshotPathTemplate: "{testDir}/../tests/baselines/{arg}{ext}",
   expect: { timeout: actionTimeoutMs },
   use: {
     baseURL,
@@ -54,8 +56,19 @@ export default defineConfig({
   },
   projects: [
     {
-      name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      name: "no-js",
+      grepInvert: /@js|@visual/,
+      use: { ...devices["Desktop Chrome"], javaScriptEnabled: false },
+    },
+    {
+      name: "js",
+      grep: /@js/,
+      use: { ...devices["Desktop Chrome"], javaScriptEnabled: true },
+    },
+    {
+      name: "visual",
+      grep: /@visual/,
+      use: { ...devices["Desktop Chrome"], javaScriptEnabled: false },
     },
   ],
   webServer: {

@@ -11,13 +11,13 @@ export function loader({ request }: { request: Request }): HistoryView {
 export default function History() {
   const page = useLoaderData<HistoryView>();
   return (
-    <main>
+    <>
       <FieldError message={page.message} />
       {page.rows.map((row, index) => (
         <HistoryRow key={`${index}-${row.windowLabel}`} row={row} />
       ))}
       <OptionalLink href={page.moreHref} label={page.moreLabel} />
-    </main>
+    </>
   );
 }
 

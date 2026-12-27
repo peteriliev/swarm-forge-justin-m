@@ -714,6 +714,18 @@ Start with the walking skeleton, then the fulfillment spine, then management. Ea
 19. CPD-19 On-hold timeout.
 20. CPD-20 History.
 21. CPD-21 Help and terms.
+22. UI-01 Shell, tokens, and visual baselines.
+23. UI-02 Hydration and the client-bundle guard.
+24. UI-03 Form contract and accessible form fields.
+25. UI-04 Configurator cards, tiles, and live estimate.
+26. UI-05 Calendar date picker.
+27. UI-06 Checkout and confirmation.
+28. UI-07 Dashboard.
+29. UI-08 Steer the next delivery.
+30. UI-09 My Details, pause, cancel, and reactivate.
+31. UI-10 History, help, and terms.
+
+UI-08, UI-09, and UI-10 depend on UI-07 and not on each other. They can run in parallel if the orchestrator avoids conflicting edits to shared `app/ui/` files.
 
 CPD-10 sits after address and payment only because My Details is then a real page. It can move earlier if the pause control is allowed to live on the dashboard banner first.
 
@@ -750,3 +762,364 @@ These are resolved above. They are recorded so an agent does not “fix” them 
 ## How to hand a slice to an agent
 
 Give the agent this file, the slice id, and the sentence: “Implement only this slice. Call it a subscription. The customer fixture is already authenticated. Address and payment go through the customer-profile port, which a later increment will own. Do not add the out-of-scope list. Where this file and the PDF mock disagree, follow this file.” Ask it to demonstrate the acceptance criteria in a browser and with an automated test before it starts the next slice.
+
+---
+
+## UI slices (UI-01 … UI-10)
+
+CPD-01 to CPD-21 deliver the behavior as plain server-rendered HTML. The UI slices give those same pages the wireframe look without changing any behavior. Wireframes are exported to `docs/wireframes/p-NN.png` (PDF pages 10 to 40). `IQOSSubscriptionsInitSpec.md` v1.2 allows hydration as progressive enhancement and defines the Playwright projects used below.
+
+### Decisions locked for the UI slices
+
+- Stack stays React Router 8 Framework Mode, React 19, Vite 8. No Next.js.
+- Progressive enhancement. `<Scripts/>` and hydration are added. Every core flow still works with JavaScript off, and the 21 CPD features keep running in the JS-off project.
+- Plain CSS. One global `app/styles/app.css` holds the reset and the design tokens and is loaded through the `links` export in `root.tsx`. Each UI component has its own CSS Module. No Tailwind and no other styling dependency.
+- Brand assets are neutral stand-ins: a text “IQOS” wordmark, an SVG carton tinted per flavour, a system font stack, and text payment-brand marks. Real assets are a later increment.
+- Layout is mobile-first: one centred column of about 560 px on every page. Header and footer span the full width.
+- `/history`, `/details`, and `/help` keep their URLs. The wireframe tab strip is a link nav, not client state.
+- Confirmation pages (`*/confirmation`) stay. Their message is styled as a notification card. The dashboard toast on p.36 is not built.
+- Date pickers show a CSS month grid. The BFF computes the grid. The browser does no date maths. On the start-date step, allowed dates are radios in the grid. On reschedule and regular dates, the grid is a visual guide and the existing labelled date field stays the control.
+- The live estimate posts to the same route action through `useFetcher` with `intent=update`. There is no resource route, no JSON API, and no pricing code in the browser.
+
+### Design tokens (stand-ins taken from the wireframes)
+
+| Group | Values |
+|---|---|
+| Colours | `--ink #2b2b33`, `--ink-muted #6e6e76`, `--surface #ffffff`, `--surface-muted #f4f4f4`, `--border #dcdcdc`, `--success #7cb342`, `--warning #e8a33d`, `--danger #e05252` |
+| Flavour swatches | `--flavour-amber`, `--flavour-yellow`, `--flavour-turquoise`, `--flavour-auburn` |
+| Spacing | `--space-1` … `--space-7` = 4 / 8 / 12 / 16 / 24 / 32 / 48 px |
+| Shape and type | 2 px radius, `system-ui` font stack, primary buttons uppercase with 0.15em letter-spacing |
+
+Wireframe vocabulary the slices refer to: charcoal full-width primary buttons, underlined text links, light-grey blocks with thin borders, a centred heading on each step, a numbered step bar with the current step underlined, selectable cards with a corner check, product tiles with a struck-through RSP and the commitment price, a “− N CARTONS +” stepper, a sticky estimate footer, a calendar with the window as a dark pill, accordions, status dots (green Active, amber on hold, red Inactive), and notification cards with a green ✓ or an amber !.
+
+### BFF contract for the UI slices
+
+- `FormResult<F extends string> = { formError?: string; fieldErrors: Partial<Record<F, string>>; values: Partial<Record<F, string>> }` lives in `view-models.ts`. A `refuse(...)` helper in `form.server.ts` builds it. A refused action returns it with HTTP status 400. Routes do not cast action data to local types.
+- `Progress = { step: number; total: number; label: string }` is set by presenters on configurator, checkout, edit, and change pages.
+- The Filled `DashboardView` is grouped into regions in p.17 order: `{ status, nextDelivery, actions, notices, items, schedule, estimate, tabs }`.
+- `Notice = { tone: "success" | "action" | "error"; text: string; linkHref?: string; linkLabel?: string }`.
+- `CalendarView` is a month label plus week rows of `{ day, selectable, inWindow, radio? }`.
+- Help and terms pages read their content through presenters. No route or UI module imports `domain/`.
+- Page models hold only data the page renders. Hydration serializes loader data into the HTML, so anything in a page model is visible in the page source.
+
+### Test projects
+
+| Project | Runs | JavaScript | Command |
+|---|---|---|---|
+| `no-js` | every scenario not tagged `@js` or `@visual` | off | `npm run check` |
+| `js` | `@js` scenarios | on | `npm run check` |
+| `visual` | `@visual` scenarios | off | `npm run test:visual`, inside `mcr.microsoft.com/playwright:v1.66.1-noble` |
+
+Visual baselines: six pages (landing, configure items, checkout review, active dashboard, My Details, history), each at `desktop` (1280 px wide) and `mobile` (390 px wide). The clock is the reset clock `2020-12-01T00:00:00.000Z`. Animations are disabled, the caret is hidden, and the allowed difference is `maxDiffPixelRatio: 0.01`. `npm run test:visual -- --update-snapshots` regenerates them, in the same Docker image only.
+
+### Slice rules for every UI-NN
+
+- **Gherkin first.** Write `features/ui-NN-*.feature` before code and register it in `playwright.config.ts`.
+- **No existing names change.** Do not change an existing accessible name, URL, copy constant, or step file. If a wireframe label conflicts with an existing name, the existing name wins, and the slice's Notes record the conflict.
+- **One link per name.** A page must not render two links or buttons with the same accessible name. The CPD steps use exact, strict role queries. When a new component (for example the tab nav) carries a name that already exists on the page, it replaces the old control instead of duplicating it.
+- **Existing structure stays.** Status words stay alone in their own element. History rows and help questions stay `details > summary`. Terms stay `ol > li` with a heading and a paragraph. Date radios stay within `MAX_OFFERED_START_DATES`, and each radio's label contains the full date. Carton fields keep their labels. No hidden text that contains digits is added beyond what a rule below requires.
+- **Styling stays in CSS.** No inline styles. No pixel values or spacing numbers in TypeScript.
+- **Routes stay one-line delegations.** Formatting stays in the BFF.
+- **Done means:** the page is usable at 390 px and at 1280 px, the slice's scenarios pass, `npm run check` passes, `npm run test:visual` passes where baselines exist, mutation kill on changed `app/ui/**` is at least 90%, and the Constitution metrics are met.
+
+---
+
+## UI-01 — Shell, tokens, and visual baselines
+
+**User story.** As a customer, I want the shop to look like one product from the first page, so that I trust it with a recurring order.
+
+**What the user sees and does.**
+
+- Every page has the same shell: a header with the “IQOS” text wordmark and the product name, a skip link to the main content, one main region, and a footer with the adult notice.
+- The landing page shows the promise, one charcoal primary call to action, and the adult notice, in a centred column.
+- Buttons and links use the tokens. Primary buttons are full-width, charcoal, and uppercase.
+
+**Acceptance criteria.**
+
+- Each page has exactly one `main` landmark with id `main`. Routes no longer render their own `<main>`.
+- The first focusable element is a skip link to `#main`.
+- The adult notice sits inside the footer (`contentinfo`) on every page.
+- The landing page matches its baseline at desktop and at mobile.
+- `docs/wireframes/README.md` maps each wireframe PNG to its regions and records the tokens.
+- All CPD features still pass in the `no-js` project.
+
+**UI references.** `docs/wireframes/p-10.png` (journey), `p-17.png` (shell regions A and B, replaced by the subscription shell).
+
+**Layers.** Web shell, global CSS, `Button` primitive, Playwright `visual` project, Docker script.
+
+**Dependencies.** CPD-01 to CPD-21.
+
+**Notes.** The wireframe shows the full IQOS.com header and footer. The catalog keeps a plain subscription shell. Check early that CSS `text-transform: uppercase` does not change the accessible names that the CPD steps match exactly. If it does, keep the source text and use letter-spacing without uppercase.
+
+---
+
+## UI-02 — Hydration and the client-bundle guard
+
+**User story.** As a customer with JavaScript on, I want the shop to respond without full page reloads where that helps, without anything breaking when scripts are off.
+
+**What the user sees and does.**
+
+- With JavaScript on, pages hydrate. Links and forms still behave the same.
+- An unexpected failure shows the generic error page with one error id. The id is the same before and after the page hydrates.
+- With JavaScript off, every page still works.
+
+**Acceptance criteria.**
+
+- `root.tsx` renders `<Scripts/>` and `<ScrollRestoration/>`. `entry.client.tsx` exists.
+- The error id is created on the server (`handleError` and route error data). `ErrorBoundary` does not generate an id during render. The error page shows no stack trace.
+- A customer can go from landing to the configurator with JavaScript on, with no console errors.
+- The terms page shows `cpd-gtc-2020-08` through a presenter. `terms.tsx` and `help.tsx` do not import `domain/` or content modules.
+- ESLint `no-restricted-imports` blocks `domain/*` in `app/routes/**` and `app/ui/**`. Type-only imports from `view-models` are allowed.
+- A postbuild script fails when `build/client` contains domain or adapter module markers.
+- A `useHydrated()` hook exists for controls that appear only after hydration.
+
+**UI references.** None. This is infrastructure that later slices need.
+
+**Layers.** Web root, client entry, server error handling, presenters for help and terms, lint config, build script, Playwright `js` project.
+
+**Dependencies.** UI-01.
+
+**Notes.** Testing the error id needs a test seam that makes the next request fail unexpectedly. Mount it only when `SUBSCRIPTIONS_TEST_SEAMS=1`, like the other seams.
+
+---
+
+## UI-03 — Form contract and accessible form fields
+
+**User story.** As a customer who makes a mistake in a form, I want the error next to the field and my typed values kept, so that I can fix it quickly.
+
+**What the user sees and does.**
+
+- A refused form shows an error summary at the top and an error under each field it concerns.
+- Each field in error is marked invalid and is described by its error text.
+- Values already typed stay in the fields.
+- Radio and checkbox groups are fieldsets with a visible legend.
+
+**Acceptance criteria.**
+
+- `FormResult<F>` and `refuse(...)` exist. Checkout details, checkout payment, the address change, and the billing address return a `FormResult` with HTTP status 400 on refusal.
+- Submitting checkout details without a postcode returns status 400. The postcode field has `aria-invalid="true"` and is described by “Enter your postcode.” The typed full name and phone are kept.
+- The error summary has `role="alert"`.
+- The card number is never written back into the payment form after a refusal.
+- Routes no longer define local action-data types.
+
+**UI references.** `docs/wireframes/p-15.png` (checkout fields), `p-34.png`, `p-35.png`, `p-38.png` (validation and error copy).
+
+**Layers.** View models, form helper, form components, checkout and details server modules.
+
+**Dependencies.** UI-02.
+
+**Notes.** CPD-01 asserts “I do not see "1234"” after a refused card number. Only full name, phone, address lines, city, postcode, and country are refilled.
+
+---
+
+## UI-04 — Configurator cards, tiles, and live estimate
+
+**User story.** As a customer configuring my delivery, I want to pick types, frequency, and flavours the way the shop shows them, and see the price change as I go.
+
+**What the user sees and does.**
+
+- A numbered step bar sits under the header. The current step is underlined.
+- Type and frequency are large selectable cards with hints: “Up to 5 cartons” for each type, “2–5 cartons” and “2 cartons only” for the frequencies.
+- Each flavour is a tile: a tinted carton, name, tasting note, struck-through RSP, commitment price, and the carton field. An out-of-stock tile says so and cannot be changed.
+- A sticky footer shows the estimate per period and the running count `n / 5 cartons max`.
+- With JavaScript off, the number fields and “Update estimate” work as now. With JavaScript on, − and + buttons appear and the footer estimate updates without leaving the page.
+- The edit and change flows reuse the same cards and tiles.
+
+**Acceptance criteria.**
+
+- The step bar marks the current step with `aria-current="step"`.
+- Each card group is a fieldset with a legend.
+- An out-of-stock tile shows “Out of stock” and has no enabled carton control.
+- With JavaScript on, pressing + on Amber from 2 to 3 cartons updates the footer to the new estimate without a navigation.
+- The update posts to the same route action with `intent=update`. No pricing runs in the browser.
+- The items step matches its baseline at desktop and at mobile.
+
+**UI references.** `docs/wireframes/p-14.png` (steps 1–3), `p-21.png` (edit order), `p-22.png` (frequency cards).
+
+**Layers.** Presenters (progress), `StepBar`, `ChoiceCardGroup`, `FlavourTile`, `CartonSvg`, `QuantityStepper`, `EstimateFooter`.
+
+**Dependencies.** UI-03.
+
+**Notes.** The wireframe CTA says “Next step”; the existing name “Continue” wins. The wireframe stepper says “2 CARTONS”; the existing field label `Amber cartons` and the count text stay. The − and + buttons appear only after hydration, so they never duplicate a name in the JS-off page.
+
+---
+
+## UI-05 — Calendar date picker
+
+**User story.** As a customer choosing dates, I want a month calendar with my delivery window highlighted, so that I can see when the cartons arrive.
+
+**What the user sees and does.**
+
+- The start-date, reschedule, and regular-date steps show a month grid.
+- On the start-date step, allowed start days are radios in the grid. Other days are plain text.
+- On reschedule and regular dates, the grid shows the current window and the allowed range. The labelled field (“New start date” or “Regular start date”) stays as the form control, because the customer may still submit a date outside the range and get the refusal message.
+- The delivery window shows as a dark pill across its days.
+- The sentence about future deliveries stays below the grid.
+
+**Acceptance criteria.**
+
+- The presenter emits `CalendarView`. The UI does no date maths.
+- On the start-date step, days that cannot be chosen are not form inputs.
+- On reschedule and regular dates, the grid contains no form inputs. Allowed days are marked as allowed.
+- The window days are marked as the delivery window.
+- The existing radio count and date-label assertions in CPD-01, and the labelled date fields in CPD-08 and CPD-12, still pass.
+- The grid is correct across a December-to-January boundary.
+
+**UI references.** `docs/wireframes/p-14.png` (step 4), `p-20.png` (reschedule calendar), `p-22.png` (regular date range).
+
+**Layers.** Presenters, `CalendarMonth`.
+
+**Dependencies.** UI-04.
+
+**Notes.** Each start-date radio label shows the day number and a visually hidden full date such as “1 Jan 2021”. The full date is required by the CPD steps, so it is the one allowed addition of hidden digit text. Reschedule and regular dates keep their labelled field because CPD-08 submits out-of-range dates to prove the refusal; radios would make that impossible and would change an existing step. The wireframe makes the calendar the control on those pages; the existing field wins. The calendar is not hydrated.
+
+---
+
+## UI-06 — Checkout and confirmation
+
+**User story.** As a customer at checkout, I want clear numbered sections and a readable summary, so that I know what I am agreeing to.
+
+**What the user sees and does.**
+
+- Checkout shows numbered sections: 1. Delivery, 2. Payment, 3. Review.
+- Payment methods are cards with text brand marks: Visa, Mastercard, American Express, PayPal, Direct Debit (Sofort).
+- Review shows a summary card (frequency and start window), item rows with carton thumbnails, a collapsible best-price commitment block, the price breakdown, the marketing and terms checkboxes, and the estimate helper text.
+- With JavaScript on, Place order stays disabled until the terms box is checked. With JavaScript off, the server still refuses.
+- Confirmation shows a check-circle, “Order confirmed”, the reference in a block, and a summary table.
+
+**Acceptance criteria.**
+
+- With JavaScript on, Place order is disabled until the terms box is checked, and the order can then be placed.
+- With JavaScript off, CPD-01's terms refusal still passes.
+- The review page matches its baseline at desktop and at mobile.
+- There is no promo-code field and no “processed immediately” wording.
+
+**UI references.** `docs/wireframes/p-15.png` (steps 5–8).
+
+**Layers.** Checkout presenters (progress), payment method cards, review summary, confirmation layout.
+
+**Dependencies.** UI-05.
+
+**Notes.** The p.15 mock says the first payment is processed immediately; that sentence stays rejected (CPD-01). The collapsible best-price block uses `details`. It is not on the history or help pages, so the CPD `details` selectors are unaffected.
+
+---
+
+## UI-07 — Dashboard
+
+**User story.** As a subscriber, I want my dashboard to show my next delivery, what is in it, and what it costs, at a glance.
+
+**What the user sees and does.**
+
+- “My Deliveries” with a status badge (word plus coloured dot).
+- A Next delivery block with the window and the cut-off sentence, and the reschedule or skip link under it.
+- Tabs: My order, Order history, My Details, Help.
+- A carton tile grid with Edit order, including the free cleaning-sticks tile.
+- The schedule row with Edit frequency and dates.
+- An Order total accordion with the price breakdown.
+- Notice cards for card expiry, out of stock, payment failed, and delivery failed.
+- No subscription: a promo tile. Paused: a Resume card. Inactive or on hold: a Reactivate card.
+
+**Acceptance criteria.**
+
+- The status word is alone in its own element for `Active`, `OnHold`, and `Inactive`. The dot is drawn by CSS and has no text.
+- The My order tab is marked `aria-current="page"` on the dashboard.
+- Action notices are announced (`role="status"` for action, `role="alert"` for error).
+- The tab links replace the existing “Order history”, “My Details”, and “Help” dashboard links. Each name appears once on the page.
+- The active dashboard matches its baseline at desktop and at mobile.
+- All CPD dashboard assertions still pass.
+
+**UI references.** `docs/wireframes/p-17.png` (regions 1–9), `p-24.png` (reactivate card), `p-26.png` (My order), `p-32.png` (promo tile), `p-37.png` (action notices).
+
+**Layers.** Dashboard presenter (regions), `DashboardHeader`, `StatusBadge`, `DashboardTabs`, carton tiles, `Accordion`, `Notice`.
+
+**Dependencies.** UI-06.
+
+**Notes.** The wireframe badge says “On hold”; the existing status text `OnHold` wins. The wireframe link says “RESCHEDULE OR SKIP”; the existing name “Reschedule or skip” stays as the source text. The Order total accordion must not change the visible breakdown text that CPD-01 asserts; it renders open by default.
+
+---
+
+## UI-08 — Steer the next delivery
+
+**User story.** As a subscriber changing my next delivery, I want the same look as the configurator and a clear confirmation, so that I know the change worked.
+
+**What the user sees and does.**
+
+- Reschedule or skip offers two cards.
+- Reschedule uses the calendar. Skip lengths are cards that show the resume date.
+- Edit order and Edit frequency and dates use the step bar, cards, and tiles. The regular-date step carries the terms checkbox.
+- Each confirmation page shows a green success notice above the revised dates or summary. With JavaScript on, × hides the notice.
+- Near-limit warnings use the amber action notice.
+
+**Acceptance criteria.**
+
+- Skip, reschedule, edit, frequency, and dates confirmations each show a success notice with their existing sentence.
+- The skip near-limit warning is an action notice.
+- With JavaScript on, dismissing a success notice hides it and the revised dates stay.
+- Skip radio labels still start with the length followed by a comma (for example “1 month, resume 1 Feb 2021”).
+
+**UI references.** `docs/wireframes/p-20.png`, `p-21.png`, `p-22.png`, `p-36.png` (confirmations), `p-37.png` (action notices).
+
+**Layers.** Skip, reschedule, edit, and change presenters; `Notice`; reused configurator components.
+
+**Dependencies.** UI-07.
+
+**Notes.** The wireframe save button says “Save changes” on reschedule; the existing “Save new date” wins. The dismiss button appears only after hydration.
+
+---
+
+## UI-09 — My Details, pause, cancel, and reactivate
+
+**User story.** As a subscriber, I want my delivery, payment, and billing details laid out clearly, with pause and cancel easy to find.
+
+**What the user sees and does.**
+
+- My Details shows grey blocks with headings: Delivery (address and phone), Payment method (brand mark, ending, expiry), and Billing address, each with its change link.
+- Pause sits under the payment block. Cancel subscription is an outlined button at the end.
+- The address form uses the postcode-lookup layout.
+- The cancel confirmation has a stand-in hero, “Yes, please cancel” as the primary button, and “No, keep my Premium Delivery” as a link.
+- The cancelled page shows a check-circle, “My account”, and “Cancelled in error? Reactivate”.
+- The reactivated confirmation follows p.24.
+
+**Acceptance criteria.**
+
+- My Details shows headed sections for Delivery, Payment method, and Billing address.
+- The cancel controls keep their names.
+- My Details matches its baseline at desktop and at mobile.
+- The My Details tab is marked current on My Details.
+- CPD-10 and CPD-13 to CPD-16 still pass.
+
+**UI references.** `docs/wireframes/p-23.png` (cancel), `p-24.png` (reactivate), `p-28.png` (My Details).
+
+**Layers.** Details presenters, `DashboardHeader`, `DashboardTabs`, detail blocks, cancel and reactivate layouts.
+
+**Dependencies.** UI-07.
+
+**Notes.** The wireframe cancel button says “CANCEL PREMIUM DELIVERY”; the existing “Cancel subscription” wins. The wireframe shows “Change” three times; the existing names “Change”, “Change payment method”, and “Change billing address” win. The hero image is a token-coloured block or SVG, not a photo.
+
+---
+
+## UI-10 — History, help, and terms
+
+**User story.** As a subscriber looking back or looking for an answer, I want history and help inside the same dashboard view.
+
+**What the user sees and does.**
+
+- History shows “My Deliveries”, the tabs, and a list of expandable rows. Each summary shows the date, the status, and the total, with a chevron. The open row shows item rows and the breakdown. Load more stays a link.
+- Help shows grouped accordions, the Cancel button, a support link, and a terms link.
+- The terms page is styled, keeps its numbered headings and paragraphs, and shows the version.
+
+**Acceptance criteria.**
+
+- The Order history tab is current on history. The Help tab is current on help.
+- The history status is alone in its own element.
+- History matches its baseline at desktop and at mobile.
+- CPD-20 and CPD-21 still pass.
+- `npm run check` and `npm run test:visual` pass for the whole catalog.
+
+**UI references.** `docs/wireframes/p-27.png` (history), `p-29.png` (help), `p-40.png` (terms contents).
+
+**Layers.** History and help presenters, `Accordion`, `DashboardTabs`, terms layout.
+
+**Dependencies.** UI-07.
+
+**Notes.** History dates stay in the existing “1 Jan 2021 through 4 Jan 2021” form, not the wireframe “01 Mar '21”. The chevron is CSS and has no text.

@@ -15,13 +15,13 @@ export function action({ request }: { request: Request }) {
 export default function CheckoutPayment() {
   const posted = useActionData() as { error?: string } | undefined;
   return (
-    <main>
+    <>
       <ContinueForm>
         <TextField label={LABEL_CARD_NUMBER} name="cardNumber" />
         <TextField label={LABEL_EXPIRY_MONTH} name="expiryMonth" />
         <TextField label={LABEL_EXPIRY_YEAR} name="expiryYear" />
         <FieldError message={posted?.error} />
       </ContinueForm>
-    </main>
+    </>
   );
 }

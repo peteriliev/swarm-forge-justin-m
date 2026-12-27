@@ -9,6 +9,7 @@ import {
 import { paymentPage, savePayment, type PaymentPosted } from "../server/payment.server";
 import { ChoiceField, FieldError, TextField } from "../ui/forms";
 import type { MethodOption, PaymentFormView } from "../view-models";
+import { Button } from "../ui/button";
 
 export function loader({ request }: { request: Request }): PaymentFormView {
   return paymentPage(request);
@@ -22,7 +23,7 @@ export default function DetailsPayment() {
   const page = useLoaderData<PaymentFormView>();
   const posted = useActionData() as PaymentPosted | undefined;
   return (
-    <main>
+    <>
       <form method="post">
         {page.options.map((option) => (
           <MethodRadio key={option.label} option={option} />
@@ -31,10 +32,10 @@ export default function DetailsPayment() {
         <TextField label={LABEL_EXPIRY_MONTH} name="expiryMonth" />
         <TextField label={LABEL_EXPIRY_YEAR} name="expiryYear" />
         <FieldError message={posted?.error} />
-        <button type="submit" name="intent" value="save">{SAVE_PAYMENT}</button>
-        <button type="submit" name="intent" value="remove">{REMOVE_PAYMENT}</button>
+        <Button name="intent" value="save">{SAVE_PAYMENT}</Button>
+        <Button name="intent" value="remove">{REMOVE_PAYMENT}</Button>
       </form>
-    </main>
+    </>
   );
 }
 

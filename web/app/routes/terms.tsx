@@ -8,7 +8,7 @@ export function loader() {
 
 export default function Terms() {
   return (
-    <main>
+    <>
       <h1>{TERMS_HEADING}</h1>
       <p>{TERMS_VERSION}</p>
       <ol>
@@ -19,6 +19,6 @@ export default function Terms() {
           </li>
         ))}
       </ol>
-    </main>
+    </>
   );
 }

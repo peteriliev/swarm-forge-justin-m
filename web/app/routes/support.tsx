@@ -7,9 +7,9 @@ export function loader() {
 
 export default function Support() {
   return (
-    <main>
+    <>
       <p>{SUPPORT_MESSAGE}</p>
       <Link to="/dashboard">{BACK_TO_DASHBOARD}</Link>
-    </main>
+    </>
   );
 }

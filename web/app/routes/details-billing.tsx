@@ -4,6 +4,7 @@ import { billingPage, saveBilling, type BillingPosted } from "../server/payment.
 import { AddressFields } from "../ui/address";
 import { FieldError } from "../ui/forms";
 import type { DetailsFormView } from "../view-models";
+import { Button } from "../ui/button";
 
 export function loader({ request }: { request: Request }): DetailsFormView {
   return billingPage(request);
@@ -18,12 +19,12 @@ export default function DetailsBilling() {
   const posted = useActionData() as BillingPosted | undefined;
   const values = posted?.values ?? page.values;
   return (
-    <main>
+    <>
       <form method="post" key={JSON.stringify(values)}>
         <AddressFields values={values} withPhone={false} />
         <FieldError message={posted?.error} />
-        <button type="submit">{SAVE_BILLING}</button>
+        <Button>{SAVE_BILLING}</Button>
       </form>
-    </main>
+    </>
   );
 }

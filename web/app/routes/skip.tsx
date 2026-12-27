@@ -2,6 +2,7 @@ import { useActionData, useLoaderData } from "react-router";
 import { saveSkip, skipPage } from "../server/skip.server";
 import { FieldError } from "../ui/forms";
 import type { SkipOption, SkipView } from "../view-models";
+import { Button } from "../ui/button";
 
 export function loader({ request }: { request: Request }): SkipView {
   return skipPage(request);
@@ -16,24 +17,24 @@ export default function Skip() {
   const posted = useActionData() as { error?: string } | undefined;
   if (page.kind === "locked") {
     return (
-      <main>
+      <>
         <p>{page.message}</p>
-      </main>
+      </>
     );
   }
   if (page.kind === "exhausted") {
     return (
-      <main>
+      <>
         {page.notes.map((note) => (
           <p key={note}>{note}</p>
         ))}
-      </main>
+      </>
     );
   }
   return (
-    <main>
+    <>
       <Choices page={page} error={posted?.error} />
-    </main>
+    </>
   );
 }
 
@@ -45,7 +46,7 @@ function Choices({ page, error }: { page: SkipView & { kind: "choices" }; error?
         <SkipRadio key={option.value} option={option} />
       ))}
       <FieldError message={error} />
-      <button type="submit">{page.buttonLabel}</button>
+      <Button>{page.buttonLabel}</Button>
     </form>
   );
 }

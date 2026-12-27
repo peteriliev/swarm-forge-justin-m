@@ -4,6 +4,7 @@ import { openReview, submitOrder } from "../server/checkout.server";
 import { CheckField, FieldError, TermsLink } from "../ui/forms";
 import { OrderLines, PriceBreakdown } from "../ui/summary";
 import type { ReviewView } from "../view-models";
+import { Button } from "../ui/button";
 
 const MARKETING_FIELD = "marketing";
 const MARKETING_POSTED = "yes";
@@ -21,16 +22,16 @@ export default function CheckoutReview() {
   const review = useLoaderData<ReviewView>();
   const posted = useActionData() as { error?: string } | undefined;
   return (
-    <main>
+    <>
       <ReviewSummary review={review} />
       <form method="post">
         <CheckField label={review.termsLabel} name={TERMS_FIELD} value={review.termsValue} />
         <TermsLink />
         <CheckField label={review.marketingLabel} name={MARKETING_FIELD} value={MARKETING_POSTED} />
         <FieldError message={posted?.error} />
-        <button type="submit">{PLACE_ORDER_LABEL}</button>
+        <Button>{PLACE_ORDER_LABEL}</Button>
       </form>
-    </main>
+    </>
   );
 }
 
