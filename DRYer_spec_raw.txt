@@ -1,0 +1,29 @@
+Help me plan an execution spec:
+
+<spec>
+
+I want to clone this repo containing a DRYer tool:
+https://github.com/unclebob/dryer
+
+I want to build the tool and have in available on local machine toolchain
+
+The tool will be used against a netx.js TypeScript codebase
+
+After building the tool locally, I want it tested against a sample project
+
+After test completes succesfully I want the tool integrated with project in root
+
+Project in root is coding AI agent orchestrator with three agents: Architect, E2E-Interpreter, Coder.
+
+AI agents are implemented in golang : see ./cmd/swarmforge and ./internal
+
+Local toolchain DRYer tool will be use by the Architect and the Coder.
+
+- Coder runs the DRYer during the **Refactor phase**, right after all unit and E2E tests go Green and *before* notifying the Architect. Any violation loops straight back into Coder refactoring / testing.
+
+Arhcitect re-checks that all quality gates passed when the Coder sends `notify 0`, before accepting and committing current unit of work (aka vertical slice)
+</spec>
+
+Ask me questions about the spec to avoid ambiguities, discover gaps, and offer best practices.
+
+Finally, save spec in root as DRYerImplementationSpec.md
