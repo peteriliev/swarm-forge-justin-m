@@ -27,6 +27,8 @@ All agents (Architect, Coder, Tester, Reviewer, etc.) MUST obey these rules on e
 - Gherkin files serve as the single source of truth for expected system behavior.
 
 ## Rule 3: Cyclomatic Complexity and CRAP Score Enforcement
+
+- CRAP tool is built in orchestration
 - Every method/function must have cyclomatic complexity ≤ 4.
 - CRAP (Change Risk Anti-Patterns) score for every method must be < 30.
 - The Simplicity Enforcer agent runs static analysis on every change.
@@ -37,6 +39,8 @@ All agents (Architect, Coder, Tester, Reviewer, etc.) MUST obey these rules on e
 - Goal: Keep the codebase simple, readable, and easy to maintain as the swarm scales.
 
 ## Rule 4: Mutation Testing
+
+- Shell out for Mutator tool : "mutator"
 - Mutation testing is mandatory on every non-trivial change.
 - The Mutation Hunter agent must:
   - Identify conditionals, operators, boundaries, and logical expressions in the changed code.
@@ -48,7 +52,20 @@ All agents (Architect, Coder, Tester, Reviewer, etc.) MUST obey these rules on e
 - Target: Achieve ≥ 90% mutation kill rate on changed code before merging.
 - Surviving mutants are treated as critical defects.
 
-## Rule 5: Linter Enforcement (Static Code Quality)
+## Rule 5: Structural Duplication (DRY) Enforcement
+
+- `dryer` is invoked via shell on `PATH` (not built into the orchestrator). Do not invent project-local DRY proxies or substitute custom scripts for `dryer`.
+- Eliminate structural duplication scoring `0.8` or above by running `dryer --threshold 0.8` across the project tree rather than `--changed` alone, so duplication against existing code is caught.
+- `dryer` exits `0` after a report even when duplicates exist; read stdout or `.metrics/dry.edn` rather than relying on the exit code.
+- Run constitution tools one at a time; do not run `dryer` concurrently with CRAP, coverage, or mutation tools. Run CRAP before `dryer`, and fix DRY findings before running the next verification tool.
+- Only roles that own DRY verification (such as cleaner/refactorer, hardener/architect, and QA) run `dryer`; the coder does not run DRY checks.
+- If any duplicate block scores `≥ 0.8`:
+  - Hold or reject the handoff until the duplication is resolved.
+  - Refactor in small, reviewable increments to remove the duplication. Keep extracted helpers owning their inputs and prefer the simplest design.
+  - Preserve behavior, verified by unit and acceptance tests (and downstream mutation testing).
+- Do not commit generated artifacts (such as `.metrics/dry.edn`) unless required for the task, and do not add DRY or evidence headers to `git_handoff` messages.
+
+## Rule 6: Linter Enforcement (Static Code Quality)
 - All code must pass the configured language-specific linter with zero warnings or errors.
 - The Linter Guardian agent runs the linter automatically on every file change or before commit.
 - Common violations that are explicitly forbidden:
@@ -67,6 +84,7 @@ All agents (Architect, Coder, Tester, Reviewer, etc.) MUST obey these rules on e
 - Pre-commit and pre-merge hooks in SwarmForge automatically run:
   - TDD verification
   - Gherkin interpreter + E2E tests
+  - Duplication testing, DRYer tool
   - Mutation testing
   - Complexity/CRAP analysis
   - Linter
